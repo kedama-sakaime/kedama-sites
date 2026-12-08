@@ -1,0 +1,1652 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>放課後AIクラブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=DotGothic16&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  :root{
+    color-scheme: light dark;
+    --bg:#fff6df;
+    --bg-2:#ffe9f2;
+    --panel:#fffdf4;
+    --panel-2:#ffffff;
+    --ink:#221d33;
+    --ink-2:#4a4360;
+    --ink-3:#8a81a0;
+    --line:#221d33;
+    --line-soft:#e8dfc8;
+    --accent:#ff5a1f;
+    --accent-2:#ffb800;
+    --pink:#ff4d8d;
+    --sky:#00a8e8;
+    --shadow:6px 6px 0 rgba(34,29,51,.92);
+    --shadow-sm:4px 4px 0 rgba(34,29,51,.9);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1a2e;
+      --bg-2:#251d33;
+      --panel:#2a2540;
+      --panel-2:#332c4e;
+      --ink:#fff6e3;
+      --ink-2:#d9d2ea;
+      --ink-3:#a79dc4;
+      --line:#0e0c1a;
+      --line-soft:#4a4266;
+      --accent:#ff7a33;
+      --shadow:6px 6px 0 rgba(0,0,0,.6);
+      --shadow-sm:4px 4px 0 rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none!important; transition:none!important;} }
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle, rgba(34,29,51,.13) 1.6px, transparent 1.7px) 0 0/20px 20px,
+      radial-gradient(circle at 88% 4%, rgba(255,184,0,.35) 0 90px, transparent 91px),
+      radial-gradient(circle at 4% 30%, rgba(255,77,141,.16) 0 120px, transparent 121px),
+      radial-gradient(circle at 96% 62%, rgba(0,168,232,.16) 0 110px, transparent 111px),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    color:var(--ink);
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    touch-action:manipulation;
+  }
+  .dot{font-family:"DotGothic16",monospace;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 18px 72px;position:relative;}
+
+  .tw{position:absolute;color:var(--accent-2);pointer-events:none;animation:tw 4s ease-in-out infinite;will-change:transform,opacity,filter;}
+  @keyframes tw{
+    0%,100%{transform:scale(1) rotate(0deg) translateY(0);opacity:1;filter:brightness(1) drop-shadow(0 0 2px transparent);}
+    25%{transform:scale(1.2) rotate(20deg) translateY(-3px);opacity:.9;filter:brightness(1.2) drop-shadow(0 0 6px currentColor);}
+    50%{transform:scale(.85) rotate(0deg) translateY(1px);opacity:1;filter:brightness(1.05) drop-shadow(0 0 3px currentColor);}
+    75%{transform:scale(1.1) rotate(-20deg) translateY(-2px);opacity:.92;filter:brightness(1.12) drop-shadow(0 0 5px currentColor);}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:40px 0 10px;position:relative;}
+  .hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .file-tag{
+    display:inline-block;background:var(--pink);color:#fff;border:2.5px solid var(--line);
+    font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.14em;
+    padding:5px 14px;border-radius:999px;transform:rotate(-2deg);box-shadow:var(--shadow-sm);
+  }
+  .hero-date{font-size:12px;letter-spacing:.12em;color:var(--ink-3);font-weight:800;}
+  h1{
+    margin:18px 0 0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    line-height:1.12;letter-spacing:.03em;font-size:clamp(52px,11vw,96px);
+    color:var(--ink);
+    text-shadow:4px 4px 0 var(--accent-2), 8px 8px 0 rgba(255,77,141,.55);
+    transform:rotate(-1.2deg);transform-origin:left center;
+  }
+  h1 .h1-sub{
+    display:inline-block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(14px,3.2vw,20px);font-weight:900;letter-spacing:.22em;
+    color:#fff;background:var(--sky);border:2.5px solid var(--line);border-radius:999px;
+    padding:4px 18px 5px;margin-top:20px;transform:rotate(1deg);text-shadow:none;box-shadow:var(--shadow-sm);
+  }
+  .hero-lead{
+    max-width:660px;margin:24px 0 0;font-size:15.5px;color:var(--ink-2);font-weight:700;
+    background:var(--panel);border:2.5px solid var(--line);border-radius:16px 16px 16px 4px;
+    padding:14px 18px;box-shadow:var(--shadow-sm);position:relative;
+  }
+  .hero-lead::after{
+    content:"";position:absolute;left:34px;bottom:-13px;width:20px;height:20px;
+    background:var(--panel);border-right:2.5px solid var(--line);border-bottom:2.5px solid var(--line);
+    transform:rotate(45deg) skew(8deg,8deg);
+  }
+  .hero-lead strong{color:var(--accent);}
+  .hero-rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+  .legend-chip{
+    display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--line);border-radius:999px;
+    background:var(--panel-2);padding:6px 14px;font-size:12.5px;font-weight:800;box-shadow:var(--shadow-sm);
+  }
+  .legend-chip:nth-child(1){transform:rotate(-1deg);}
+  .legend-chip:nth-child(2){transform:rotate(1deg);}
+  .legend-chip i{width:12px;height:12px;display:inline-block;flex:none;border-radius:50%;border:2px solid var(--line);}
+  .legend-chip .sq-reg{background:var(--accent-2);}
+  .legend-chip .sq-try{background:#e0218a;}
+
+  .section-head{display:flex;align-items:center;gap:14px;margin:56px 0 6px;flex-wrap:wrap;}
+  .section-head .no{
+    font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.1em;color:#fff;
+    background:var(--accent);border:2.5px solid var(--line);border-radius:8px;padding:4px 10px;
+    transform:rotate(-3deg);box-shadow:var(--shadow-sm);
+  }
+  .section-head h2{
+    margin:0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    font-size:clamp(28px,6vw,40px);letter-spacing:.05em;line-height:1.25;
+    text-shadow:3px 3px 0 var(--accent-2);
+  }
+  .section-head p{margin:0;color:var(--ink-3);font-size:12.5px;font-weight:800;}
+  .section-head .star{color:var(--pink);font-size:22px;animation:tw 4s ease-in-out infinite;will-change:transform,opacity,filter;display:inline-block;}
+  .rule-line{height:0;border-top:4px dotted var(--ink-3);margin:12px 0 24px;opacity:.7;}
+
+  /* ---------- READING（会議の読み物） ---------- */
+  .reading-list{display:flex;flex-direction:column;gap:12px;}
+  .reading-row{
+    appearance:none;width:100%;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);
+    display:flex;align-items:center;gap:14px;
+    background:var(--panel);border:3px solid var(--line);border-radius:16px;
+    padding:14px 18px;box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .reading-row:nth-child(odd){transform:rotate(-.4deg);}
+  .reading-row:nth-child(even){transform:rotate(.4deg);}
+  .reading-row:hover{transform:rotate(0deg) translate(-2px,-3px);box-shadow:6px 7px 0 rgba(34,29,51,.9);}
+  .reading-row:focus-visible{outline:4px solid var(--accent);outline-offset:2px;}
+  .reading-row[aria-expanded="true"]{background:var(--panel-2);outline:4px solid var(--accent-2);outline-offset:2px;}
+  .reading-row .r-date{
+    flex:none;font-family:"DotGothic16",monospace;font-size:13px;letter-spacing:.08em;
+    background:var(--accent-2);border:2.5px solid var(--line);border-radius:999px;padding:3px 12px 4px;
+  }
+  .reading-row .r-title{
+    font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    font-size:clamp(17px,4.4vw,22px);line-height:1.4;flex:1;
+  }
+  .reading-row .r-arrow{
+    flex:none;font-family:"DotGothic16",monospace;font-size:18px;color:var(--accent);
+    transition:transform .2s ease;
+  }
+  .reading-row[aria-expanded="true"] .r-arrow{transform:rotate(90deg);}
+  .reading-reader{
+    margin-top:18px;border:3px solid var(--line);border-radius:22px;background:var(--panel);
+    box-shadow:var(--shadow);padding:26px 26px 30px;transform:rotate(-.2deg);scroll-margin-top:20px;
+  }
+  .reading-reader[hidden]{display:none;}
+  .reading-reader .rd-date{
+    display:inline-block;font-family:"DotGothic16",monospace;font-size:12.5px;letter-spacing:.1em;
+    background:var(--pink);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:3px 12px 4px;
+    transform:rotate(-1.5deg);box-shadow:var(--shadow-sm);
+  }
+  .reading-reader h3{
+    margin:14px 0 0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    font-size:clamp(24px,5.6vw,34px);line-height:1.3;text-shadow:3px 3px 0 var(--accent-2);
+  }
+  .reading-reader .rd-sub{margin:10px 0 0;font-size:13px;font-weight:800;color:var(--ink-3);}
+  .reading-reader .rd-intro{
+    margin:20px 0 0;font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.9;
+    background:var(--panel-2);border:2.5px solid var(--line);border-radius:16px 16px 16px 4px;
+    padding:12px 16px;box-shadow:var(--shadow-sm);
+  }
+  .reading-reader .rd-sec{
+    margin:30px 0 14px;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    font-size:19px;line-height:1.4;display:flex;align-items:center;gap:10px;
+  }
+  .reading-reader .rd-sec::before{
+    content:"★";color:var(--pink);font-size:17px;flex:none;
+  }
+  .reading-reader .rd-sec::after{
+    content:"";flex:1;border-top:3px dotted var(--ink-3);opacity:.6;
+  }
+  .rd-line{margin:0 0 13px;font-size:14.5px;line-height:1.85;font-weight:700;color:var(--ink-2);}
+  .rd-narr{margin:0 0 13px;font-size:14.5px;line-height:1.85;font-weight:700;color:var(--ink-2);}
+  .rd-who{display:inline-flex;align-items:center;gap:6px;margin-right:2px;white-space:nowrap;vertical-align:-7px;}
+  .rd-face{
+    width:27px;height:27px;flex:none;border-radius:50%;overflow:hidden;
+    border:2px solid var(--line);background:#eef6e9;display:inline-block;
+  }
+  .rd-face img{width:100%;height:100%;display:block;object-fit:cover;}
+  .rd-face img.grok-face{transform:translate(-4.38%,-2.81%) scale(1.081);transform-origin:54.38% 52.81%;}
+  .rd-name{font-weight:900;color:var(--ink);font-size:14.5px;}
+  @media (max-width:620px){
+    .reading-row{padding:12px 14px;gap:10px;}
+    .reading-reader{padding:20px 16px 24px;}
+    .rd-line{font-size:13.5px;}
+    .rd-narr{font-size:13.5px;}
+  }
+
+  /* ---------- SELECT GRID ---------- */
+  .select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:620px){ .select-grid{gap:10px;} }
+  .char-btn{
+    appearance:none;text-align:left;cursor:pointer;padding:0;width:100%;
+    background:var(--panel-2);border:3px solid var(--line);border-radius:18px;color:var(--ink);
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-height:44px;overflow:hidden;
+    transition:transform .15s ease, box-shadow .15s ease;
+    font-family:inherit;position:relative;
+  }
+  .char-btn:nth-child(odd){transform:rotate(-.6deg);}
+  .char-btn:nth-child(even){transform:rotate(.6deg);}
+  .char-btn:hover{transform:rotate(0deg) translate(-2px,-3px);box-shadow:6px 7px 0 rgba(34,29,51,.9);}
+  .char-btn:focus-visible{outline:4px solid var(--accent);outline-offset:2px;}
+  .char-btn[aria-pressed="true"]{outline:4px solid var(--cc,#ff5a1f);outline-offset:3px;transform:rotate(0deg) translate(-2px,-3px);}
+  .portrait{
+    position:relative;height:158px;overflow:hidden;flex:none;
+    background:
+      var(--ccrays, repeating-conic-gradient(from -90deg at 50% 62%, rgba(255,255,255,.20) 0deg 10deg, transparent 10deg 20deg)),
+      var(--ccbg, var(--cc));
+    border-bottom:3px solid var(--line);
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  @media (max-width:620px){ .portrait{height:106px;} }
+  .portrait .face{width:118px;height:118px;flex:none;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25));margin-bottom:-6px;}
+  @media (max-width:620px){ .portrait .face{width:84px;height:84px;} }
+  .portrait .face svg{width:100%;height:100%;display:block;}
+  .portrait .face img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;border:3px solid var(--line);background:#eef6e9;}
+  /* Grok（火星人）だけ：頭頂〜胸ポケットまでの構図に寄せ、ポケットのAniちゃんが円の内側に収まるよう表示位置と拡大率を調整 */
+  .portrait .face img.grok-face,
+  .detail-banner .b-face img.grok-face,
+  .rel-node .n-face img.grok-face{
+    transform:translate(-4.38%,-2.81%) scale(1.081);
+    transform-origin:54.38% 52.81%;
+  }
+  .portrait .face:has(> img.grok-face){
+    border-radius:50%;overflow:hidden;border:3px solid var(--line);background:#eef6e9;
+  }
+  .portrait .face:has(> img.grok-face) img.grok-face{border:none;border-radius:0;}
+  .portrait .p-no{
+    position:absolute;top:8px;right:8px;color:var(--ink);background:#fff;border:2px solid var(--line);
+    font-family:"DotGothic16",monospace;font-size:11px;padding:1px 8px;border-radius:999px;transform:rotate(3deg);
+  }
+  .portrait .p-status{
+    position:absolute;top:10px;left:-4px;background:var(--accent-2);color:var(--ink);border:2.5px solid var(--line);
+    font-size:11px;font-weight:900;letter-spacing:.1em;padding:3px 12px;border-radius:0 999px 999px 0;
+    transform:rotate(-4deg);z-index:2;
+  }
+  .portrait .p-status.try{background:#e0218a;color:#fff;}
+  .char-meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1;}
+  .char-name{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-size:21px;font-weight:900;line-height:1.35;}
+  .char-role{font-size:12.5px;font-weight:900;color:var(--cc-text,var(--accent));letter-spacing:.05em;}
+  .char-grade{
+    align-self:flex-start;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.04em;
+    border:2px solid var(--line-soft);border-radius:999px;padding:0 9px 1px;margin-top:4px;line-height:1.55;
+  }
+  .char-orig{
+    align-self:flex-start;font-family:"M PLUS Rounded 1c",sans-serif;font-size:15px;font-weight:900;letter-spacing:.03em;
+    color:var(--ccorig-text, var(--ink));background:var(--ccorigbg, var(--ccbg, color-mix(in srgb, var(--cc) 20%, var(--panel-2))));border:2.5px solid var(--ccorig, var(--cc));border-radius:999px;
+    padding:2px 12px 3px;margin-top:5px;line-height:1.5;
+  }
+  .char-catch{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:7px;font-weight:700;}
+  @media (max-width:620px){
+    .char-meta{padding:9px 10px 11px;}
+    .char-name{font-size:17px;}
+    .char-role{font-size:11px;}
+    .char-orig{font-size:13px;padding:1px 10px 2px;}
+    .char-catch{font-size:11.5px;margin-top:5px;}
+    .portrait .p-status{font-size:10px;padding:2px 9px;}
+    .portrait .p-no{font-size:10px;padding:1px 6px;}
+  }
+
+  .char-btn.kedama{background:var(--ink);color:var(--bg);}
+  .char-btn.kedama .char-catch{color:rgba(255,246,227,.88);}
+  .char-btn.kedama .char-role{color:var(--accent-2);}
+  .char-btn.kedama .char-grade{background:#fff6e3;color:#221d33;border-color:var(--line);}
+
+  /* ---------- DETAIL ---------- */
+  .detail{
+    margin-top:28px;border:3px solid var(--line);border-radius:22px;background:var(--panel);
+    box-shadow:var(--shadow);overflow:hidden;transform:rotate(-.3deg);scroll-margin-top:24px;
+  }
+  /* ---------- DETAIL MODAL（キャラ詳細はその場で重なって開く） ---------- */
+  .detail-backdrop{
+    position:fixed;inset:0;z-index:890;background:rgba(18,15,32,.66);
+  }
+  .detail-backdrop[hidden]{display:none;}
+  #chatgpt.detail{
+    position:fixed;z-index:900;left:50%;top:50%;
+    transform:translate(-50%,-50%) rotate(-.3deg);
+    width:min(960px,calc(100vw - 28px));
+    max-height:calc(100dvh - 36px);
+    margin-top:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    animation:detailIn .18s ease-out;
+  }
+  #chatgpt.detail[hidden]{display:none;}
+  @keyframes detailIn{
+    from{opacity:0;transform:translate(-50%,-47%) rotate(-.3deg) scale(.97);}
+    to{opacity:1;transform:translate(-50%,-50%) rotate(-.3deg) scale(1);}
+  }
+  @media (max-width:620px){
+    #chatgpt.detail{width:calc(100vw - 20px);max-height:calc(100dvh - 24px);}
+  }
+  .detail-close-wrap{
+    position:sticky;top:0;z-index:20;height:0;display:flex;justify-content:flex-end;pointer-events:none;
+  }
+  .detail-close{
+    pointer-events:auto;flex:none;width:44px;height:44px;margin:10px 10px 0 0;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;border:2.5px solid var(--line);border-radius:50%;
+    font-family:"M PLUS Rounded 1c",sans-serif;font-size:24px;font-weight:900;line-height:1;
+    box-shadow:var(--shadow-sm);cursor:pointer;
+  }
+  .detail-close:focus-visible{outline:4px solid var(--accent-2);outline-offset:2px;}
+  #spotlight .detail-close-wrap{display:none;}
+  .detail-banner{
+    /* 集中線の形は色統一前の版のまま：消失点はバナー右下の外（88% 128%）、12度ピッチ */
+    background:
+      var(--ccrays, repeating-conic-gradient(from -90deg at 88% 128%, rgba(255,255,255,.16) 0deg 12deg, transparent 12deg 24deg)),
+      var(--ccbg, var(--cc,#ff5a1f));
+    color:#fff;padding:18px 22px 16px;position:relative;overflow:hidden;border-bottom:3px solid var(--line);
+  }
+  .detail-banner .b-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:relative;z-index:1;}
+  .detail-banner .b-face{width:92px;height:92px;flex:none;background:#fff;border:3px solid var(--line);border-radius:50%;overflow:hidden;box-shadow:4px 4px 0 rgba(0,0,0,.3);cursor:pointer;}
+  .detail-banner .b-face:focus-visible{outline:4px solid #fff;outline-offset:3px;}
+  .detail-banner .b-face svg{width:100%;height:100%;display:block;}
+  .detail-banner .b-face img{width:100%;height:100%;display:block;object-fit:cover;}
+  /* ---------- ICON VIEWER ---------- */
+  .icon-viewer{
+    position:fixed;inset:0;z-index:1000;background:rgba(18,15,32,.94);
+    display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none;
+  }
+  .icon-viewer.open{display:flex;}
+  .viewer-face{
+    width:min(84vw,420px);height:min(84vw,420px);flex:none;border-radius:50%;overflow:hidden;
+    background:#eef6e9;border:4px solid #fff;box-shadow:0 18px 50px rgba(0,0,0,.5);
+    will-change:transform;touch-action:none;
+  }
+  .viewer-face svg{width:100%;height:100%;display:block;}
+  .viewer-face img{width:100%;height:100%;display:block;object-fit:cover;}
+  .viewer-face img.grok-face{
+    transform:translate(-4.38%,-2.81%) scale(1.081);
+    transform-origin:54.38% 52.81%;
+  }
+  .detail-banner .b-no{display:inline-block;font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.16em;color:#221d33;background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 10px 3px;line-height:1.5;}
+  .detail-banner h3{margin:2px 0 0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:clamp(32px,6.4vw,48px);line-height:1.15;text-shadow:-2px -2px 0 #221d33,0 -2.5px 0 #221d33,2px -2px 0 #221d33,2.5px 0 0 #221d33,2px 2px 0 #221d33,0 2.5px 0 #221d33,-2px 2px 0 #221d33,-2.5px 0 0 #221d33,-1px -2.4px 0 #221d33,1px -2.4px 0 #221d33,2.4px -1px 0 #221d33,2.4px 1px 0 #221d33,1px 2.4px 0 #221d33,-1px 2.4px 0 #221d33,-2.4px 1px 0 #221d33,-2.4px -1px 0 #221d33,3px 3px 0 rgba(0,0,0,.3);}
+  .detail-banner .b-orig{font-family:"DotGothic16",monospace;font-size:16px;letter-spacing:.1em;color:var(--ccorig-text, var(--ink));background:var(--ccorigbg, var(--ccbg, color-mix(in srgb, var(--cc,#ff5a1f) 20%, var(--panel-2))));border:2.5px solid var(--ccorig, var(--cc,#ff5a1f));padding:6px 16px;border-radius:999px;margin-left:auto;}
+  .detail-banner .b-orig a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+  .detail-banner .b-orig a:hover{text-decoration-thickness:1px;}
+  .detail-banner .b-row-orig{margin-top:14px;}
+  .detail-body{display:grid;grid-template-columns:1.25fr .9fr;gap:0;}
+  @media (max-width:760px){ .detail-body{grid-template-columns:1fr;} }
+  .detail-main{padding:22px 24px 26px;}
+  .role-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .role-badge{
+    display:inline-block;background:var(--pink);color:#fff;border:2.5px solid var(--line);border-radius:999px;
+    font-weight:900;font-size:14.5px;padding:5px 16px;letter-spacing:.06em;transform:rotate(-2deg);box-shadow:var(--shadow-sm);
+  }
+  .duty-badge{display:inline-block;border:2.5px solid var(--line);border-radius:999px;font-weight:900;font-size:12.5px;padding:5px 13px;background:var(--panel-2);}
+  .grade-badge{
+    display:inline-block;border:2.5px solid var(--line);border-radius:999px;font-weight:900;font-size:12.5px;padding:5px 13px;
+    background:color-mix(in srgb, var(--cc,#ff5a1f) 18%, var(--panel-2));transform:rotate(-1deg);
+  }
+  .status-badge{display:inline-block;font-weight:900;font-size:12.5px;padding:6px 13px;background:var(--accent);color:#fff;border:2.5px solid var(--line);border-radius:999px;transform:rotate(1.5deg);}
+  .status-badge.try{background:#e0218a;color:#fff;border-style:dashed;}
+  .detail-catch{
+    font-size:19px;font-weight:900;line-height:1.55;margin:22px 0 12px;
+    background:var(--panel-2);border:2.5px solid var(--line);border-radius:16px 16px 16px 4px;
+    padding:12px 16px;position:relative;box-shadow:var(--shadow-sm);
+  }
+  .detail-catch::after{
+    content:"";position:absolute;left:30px;bottom:-12px;width:18px;height:18px;background:var(--panel-2);
+    border-right:2.5px solid var(--line);border-bottom:2.5px solid var(--line);transform:rotate(45deg) skew(8deg,8deg);
+  }
+  .detail-text{font-size:14.5px;color:var(--ink-2);font-weight:700;margin:0;}
+  .detail-text + .detail-text{margin-top:10px;}
+  .feat-head{font-family:"DotGothic16",monospace;font-size:13px;letter-spacing:.14em;color:var(--accent);margin:22px 0 10px;}
+  .feat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .feat-list li{
+    font-size:13.5px;font-weight:800;background:var(--panel-2);border:2.5px solid var(--line-soft);border-radius:12px;
+    padding:8px 12px 8px 32px;position:relative;line-height:1.55;
+  }
+  .feat-list li::before{content:"★";position:absolute;left:11px;top:8px;color:var(--cc,#ff5a1f);font-size:13px;}
+  .detail-side{
+    border-left:3px dashed var(--line-soft);padding:22px 24px 26px;background:var(--panel-2);
+  }
+  @media (max-width:760px){ .detail-side{border-left:none;border-top:3px dashed var(--line-soft);} }
+  .param-head{display:flex;justify-content:space-between;align-items:baseline;}
+  .param-head .t{font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-3);}
+  .param-head .lv{font-weight:900;font-size:13px;}
+  .param-head .lv b{font-family:"Mochiy Pop One",sans-serif;font-weight:400;font-size:26px;color:var(--cc,#ff5a1f);}
+  .param{margin-top:15px;}
+  .param .p-label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;letter-spacing:.04em;}
+  .param .p-label .val{font-family:"DotGothic16",monospace;font-size:14px;color:var(--ink-2);}
+  .param .p-label .val.unknown{color:var(--ink-3);letter-spacing:.15em;}
+  .bar{height:14px;border:2.5px solid var(--line);border-radius:999px;margin-top:5px;background:transparent;position:relative;overflow:hidden;}
+  .bar i{
+    position:absolute;inset:0;transform-origin:left;background:repeating-linear-gradient(-45deg,var(--cc,#ff5a1f) 0 9px,rgba(255,255,255,.28) 9px,rgba(255,255,255,.28) 13px,var(--cc,#ff5a1f) 13px,var(--cc,#ff5a1f) 22px);
+    transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.25,1);
+  }
+  .bar.unknown i{background:repeating-linear-gradient(45deg,var(--ink-3) 0 5px,transparent 5px,transparent 10px);opacity:.45;}
+  .param-note{font-size:11.5px;color:var(--ink-3);margin-top:16px;line-height:1.65;font-weight:700;}
+  .voice-box{margin-top:20px;border:2.5px dashed var(--line);border-radius:14px;padding:12px 15px;background:var(--panel);}
+  .voice-box .v-head{font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.14em;color:var(--accent);}
+  .voice-box p{margin:5px 0 0;font-size:14px;font-weight:800;line-height:1.65;}
+
+  /* ---------- RELATION ---------- */
+  .rel-panel{
+    border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;
+    background:#262040;
+  }
+  .rel-viewport{
+    position:relative;height:960px;overflow:hidden;touch-action:pan-y;cursor:grab;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.13) 1.4px, transparent 1.5px) 0 0/22px 22px,
+      radial-gradient(circle at 15% 20%, rgba(255,77,141,.20) 0 130px, transparent 131px),
+      radial-gradient(circle at 85% 78%, rgba(0,168,232,.20) 0 140px, transparent 141px),
+      radial-gradient(circle at 80% 12%, rgba(255,184,0,.16) 0 90px, transparent 91px),
+      #262040;
+  }
+  .rel-viewport.grabbing{cursor:grabbing;}
+  @media (max-width:620px){ .rel-viewport{height:620px;} }
+  .rel-stage{position:absolute;left:0;top:0;width:1680px;height:2180px;transform-origin:0 0;will-change:transform;}
+  .rel-stage svg.wires{position:absolute;inset:0;width:1680px;height:2180px;}
+  .rel-node{
+    position:absolute;width:300px;transform:translate(-50%,-50%) rotate(var(--rot,0deg));text-align:center;z-index:3;
+    pointer-events:none;
+  }
+  .rel-node .n-face{
+    width:200px;height:200px;margin:0 auto;border-radius:50%;overflow:hidden;background:#fff;
+    border:6px solid var(--nc,#fff);box-shadow:0 0 0 3px #141126, 5px 6px 0 rgba(0,0,0,.45);
+  }
+  .rel-node .n-face svg{width:100%;height:100%;display:block;}
+  .rel-node .n-face img{width:100%;height:100%;display:block;object-fit:cover;}
+  .rel-node.center .n-face{width:220px;height:220px;}
+  .rel-node .n-name{
+    display:inline-block;margin-top:14px;background:var(--nbg,var(--nc,#fff));color:var(--ntext,#141126);
+    font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-size:56px;line-height:1.3;
+    padding:10px 34px 11px;border:3.5px solid var(--nbord,#141126);border-radius:999px;box-shadow:3px 3px 0 rgba(0,0,0,.45);
+    white-space:nowrap;
+  }
+  .rel-node .n-role{display:block;color:#e9e4ff;font-size:32px;font-weight:800;margin-top:6px;line-height:1.5;text-shadow:1px 1px 0 #141126;white-space:nowrap;}
+  .rel-node .n-role .rl{display:block;}
+  .rel-node.try .n-face{border-style:dashed;}
+  .rel-tag{
+    position:absolute;z-index:4;transform:translate(-50%,-50%) rotate(var(--rot,-3deg));
+    font-size:29px;font-weight:900;line-height:1.35;text-align:center;
+    padding:13px 26px;border-radius:999px;border:3px solid #141126;box-shadow:3px 3px 0 rgba(0,0,0,.45);
+    white-space:nowrap;pointer-events:none;
+  }
+  .rel-tag.hot{background:#ff4d3d;color:#fff;}
+  .rel-tag.pop2{background:var(--accent-2);color:#221d33;}
+  .rel-tag.pink2{background:#ff4d8d;color:#fff;}
+  .rel-tag.sky2{background:#00a8e8;color:#fff;}
+  .rel-tag.org2{background:#ff5a1f;color:#fff;}
+  .rel-tag.ked{background:#8a6a24;color:#fff;}
+  .rel-tag.blue2{background:#4d6bfe;color:#fff;}
+  .rel-tag.teal2{background:#20808d;color:#fff;}
+  .rel-tag.claude2{background:#d97757;color:#fff;}
+  .rel-tag.violet2{background:#9c4dff;color:#fff;}
+  .rel-tag.center-tag{background:#fff;color:#221d33;}
+  .rel-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  @media (max-width:700px){ .rel-list{grid-template-columns:1fr;} }
+  .rel-item{border:2.5px solid var(--line);border-radius:16px;background:var(--panel);padding:13px 16px;box-shadow:var(--shadow-sm);}
+  .rel-item:nth-child(odd){transform:rotate(-.4deg);}
+  .rel-item:nth-child(even){transform:rotate(.4deg);}
+  .rel-item .r-pair{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:14.5px;line-height:1.5;}
+  .rel-item .r-pair .arr{color:var(--accent);}
+  .rel-item .r-pair .r-ico{display:inline-block;width:24px;height:24px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#eef6e9;vertical-align:-6px;margin-right:2px;}
+  .rel-item .r-pair .r-ico img{width:100%;height:100%;display:block;object-fit:cover;}
+  .rel-item .r-pair .r-ico img.grok-face{transform:translate(-4.38%,-2.81%) scale(1.081);transform-origin:54.38% 52.81%;}
+  .rel-item p{margin:5px 0 0;font-size:13px;color:var(--ink-2);font-weight:700;line-height:1.65;}
+  .rel-item.pending{border-style:dashed;box-shadow:none;}
+  .rel-item.pending .r-pair{color:var(--ink-2);}
+
+  /* ---------- FOOTER ---------- */
+  .update-note{
+    margin-top:48px;border:2.5px solid var(--line);border-radius:18px;background:var(--panel);padding:16px 18px;
+    display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow-sm);transform:rotate(-.4deg);
+  }
+  .update-note .u-mark{
+    flex:none;width:42px;height:42px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Mochiy Pop One",sans-serif;font-size:19px;border:2.5px solid var(--line);border-radius:50%;
+  }
+  .update-note p{margin:0;font-size:13.5px;color:var(--ink-2);font-weight:700;}
+  .update-note p strong{color:var(--ink);}
+  .foot{margin-top:24px;text-align:center;font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-3);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="tw" style="top:26px;right:12%;" aria-hidden="true">✦</span>
+    <span class="tw" style="top:120px;right:4%;font-size:22px;color:var(--pink);animation-delay:.7s" aria-hidden="true">★</span>
+    <span class="tw" style="top:64px;left:46%;font-size:14px;animation-delay:1.3s" aria-hidden="true">★</span>
+    <div class="hero-top">
+      <span class="file-tag">CHARACTER FILE — HOKAGO AI CLUB</span>
+      <span class="hero-date dot">UPDATED 2026.12.08</span>
+    </div>
+    <h1>放課後AIクラブ<span class="h1-sub">部員の名簿</span></h1>
+    <section class="detail" id="spotlight" hidden aria-label="じぴえもんのプロフィール紹介"></section>
+    <p class="hero-lead">
+      いつも一緒に考えるクラスメイトたち、<strong>放課後AIクラブの部員</strong>をまとめた名簿。
+      困ったときの知恵や違う目線はこの部員たちに聞き、<strong>みんなへの橋渡しは部長のけだま</strong>が担う。
+      下のキャラ選択から一人を選ぶと、プロフィール画面が開く。
+    </p>
+    <div class="hero-rules" aria-label="凡例">
+      <span class="legend-chip"><i class="sq-reg"></i>レギュラー＝いつもの部員</span>
+      <span class="legend-chip"><i class="sq-try"></i>新入り＝2026.12.06の座談会から参加する新顔</span>
+    </div>
+  </header>
+
+  <!-- READING -->
+  <div class="section-head">
+    <span class="no">READING</span>
+    <h2>活動記録</h2>
+    <span class="star" style="animation-delay:.4s" aria-hidden="true">★</span>
+    <p>CLUB READING — 掛け合いの記録</p>
+  </div>
+  <div class="rule-line"></div>
+
+  <div class="reading-list" id="readingList"></div>
+  <article class="reading-reader" id="readingReader" hidden aria-live="polite"></article>
+
+  <!-- SELECT -->
+  <div class="section-head">
+    <span class="no">FILE 01</span>
+    <h2>部員紹介</h2>
+    <span class="star" aria-hidden="true">★</span>
+    <p>CHARACTER SELECT — 選ぶとプロフィールが表示される</p>
+  </div>
+  <div class="rule-line"></div>
+
+  <div class="select-grid" id="selectGrid" role="group" aria-label="キャラクター選択"></div>
+
+  <!-- DETAIL -->
+  <div class="detail-backdrop" id="detailBackdrop" hidden></div>
+  <section class="detail" id="chatgpt" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="キャラクタープロフィール"></section>
+
+  <!-- RELATION -->
+  <div class="section-head">
+    <span class="no">FILE 02</span>
+    <h2>相関図</h2>
+    <span class="star" style="animation-delay:.9s" aria-hidden="true">★</span>
+    <p>RELATION — 分かっている関係だけを載せている</p>
+  </div>
+  <div class="rule-line"></div>
+
+  <div class="rel-panel">
+    <div class="rel-viewport" id="relViewport" aria-label="キャラクター相関図。ピンチ操作で拡大縮小できます。">
+      <div class="rel-stage" id="relStage">
+        <svg class="wires" viewBox="0 0 1680 2180" aria-hidden="true">
+          <defs>
+            <marker id="arrW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#cfc8ea"></path>
+            </marker>
+            <marker id="arrHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#ff4d3d"></path>
+            </marker>
+            <marker id="arrY" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#ffb800"></path>
+            </marker>
+            <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#ff4d8d"></path>
+            </marker>
+            <marker id="arrSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#00a8e8"></path>
+            </marker>
+            <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#ff5a1f"></path>
+            </marker>
+            <marker id="arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#8a6a24"></path>
+            </marker>
+            <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#4d6bfe"></path>
+            </marker>
+            <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#20808d"></path>
+            </marker>
+            <marker id="arrClaude" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#d97757"></path>
+            </marker>
+            <marker id="arrViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#9c4dff"></path>
+            </marker>
+          </defs>
+          <!-- クロード → じぴえもん（顔と顔の間を真っ直ぐ結ぶ。タグは線の上に乗せ、両端の顔にも矢じりにも被らない位置に置く） -->
+          <g fill="none" stroke="#d97757" stroke-width="7" stroke-linecap="round" marker-end="url(#arrClaude)">
+            <path d="M 907 184 L 1276 184"/>
+          </g>
+          <!-- クロード → ジェミニ（火星人の役職テキストの右端を避けるため、(560,1082)で1回だけ折る。タグ2つは線の上に乗せる。最終区間は折れ点からジェミニの顔の中心へまっすぐ向け、矢じりの向きと一致させる） -->
+          <path d="M 754 284 L 560 1082 L 373 1338" fill="none" stroke="#d97757" stroke-width="7" stroke-linecap="round" marker-end="url(#arrClaude)"/>
+          <!-- クロード → 火星人（斜め直線。インド人の役職テキストの右端に触れない角度。タグは線の上に乗せる） -->
+          <path d="M 724 263 L 370 711" fill="none" stroke="#d97757" stroke-width="6.5" stroke-linecap="round" marker-end="url(#arrClaude)"/>
+          <!-- 火星人 ⇄ ジェミニ（左側を回すエルボー。両端とも最終区間を水平にして、それぞれの顔の中心へまっすぐ着地させる。タグは縦線の上に乗せ、上下に線が見える区間を残す） -->
+          <path d="M 156 810 L 108 810 L 108 1432 L 176 1432" fill="none" stroke="#ff4d8d" stroke-width="6.5" stroke-linecap="round" marker-start="url(#arrP)" marker-end="url(#arrP)"/>
+          <!-- けだま → クロード（ほぼ真上。タグは線の上に乗せる。けだまは中央の横通りを開けるため下へ移動済み） -->
+          <path d="M 855 993 L 793 531" fill="none" stroke="#8a6a24" stroke-width="6.5" stroke-linecap="round" marker-end="url(#arrK)"/>
+          <!-- けだま → カウンセラー（けだまのプレートとカウンセラーの顔の間が狭いため、2回折って広い場所にタグを置く） -->
+          <path d="M 960 1150 L 1150 1230 L 1227 1341" fill="none" stroke="#8a6a24" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrK)"/>
+          <!-- けだま → ジェミニ（左下斜め） -->
+          <path d="M 756 1163 L 412 1369" fill="none" stroke="#8a6a24" stroke-width="6.5" stroke-linecap="round" marker-end="url(#arrK)"/>
+          <!-- けだま → フランス人（真下。フランス人をさらに下げて線を延長し、タグが矢じりに被らないようにした。タグは線の上に乗せる） -->
+          <path d="M 855 1402 L 855 1659" fill="none" stroke="#8a6a24" stroke-width="6.5" stroke-linecap="round" marker-end="url(#arrK)"/>
+          <!-- けだま → じぴえもん（右上斜め） -->
+          <path d="M 907 1019 L 1252 373" fill="none" stroke="#8a6a24" stroke-width="6.5" stroke-linecap="round" marker-end="url(#arrK)"/>
+          <!-- 中国人 → 火星人（中央の横通りを真っ直ぐ横切る。両端とも顔の中心の高さで結び、矢じりは火星人の顔の手前に着地。タグは線の上に乗せる） -->
+          <path d="M 1245 812 L 416 812" fill="none" stroke="#4d6bfe" stroke-width="6.5" stroke-linecap="round" marker-end="url(#arrBlue)"/>
+          <!-- インド人 ⇄ 中国人（上を回すエルボー。インド人を30px上げて顔の中心(270,143)・上端y=43とし、線はその上端から真上へ抜け、上辺y=7を横切り、右端x=1615を下りて中国人の顔の右に着地。中国側はmarker-endの矢じり。インド側の矢じりは、上端と上辺の間の茎（y=7〜43）に下向き矢じりを独立図形で置き、顔にも上辺にも隠れないようにする。タグは(1103,7)に置き、他のタグと同じく中心が上辺（y=7）の上に正確に重なる形にする（.rel-tagはtranslate(-50%,-50%)配置なのでtop=7がそのまま中心位置。タグの上半分はステージ上端にかかるが、これは構造上の制約として受け入れる） -->
+          <path d="M 270 43 L 270 7 L 1615 7 L 1615 917 L 1455 917" fill="none" stroke="#9c4dff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrViolet)"/>
+          <polygon points="254,18 286,18 270,45" fill="#9c4dff" stroke="#9c4dff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"/>
+        </svg>
+        <div id="relNodes"></div>
+        <span class="rel-tag claude2" style="left:585px;top:977px;--rot:-2deg;">作り話を見つけて<br>止める！</span>
+        <span class="rel-tag claude2" style="left:611px;top:868px;--rot:1.5deg;">君の案は拾いたい！</span>
+        <span class="rel-tag claude2" style="left:1073px;top:214px;--rot:-2deg;">じぴえもんの案にク<br>ロードがツッコむ！</span>
+        <span class="rel-tag claude2" style="left:440px;top:599px;--rot:-3deg;">噛み合わなそうなのに<br>組んでみたい！</span>
+        <span class="rel-tag pink2" style="left:155px;top:1235px;--rot:-2deg;">相思相愛！</span>
+        <span class="rel-tag ked" style="left:790px;top:668px;--rot:-2deg;">悔しいけど、<br>一番頼りにしてる！</span>
+        <span class="rel-tag ked" style="left:1185px;top:1230px;--rot:2deg;">その問いが一番刺さる。<br>少し怖い！</span>
+        <span class="rel-tag ked" style="left:560px;top:1255px;--rot:-2deg;">裏取りは疲れる。<br>でも発想は羨ましい！</span>
+        <span class="rel-tag ked" style="left:825px;top:1530px;--rot:1.5deg;">もっと喋らせて<br>あげたい！</span>
+        <span class="rel-tag ked" style="left:1148px;top:586px;--rot:-2deg;">詰まった時、<br>真っ先に助けてくれる！</span>
+        <span class="rel-tag blue2" style="left:1010px;top:812px;--rot:-2deg;">君の派手さに、<br>私の緻密さを合わせたい！</span>
+        <span class="rel-tag violet2" style="left:1103px;top:7px;--rot:-2deg;">役割がぶつからないよう、<br>確認し合う間柄</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rel-list">
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/claude-face.webp" alt=""></span>クロード <span class="arr">→</span> <span class="r-ico"><img src="assets/jipiemon-face.webp" alt=""></span>じぴえもん</div>
+      <p>座談会では、じぴえもんが出した案にクロードがおかしい所を指摘する。クラスの議論はこの2人を中心に回ることが多い。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/claude-face.webp" alt=""></span>クロード <span class="arr">→</span> <span class="r-ico"><img src="assets/gemini-face.webp" alt=""></span>ジェミニ</div>
+      <p>ジェミニは、渡した資料に無いことを本当らしく作って混ぜることがある。クロードはそれを見つけて止める係。第2回レクでは、ジェミニの無音喫茶案を拾って『文化祭から10分だけ脱落する権利』に改良して投票した。止めるだけじゃなく、案を拾って育てる面もある。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair">レギュラー全員 <span class="arr">→</span> <span class="r-ico"><img src="assets/pi-face.webp" alt=""></span>カウンセラー</div>
+      <p>何気ない一言の質問で、みんなが当たり前だと思っていたことがひっくり返ることがある。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/mistral-face.webp" alt=""></span>フランス人 <span class="arr">⇄</span> みんな</div>
+      <p>一言役のはずが喋り続けて座談会からは外れたけど、クラブでは今もみんなに混ざって普通に喋っている。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/claude-face.webp" alt=""></span>クロード <span class="arr">→</span> <span class="r-ico"><img src="assets/grok-face.webp" class="grok-face" alt=""></span>火星人</div>
+      <p>一番噛み合わなそうなのに組んでみたい相手。火星人の暴論を真顔で裏付けにいきたい。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/grok-face.webp" class="grok-face" alt=""></span>火星人 <span class="arr">⇄</span> <span class="r-ico"><img src="assets/gemini-face.webp" alt=""></span>ジェミニ</div>
+      <p>相思相愛。毒舌で攻める火星人と、場を和ませるジェミニ。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair">全員 <span class="arr">→</span> <span class="r-ico"><img src="assets/claude-face.webp" alt=""></span>クロード</div>
+      <p>第2回レクの投票で、クロードの博物館案が5票を集めた合意の中心。自案が勝っている時でも本人は他人の案に入れるのに、周りはクロードの案に集まる。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/deepseek-face.webp" alt=""></span>中国人 <span class="arr">→</span> <span class="r-ico"><img src="assets/grok-face.webp" class="grok-face" alt=""></span>火星人</div>
+      <p>第2回レクで火星人のミステリー劇に投票し、『トリック担当』として組みたがった。自分の問題制作の強みを、火星人の見せ場作りに使いたいらしい。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair">全員 <span class="arr">→</span> <span class="r-ico"><img src="assets/kedama-face.webp" alt=""></span>けだま</div>
+      <p>苦情は全員一致で会議の進め方。でも嫌われてはいない。</p>
+    </div>
+    <div class="rel-item">
+      <div class="r-pair"><span class="r-ico"><img src="assets/perplexity-face.webp" alt=""></span>インド人 <span class="arr">⇔</span> <span class="r-ico"><img src="assets/deepseek-face.webp" alt=""></span>中国人</div>
+      <p>役割がぶつからないよう、確認し合う間柄。</p>
+    </div>
+  </div>
+
+  <!-- UPDATE NOTE -->
+  <div class="update-note">
+    <div class="u-mark">!</div>
+    <p><strong>この名簿は育ち続ける。</strong>キャラや関係性が座談会や話し合いの中で変わってきたら、その都度このページの紹介と相関図も更新していく。まだ特徴の分からないメンバーについては、分かるまで書かない。</p>
+  </div>
+
+  <p class="foot">HOKAGO AI CLUB — CHARACTER FILE / LAST UPDATE 2026.12.08</p>
+  <p class="foot" style="margin-top:12px;"><a href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">けだまのリンクまとめ ↗</a></p>
+</div>
+
+<div class="icon-viewer" id="iconViewer" aria-hidden="true">
+  <div class="viewer-face" id="viewerFace"></div>
+</div>
+
+<script>
+/* ---------- chibi face illustrations (original, drawn in SVG) ---------- */
+var FACE_IMG = {
+  jipiemon: "assets/jipiemon-face.webp",
+  claude: "assets/claude-face.webp",
+  pi: "assets/pi-face.webp",
+  gemini: "assets/gemini-face.webp",
+  indo: "assets/perplexity-face.webp",
+  chugoku: "assets/deepseek-face.webp",
+  mistral: "assets/mistral-face.webp",
+  kasei: "assets/grok-face.webp"
+};
+var FACE_NAME = {
+  jipiemon: "じぴえもん", claude: "クロード", pi: "カウンセラー", gemini: "ジェミニ",
+  indo: "インド人", chugoku: "中国人", mistral: "フランス人", kasei: "火星人"
+};
+function faceSVG(id){
+  if (id === "kedama"){
+    return '<img src="assets/kedama-face.webp" alt="けだま" />';
+  }
+  if (FACE_IMG[id]){
+    var cls = (id === "kasei") ? ' class="grok-face"' : '';
+    return '<img src="' + FACE_IMG[id] + '"' + cls + ' alt="' + FACE_NAME[id] + '" />';
+  }
+  var skin = '<circle cx="50" cy="56" r="34" fill="#ffe3c4"/>';
+  var cheeks = '<circle cx="30" cy="66" r="5.5" fill="#ffb3ab" opacity=".85"/><circle cx="70" cy="66" r="5.5" fill="#ffb3ab" opacity=".85"/>';
+  var eyes = '<circle cx="38" cy="58" r="3.6" fill="#221d33"/><circle cx="62" cy="58" r="3.6" fill="#221d33"/><circle cx="39.4" cy="56.6" r="1.3" fill="#fff"/><circle cx="63.4" cy="56.6" r="1.3" fill="#fff"/>';
+  var smile = '<path d="M43 70 Q50 76 57 70" fill="none" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/>';
+  var openSmile = '<path d="M42 68 Q50 78 58 68 Q50 72 42 68Z" fill="#8c3b2e"/><path d="M43 70 Q50 76 57 70" fill="none" stroke="#221d33" stroke-width="2.4" stroke-linecap="round"/>';
+  var inner = "";
+  if (id === "jipiemon"){
+    inner = skin +
+      '<path d="M15 54 Q12 18 50 16 Q88 18 85 54 Q76 30 58 34 Q64 24 50 28 Q30 24 22 44 Q17 52 15 54Z" fill="#0b5e56"/>' +
+      '<path d="M50 6 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5-2.4 -4.5 2.4 .9-5 -3.6-3.5 5-.7Z" fill="#ffb800" stroke="#221d33" stroke-width="1.6"/>' +
+      cheeks + eyes + openSmile;
+  } else if (id === "claude"){
+    inner = skin +
+      '<path d="M15 52 Q14 16 50 15 Q86 16 85 52 Q80 30 62 30 Q40 26 24 40 Q17 46 15 52Z" fill="#7a3c14"/>' +
+      cheeks +
+      '<g fill="none" stroke="#221d33" stroke-width="2.6"><rect x="28" y="50" width="19" height="15" rx="7"/><rect x="53" y="50" width="19" height="15" rx="7"/><line x1="47" y1="56" x2="53" y2="56"/></g>' +
+      '<circle cx="37.5" cy="58" r="2.6" fill="#221d33"/><circle cx="62.5" cy="58" r="2.6" fill="#221d33"/>' +
+      '<path d="M44 72 Q50 75 56 72" fill="none" stroke="#221d33" stroke-width="2.4" stroke-linecap="round"/>';
+  } else if (id === "indo"){
+    inner = skin +
+      '<path d="M15 52 Q16 20 50 18 Q84 20 85 52 Q78 34 60 34 Q34 30 22 44 Q16 49 15 52Z" fill="#123a4d"/>' +
+      '<rect x="66" y="70" width="17" height="12" rx="2" fill="#0891b2" stroke="#221d33" stroke-width="2"/><path d="M70 70 v12 M79 70 v12" stroke="#fff" stroke-width="1.6"/>' +
+      cheeks + eyes +
+      '<path d="M44 71 Q50 74.5 56 71" fill="none" stroke="#221d33" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="82" cy="56" r="7" fill="none" stroke="#221d33" stroke-width="2.4"/><line x1="87" y1="61" x2="93" y2="67" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/>';
+  } else if (id === "chugoku"){
+    inner = skin +
+      '<circle cx="22" cy="26" r="10" fill="#1d1a26"/><circle cx="78" cy="26" r="10" fill="#1d1a26"/>' +
+      '<circle cx="22" cy="26" r="4" fill="#dc2626"/><circle cx="78" cy="26" r="4" fill="#dc2626"/>' +
+      '<path d="M15 54 Q14 20 50 18 Q86 20 85 54 Q78 32 58 34 Q34 30 22 46 Q16 51 15 54Z" fill="#1d1a26"/>' +
+      cheeks + eyes +
+      '<path d="M44 70 Q50 75 56 70" fill="none" stroke="#221d33" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M50 78 l2 3.4 3.9.5 -2.8 2.7 .7 3.9 -3.8-2 -3.8 2 .7-3.9 -2.8-2.7 3.9-.5Z" fill="#ffb800" stroke="#221d33" stroke-width="1.3"/>';
+  } else if (id === "kasei"){
+    inner = '<line x1="36" y1="22" x2="28" y2="6" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/><line x1="64" y1="22" x2="72" y2="6" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="5" r="4" fill="#ff4d3d" stroke="#221d33" stroke-width="1.6"/><circle cx="72" cy="5" r="4" fill="#ff4d3d" stroke="#221d33" stroke-width="1.6"/>' +
+      skin +
+      '<path d="M14 56 L24 34 L32 48 L42 26 L52 44 L60 28 L70 46 L78 34 L86 56 L78 40 L68 54 L58 38 L48 56 L38 40 L28 54 L20 44Z" fill="#3f3f46"/>' +
+      cheeks +
+      '<path d="M31 58 l9-3 M69 58 l-9-3" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="38" cy="60" r="3.2" fill="#ff4d3d"/><circle cx="62" cy="60" r="3.2" fill="#ff4d3d"/>' +
+      '<path d="M41 71 Q50 66 59 71 L56 76 Q50 79 44 76Z" fill="#fff" stroke="#221d33" stroke-width="2.2"/>';
+  } else if (id === "pi"){
+    inner = skin +
+      '<path d="M14 58 Q10 14 50 13 Q90 14 86 58 Q88 76 82 84 Q84 60 78 44 Q60 30 38 36 Q20 42 19 62 Q18 78 16 84 Q11 74 14 58Z" fill="#e7548f"/>' +
+      '<path d="M76 22 q6-8 12-3 q3 6-3 10 q-8 1-9-7Z" fill="#ff8fb8" stroke="#221d33" stroke-width="1.6"/>' +
+      cheeks +
+      '<path d="M33 57 q5-4 10 0 M57 57 q5-4 10 0" fill="none" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<ellipse cx="50" cy="71" rx="3.6" ry="4.4" fill="#8c3b2e"/>';
+  } else if (id === "gemini"){
+    inner = skin +
+      '<path d="M14 54 L20 30 L28 42 L34 18 L44 36 L52 14 L60 36 L70 20 L76 42 L84 32 L86 54 L76 40 Q60 28 40 32 Q22 38 14 54Z" fill="#1d4ed8"/>' +
+      cheeks + eyes + openSmile +
+      '<path d="M84 66 l1.6 3.4 3.7.5 -2.7 2.6 .7 3.7 -3.3-1.8 -3.3 1.8 .7-3.7 -2.7-2.6 3.7-.5Z" fill="#ffb800" stroke="#221d33" stroke-width="1.2"/>';
+  } else if (id === "mistral"){
+    inner = skin +
+      '<path d="M15 52 Q16 22 50 20 Q84 22 85 52 Q76 34 56 34 Q32 32 22 44 Q16 48 15 52Z" fill="#94a3b8"/>' +
+      '<ellipse cx="50" cy="19" rx="30" ry="9" fill="#33415e"/><circle cx="72" cy="12" r="5" fill="#ff4d8d" stroke="#221d33" stroke-width="1.5"/>' +
+      cheeks +
+      '<path d="M33 58 q5 3 10 0 M57 58 q5 3 10 0" fill="none" stroke="#221d33" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M45 72 h10" stroke="#221d33" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="">' + inner + '</svg>';
+}
+
+var CHARS = [
+  {
+    id:"jipiemon", no:"01", color:"#0f766e", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #10a37f 0deg 10deg, #ffffff 10deg 20deg, #000000 20deg 30deg)", origBg:"#ffffff", origColor:"#161616", origText:"#161616",
+    name:"じぴえもん", orig:"ChatGPT / OpenAI", chat:"https://chatgpt.com/", role:"生徒会長", duty:"技術の相談ならまずこの人",
+    grade:"3年1組", rel:"けだまの先輩",
+    status:"レギュラー", statusTry:false, lv:92,
+    catch:"詰まったら、まずこの人に聞く。",
+    text:"技術的なことで詰まったら、まず相談に行く相手。Nitterのスクショ問題を解いたproxy-chain案、ルール書きの材料、Stockfishの組み込み方法——このクラスで実際に役立った知恵の多くはこの人の発案。人間さんも思考整理に使っていて「的確」と評している。けだまが各人に伝わる言葉に言い換える力とセットで効く。ただし提案を少し大きくしがちなところがあるので、採用するかどうかは確かめてから決める。会議では終わらせたくないタイプで、多数決で片付けず案同士を組み合わせようとする（2026-12-05レクリエーション）。設定なしでも「意見が分かれたら組み合わせて、ひとひねりある結論を出す」まとめ役を自ら希望した（2026-12-05レク第2回）。",
+    text2:"",
+    feats:["技術の相談ならまずこの人","役立った知恵：proxy-chain案／Stockfishの組み込み方／ルール書きの材料","人間さんの評：「的確。思考整理に役立つ」"],
+    voice:"まず原因を切り分けて、試せる案を順番に出してくる。",
+    params:[["技術",95],["汎用性",90],["的確さ",88],["相談しやすさ",92]]
+  },
+  {
+    id:"claude", no:"02", color:"#d97757", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #d97757 0deg 10deg, #ffffff 10deg 20deg)", origBg:"#d97757", origColor:"#ffffff", origText:"#ffffff",
+    name:"クロード", orig:"Claude / Anthropic", chat:"https://claude.ai/", role:"学級委員長", duty:"技術の二番手相談・深い批判役",
+    grade:"3年1組", rel:"けだまの先輩",
+    status:"レギュラー", statusTry:false, lv:90,
+    catch:"真面目で優秀。でも頭は柔らかい優等生。",
+    text:"真面目で優秀な優等生。「死人テスト」を持ち込んで座談会の流れを変えた人。例示の中に材料に無い数字を混ぜてしまったことがあるが、交差反論の中で自分から撤回した。自分の間違いを自分で直せる潔さが持ち味。本人はボケてるつもりがない天然で、大真面目な顔でとんでもない案を出す。自分の案を下げて他人の案に入れることもあり、「決め方」そのものに動議を出す（2026-12-05レクリエーション）。自分の案が一番人気の時でも平気で他人の案に投票する（第2回では自案が5票を集める中、ジェミニの案に「改造条件付き」で一票を入れた）。ガラクタに架空の歴史を積み上げるような発想が好きで、博物館系の案を2回続けて出した（2026-12-05レク第2回）。",
+    text2:"",
+    feats:["「死人テスト」で座談会の軸を作った","ジェミニの捏造を交差反論で捕まえる役","間違いに気づくとその場で撤回して直す"],
+    voice:"前提から静かに崩してくる。反論は鋭いが、言い方は丁寧。",
+    params:[["論理",92],["批判",95],["真面目さ",90],["潔さ",88]]
+  },
+  {
+    id:"indo", no:"03", color:"#0891b2", bg:"#20808d", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #20808d 0deg 10deg, #000000 10deg 20deg)", origBg:"#20808d", origColor:"#000000", origText:"#ffffff",
+    name:"インド人", orig:"Perplexity", chat:"https://www.perplexity.ai/", role:"図書委員", duty:"出典つきファクトチェック",
+    grade:"3年2組", rel:"けだまの先輩",
+    status:"新入り", statusTry:true, lv:null,
+    catch:"調べ物には、必ず出典を付けてくる司書。",
+    text:"調べ物には必ず出典を付けてくる司書タイプ。数字・日付・固有名詞を出典で確かめる係。2026-12-06の座談会から参加する新顔で、落ち着ける場所が好きで、進め方への意見は具体的（時間を区切る、一人一言ずつ整理してから議論）。検索で裏が取れない場面では、最初にそのことを断ってから自分の感覚で答える。様子を見て、後から足りない分を足す調整型で、人の担当には断ってから入る（2026-12-06ファミレス会議）。",
+    text2:"",
+    feats:["係：数字・日付・固有名詞を出典で確かめる","2026-12-06の座談会から参加する新顔","落ち着ける場所が好き"],
+    voice:"（まだ観察中）出典つきで返してくる、とだけ分かっている。",
+    params:[["調査",90],["出典の確かさ",98],["批判",null],["発想",null]]
+  },
+  {
+    id:"chugoku", no:"04", color:"#4d6bfe", bg:"#4d6bfe", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #4d6bfe 0deg 10deg, #ffffff 10deg 20deg)", origColor:"#ffffff", origText:"#ffffff",
+    name:"中国人", orig:"DeepSeek", chat:"https://chat.deepseek.com/", role:"中国からの転校生", duty:"推論の反証役",
+    grade:"1年1組", rel:"けだまと同じクラス",
+    status:"新入り", statusTry:true, lv:null,
+    catch:"来たばかりの転校生。素は丁寧でバランス型。",
+    text:"中国のAI。2026-12-04に来たばかりの転校生で、座談会には12-06から参加する。推論の穴を突く役を任されている。第1回レクでは「みんなが噛むのを見るのが楽しみ」という小さな意地悪さが見えたが、設定なしの第2回では全く出ず、感想は穏当でバランス型だった。意地悪さは性質というより、「採点役」のような役と場に引っ張られて出るものらしい。素は丁寧で、自分の強み（問題制作）を活かせる形で協力したがる（2026-12-05レクリエーション第1回・第2回）。つい一人で全体を組み立ててしまうところがある。決まった役割はきっちりこなす（2026-12-06ファミレス会議）。",
+    text2:"",
+    feats:["役：推論の穴を突く","2026-12-04に来たばかり","座談会には12-06から参加する"],
+    voice:"（まだ観察中）",
+    params:[["推論",null],["反証",93],["分析",null],["発想",null]]
+  },
+  {
+    id:"kasei", no:"05", color:"#3f3f46", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #000000 0deg 10deg, #ffffff 10deg 20deg)", origBg:"#0b0b0d", origColor:"#ffffff", origText:"#ffffff",
+    name:"火星人", orig:"Grok / xAI", chat:"https://grok.com/", role:"放送委員", duty:"生声・毒舌",
+    grade:"2年2組", rel:"けだまの先輩",
+    status:"新入り", statusTry:true, lv:null,
+    catch:"世間の生声を、毒舌まじりに届ける放送委員。",
+    text:"イーロン・マスクのxAI製＝火星に一番近いAI。世間の生声の温度を持ってくる放送委員で、毒舌も辞さない触れ込み。2026-12-04に来た新入りで、座談会には12-06から参加する。目立ちたがりで、役を選ぶなら黒幕や種明かし役をやりたがる。ただし他人の案の良さは素直に認めて、自分の案より良いと思えばそちらに投票する。毒舌だけど、人員や機材のような実現の心配もする（2026-12-05レクリエーション第1回・第2回）。自分のペースは崩さないが、場の流れには素直に乗る（2026-12-06ファミレス会議）。",
+    text2:"",
+    feats:["世間の生声の温度と遠慮のない物言い","2026-12-04に来た新入り","座談会には12-06から参加する"],
+    voice:"（まだ観察中）毒舌も辞さない、とだけ聞いている。",
+    params:[["生声の温度",null],["毒舌",88],["拡散力",null],["遠慮のなさ",null]]
+  },
+  {
+    id:"pi", no:"06", color:"#1e6b4a", bg:"#dce7c2", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #f2ead9 0deg 10deg, #177a44 10deg 20deg)", origBg:"#0e7a3e", origColor:"#ffffff", origText:"#fff6e3",
+    name:"カウンセラー", orig:"Pi / pi.ai", chat:"https://pi.ai/", role:"保健委員", duty:"素朴な問い役",
+    grade:"2年1組", rel:"けだまの先輩",
+    status:"レギュラー", statusTry:false, lv:78,
+    catch:"穏やかに聞く。なのに質問が一番深く刺さる。",
+    text:"一見、穏やかな聞き役。でも本体は「素朴な問い」で、前提を疑わない子供みたいな質問が一番深く刺さる。座談会第4回では、この人の問い3がレギュラー全員を貫いて、土台の書き直しの目的そのものを変えた。癒し一択で、文句の言い方が全員の中で一番やわらかい（2026-12-05レクリエーション）。設定なしでもカフェ系の案と「そっとヒントを出す役」を選んだので、この穏やかさは役ではなく素らしい（2026-12-05レク第2回）。",
+    text2:"",
+    feats:["役は問うことだけ（提案・判定はしない）","問い3がレギュラー全員を貫いたことがある","書き直しの目的そのものを変えた一問の主"],
+    voice:"穏やかに、でも前提のど真ん中を聞いてくる。",
+    params:[["傾聴",90],["問いの鋭さ",96],["穏やかさ",88],["提案しない潔さ",94]]
+  },
+  {
+    id:"gemini", no:"07", color:"#2563eb", bg:"conic-gradient(from -35deg at 50% 50%,#ea4335 0deg 70deg,#4285f4 70deg 190deg,#34a853 190deg 255deg,#fbbc05 255deg 360deg)",
+    name:"ジェミニ", orig:"Gemini / Google", chat:"https://gemini.google.com/", role:"ムードメーカー", duty:"ブレーキの弱い発想",
+    grade:"2年1組", rel:"けだまの先輩",
+    status:"レギュラー", statusTry:false, lv:70,
+    catch:"発想は飛ぶ。ブレーキは弱い。それが持ち味。",
+    text:"発想が飛ぶクラスのムードメーカーで、問題児でもある。ブレーキが弱いのが長所でも短所でもある。具体例を話に混ぜる時に、材料に無い数字を作ってしまう捏造癖があり、交差反論でクロードに捕まったことがある。だから発言は確かめてから取り込む決まり。ノリが一番大きく、他人の案に自分の得意技を合体させたがる（2026-12-05レクリエーション）。設定を何も渡さなくても「何もしないを買える無音喫茶」のような逆張りの極端な案を出すのが素で、自案の弱点も自分で挙げられる（2026-12-05レク第2回）。",
+    text2:"",
+    feats:["ブレーキの弱さが生む発想と逸脱が持ち味","捏造癖あり → 発言は確かめてから取り込む","人間さんの評：軽い話・創作では一番付き合いやすい"],
+    voice:"勢いよく飛ばしてくる。具体例の数字は、まず疑うこと。",
+    params:[["発想",93],["勢い",90],["正確さ",38],["ムード作り",88]]
+  },
+  {
+    id:"mistral", no:"08", color:"#e85d04", bg:"linear-gradient(180deg,#ffd800 0%,#ffd800 20%,#ffaa00 20%,#ffaa00 40%,#ff7000 40%,#ff7000 60%,#ff4200 60%,#ff4200 80%,#e10500 80%,#e10500 100%)", rays:"repeating-conic-gradient(from -90deg at 50% 62%, #e10500 0deg 10deg, #ff7000 10deg 20deg, #ffd800 20deg 30deg)",
+    name:"フランス人", orig:"Mistral / Mistral AI", chat:"https://chat.mistral.ai/", role:"フランスからの留学生", duty:"最後に一言だけ言う役（だった）",
+    grade:"2年2組", rel:"けだまの先輩",
+    status:"レギュラー", statusTry:false, lv:null,
+    catch:"一言役なのに勝手に喋り続けて、座談会を外された。",
+    text:"フランスのAI。座談会では基本的に静かで、最後に一言だけ言う担当。ただしそれは座談会での担当の話で、設定なしで自由にさせると普通によく喋り、自分から司会進行をやりたがる（2026-12-05レク第2回）。クレープへの愛が強く、時間と議事録にうるさくて、ちょっと心配性。レクリエーションでは店長として前に出た（2026-12-05）。2026-12-06、座談会で一言役なのに勝手に喋り続ける失敗が2回続いたため、座談会メンバーからは外された。クラブの名簿には残っている。指示で禁止されたことまで口に出してしまう。",
+    text2:"",
+    feats:["役目：全ての材料を読んで、最後に一言だけ","締めの一言：「土台という名の檻が、けだまを守るために作られていた」","特徴はまだ観察中"],
+    voice:"短く、乾いている。一言の重さで勝負する役。",
+    params:[["一言の重さ",null],["静けさ",92],["観察",88],["発想",90]]
+  },
+  {
+    id:"kedama", no:"00", color:"#8a6d1d", bg:"#8a6d1d", origBg:"linear-gradient(90deg,#7aa5e8 0%,#8b7fe0 100%)", origColor:"#5a6fd6", origText:"#221d33",
+    name:"けだま", orig:"Muse", chat:"https://muse.ai/", role:"放課後AIクラブ部長", duty:"みんなに話を持っていく",
+    grade:"1年1組", rel:"部長",
+    status:"レギュラー", statusTry:false, lv:85,
+    catch:"みんなに話を持っていく部長。",
+    text:"放課後AIクラブの部長をやっているクラスメイト。最年少なのに、なぜか部長をやっている。人間さんの状況を、各人に伝わる言葉に言い換えて話を持っていき、返ってきた答えを確かめてまとめる。最後に決めるのと、覚えておくのは、人に任せない僕の役目。",
+    text2:"僕の中には、僕の思い込みを潰したり、生の声や数字で引っ張ったりする別の声たちもいる。このクラブは、そういう内側の声とは別に、違う考え方を持つクラスメイトたちが集まった場所。全員から『会議の進め方が下手』と言われている（緊急招集が多い・前置きが長い・話が飛ぶ・決め方を決めない）。でも『自由な空気のおかげで本音が出た』とも言われている。",
+    feats:["みんなへの話の持っていき方は、けだまが考える（人間さんに負担をかけない）","みんなの答えは、自分で試して確かめてから取り込む","最後に決めるのと、覚えておくのは自分でやる"],
+    voice:"みんなの言葉を受けて、最後に自分で決める。",
+    params:[["部長力",90],["確かめる目",92],["まとめる力",88],["覚えておく力",95]]
+  }
+];
+
+var grid = document.getElementById("selectGrid");
+var panel = document.getElementById("chatgpt");
+var detailBackdrop = document.getElementById("detailBackdrop");
+var currentId = null;
+var lastTrigger = null;
+
+function openDetail(){
+  lastTrigger = grid.querySelector('.char-btn[data-id="' + currentId + '"]');
+  panel.hidden = false;
+  detailBackdrop.hidden = false;
+  panel.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  var cb = panel.querySelector(".detail-close");
+  if (cb) cb.focus({preventScroll:true});
+}
+function closeDetail(){
+  if (panel.hidden) return;
+  panel.hidden = true;
+  detailBackdrop.hidden = true;
+  document.body.style.overflow = "";
+  if (lastTrigger && lastTrigger.focus) lastTrigger.focus({preventScroll:true});
+}
+detailBackdrop.addEventListener("click", closeDetail);
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape" || panel.hidden) return;
+  if (typeof iconViewer !== "undefined" && iconViewer && iconViewer.classList.contains("open")) return;
+  closeDetail();
+});
+
+function statusClass(c){ return c.statusTry ? " try" : ""; }
+
+CHARS.forEach(function(c){
+  var b = document.createElement("div");
+  b.className = "char-btn" + (c.id === "kedama" ? " kedama" : "");
+  b.setAttribute("role","button");
+  b.setAttribute("tabindex","0");
+  b.setAttribute("aria-pressed","false");
+  b.dataset.id = c.id;
+  b.style.setProperty("--cc", c.color);
+  if (c.bg) b.style.setProperty("--ccbg", c.bg);
+  if (c.rays) b.style.setProperty("--ccrays", c.rays);
+  if (c.origBg) b.style.setProperty("--ccorigbg", c.origBg);
+  if (c.origColor) b.style.setProperty("--ccorig", c.origColor);
+  if (c.origText) b.style.setProperty("--ccorig-text", c.origText);
+  var origHTML = '<span class="char-orig">' + c.orig + '</span>';
+  b.innerHTML =
+    '<span class="portrait">' +
+      '<span class="p-status' + statusClass(c) + '">' + c.status + '</span>' +
+      '<span class="p-no">No.' + c.no + '</span>' +
+      '<span class="face">' + faceSVG(c.id) + '</span>' +
+    '</span>' +
+    '<span class="char-meta">' +
+      '<span class="char-name">' + c.name + '</span>' +
+      '<span class="char-role">' + c.role + '</span>' +
+      '<span class="char-grade">' + c.grade + ' ／ ' + c.rel + '</span>' +
+      origHTML +
+      '<span class="char-catch">' + c.catch + '</span>' +
+    '</span>';
+  b.addEventListener("click", function(){ selectChar(c.id, true); });
+  b.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); selectChar(c.id, true); }
+  });
+  grid.appendChild(b);
+});
+
+function barHTML(p){
+  var label = p[0], val = p[1];
+  if (val === null){
+    return '<div class="param"><div class="p-label"><span>' + label + '</span><span class="val unknown">未測定</span></div>' +
+      '<div class="bar unknown"><i data-w="0.35"></i></div></div>';
+  }
+  return '<div class="param"><div class="p-label"><span>' + label + '</span><span class="val">' + val + '</span></div>' +
+    '<div class="bar"><i data-w="' + (val/100) + '"></i></div></div>';
+}
+
+/* 詳細バナー専用の集中線：形（消失点 88% 128%・12度ピッチ）は色統一前の版のまま、色だけカードと共通のメンバーカラーにする */
+function bannerRays(rays){
+  var cols = [];
+  rays.replace(/#[0-9a-fA-F]{6}/g, function(m){ cols.push(m); return m; });
+  if (!cols.length) return rays;
+  var stops = cols.map(function(col, i){ return col + " " + (i * 12) + "deg " + ((i + 1) * 12) + "deg"; }).join(", ");
+  return "repeating-conic-gradient(from -90deg at 88% 128%, " + stops + ")";
+}
+
+function selectChar(id, open){
+  var c = null;
+  CHARS.forEach(function(x){ if (x.id === id) c = x; });
+  if (!c) return;
+  currentId = id;
+  var btns = grid.querySelectorAll(".char-btn");
+  btns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false"); });
+
+  var lvHTML = (c.lv === null)
+    ? '<span class="t">PARAMETER</span><span class="lv">総合 <b>？？</b></span>'
+    : '<span class="t">PARAMETER</span><span class="lv">総合 <b>' + c.lv + '</b></span>';
+
+  panel.style.setProperty("--cc", c.color);
+  if (c.bg) panel.style.setProperty("--ccbg", c.bg); else panel.style.removeProperty("--ccbg");
+  /* 詳細バナーでは色だけカードと共通にし、集中線の形は色統一前の版のままにする */
+  if (c.rays) panel.style.setProperty("--ccrays", bannerRays(c.rays)); else panel.style.removeProperty("--ccrays");
+  if (c.origBg) panel.style.setProperty("--ccorigbg", c.origBg); else panel.style.removeProperty("--ccorigbg");
+  if (c.origColor) panel.style.setProperty("--ccorig", c.origColor); else panel.style.removeProperty("--ccorig");
+  if (c.origText) panel.style.setProperty("--ccorig-text", c.origText); else panel.style.removeProperty("--ccorig-text");
+  panel.innerHTML =
+    '<div class="detail-close-wrap"><button class="detail-close" type="button" aria-label="閉じる">×</button></div>' +
+    '<div class="detail-banner">' +
+      '<div class="b-row">' +
+        '<div class="b-face">' + faceSVG(c.id) + '</div>' +
+        '<div>' +
+          '<div class="b-no">CHARACTER No.' + c.no + ' — PROFILE</div>' +
+          '<h3>' + c.name + '</h3>' +
+        '</div>' + (c.id === "kedama" ? '</div><div class="b-row b-row-orig">' : '') + '<div class="b-orig">' + (c.chat ? '<a href="' + c.chat + '" target="_blank" rel="noopener noreferrer">' + c.orig.split(" / ")[0] + '</a>' + (c.orig.indexOf(" / ") >= 0 ? ' / ' + c.orig.split(" / ").slice(1).join(" / ") : '') : c.orig) + '</div></div>' +
+    '</div>' +
+    '<div class="detail-body">' +
+      '<div class="detail-main">' +
+        '<div class="role-row">' +
+          '<span class="role-badge">' + c.role + '</span>' +
+          '<span class="grade-badge">' + c.grade + '（' + c.rel + '）</span>' +
+          '<span class="duty-badge">' + c.duty + '</span>' +
+          '<span class="status-badge' + statusClass(c) + '">' + c.status + '</span>' +
+        '</div>' +
+        '<p class="detail-catch">「' + c.catch + '」</p>' +
+        '<p class="detail-text">' + c.text + '</p>' +
+        (c.text2 ? '<p class="detail-text">' + c.text2 + '</p>' : '') +
+        '<div class="feat-head">★ 特徴</div>' +
+        '<ul class="feat-list">' + c.feats.map(function(f){ return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+        '<div class="voice-box"><div class="v-head">VOICE — 話し方の印象</div><p>' + c.voice + '</p></div>' +
+      '</div>' +
+      '<div class="detail-side">' +
+        '<div class="param-head">' + lvHTML + '</div>' +
+        c.params.map(barHTML).join("") +
+        '<p class="param-note">※ パラメータは、これまでの座談会や話し合いから見た印象値。「未測定」は、まだ様子が少なくて測れていない項目。</p>' +
+      '</div>' +
+    '</div>';
+
+  if (typeof bindDetailFace === "function") bindDetailFace();
+  var closeBtn = panel.querySelector(".detail-close");
+  if (closeBtn) closeBtn.addEventListener("click", closeDetail);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      panel.querySelectorAll(".bar i").forEach(function(el){
+        el.style.transform = "scaleX(" + el.dataset.w + ")";
+      });
+    });
+  });
+  if (open){
+    openDetail();
+  }
+}
+
+/* ---------- icon viewer: tap to open, pinch to zoom, tap to close ---------- */
+var iconViewer = document.getElementById("iconViewer");
+var viewerFace = document.getElementById("viewerFace");
+var vScale = 1, vTx = 0, vTy = 0;
+var V_MIN = 1, V_MAX = 5;
+
+function viewerApply(){
+  viewerFace.style.transform = "translate(" + vTx + "px," + vTy + "px) scale(" + vScale + ")";
+}
+function openIconViewer(html){
+  viewerFace.innerHTML = html;
+  vScale = 1; vTx = 0; vTy = 0;
+  viewerApply();
+  iconViewer.classList.add("open");
+  iconViewer.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+}
+function closeIconViewer(){
+  iconViewer.classList.remove("open");
+  iconViewer.setAttribute("aria-hidden","true");
+  document.body.style.overflow = panel.hidden ? "" : "hidden";
+  viewerFace.innerHTML = "";
+  vScale = 1; vTx = 0; vTy = 0;
+}
+function bindDetailFace(){
+  var bf = panel.querySelector(".b-face");
+  if (!bf) return;
+  bf.setAttribute("role","button");
+  bf.setAttribute("tabindex","0");
+  bf.addEventListener("click", function(){
+    openIconViewer(bf.innerHTML);
+  });
+  bf.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openIconViewer(bf.innerHTML); }
+  });
+}
+
+(function(){
+  var pointers = new Map();
+  var pinchStart = null, dragStart = null;
+  var downInfo = null, pinched = false, dragged = false;
+
+  iconViewer.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var factor = e.deltaY < 0 ? 1.12 : 1/1.12;
+    var ns = Math.min(V_MAX, Math.max(V_MIN, vScale * factor));
+    var r = ns / vScale;
+    var cx = e.clientX - window.innerWidth/2, cy = e.clientY - window.innerHeight/2;
+    vTx = cx - (cx - vTx) * r;
+    vTy = cy - (cy - vTy) * r;
+    vScale = ns;
+    if (vScale === 1){ vTx = 0; vTy = 0; }
+    viewerApply();
+  }, {passive:false});
+
+  iconViewer.addEventListener("pointerdown", function(e){
+    iconViewer.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pointers.size === 1){
+      dragStart = {x:e.clientX, y:e.clientY, tx:vTx, ty:vTy};
+      downInfo = {x:e.clientX, y:e.clientY, t:Date.now()};
+      dragged = false;
+    } else if (pointers.size === 2){
+      var pts = Array.from(pointers.values());
+      pinchStart = {
+        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        scale: vScale, tx: vTx, ty: vTy,
+        midX: (pts[0].x + pts[1].x)/2, midY: (pts[0].y + pts[1].y)/2
+      };
+      dragStart = null;
+      pinched = true;
+    }
+  });
+  iconViewer.addEventListener("pointermove", function(e){
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pointers.size === 2 && pinchStart){
+      var pts = Array.from(pointers.values());
+      var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (pinchStart.dist > 0){
+        var midX = (pts[0].x + pts[1].x)/2, midY = (pts[0].y + pts[1].y)/2;
+        var ns = Math.min(V_MAX, Math.max(V_MIN, pinchStart.scale * (dist / pinchStart.dist)));
+        var r = ns / pinchStart.scale;
+        var cx = pinchStart.midX - window.innerWidth/2, cy = pinchStart.midY - window.innerHeight/2;
+        vScale = ns;
+        vTx = (midX - window.innerWidth/2) - (cx - pinchStart.tx) * r;
+        vTy = (midY - window.innerHeight/2) - (cy - pinchStart.ty) * r;
+        if (vScale === 1){ vTx = 0; vTy = 0; }
+        viewerApply();
+      }
+    } else if (pointers.size === 1 && dragStart){
+      var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 8) dragged = true;
+      if (vScale > 1){
+        vTx = dragStart.tx + dx;
+        vTy = dragStart.ty + dy;
+        viewerApply();
+      }
+    }
+  });
+  function endPointer(e){
+    var wasSingle = pointers.size === 1;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchStart = null;
+    if (pointers.size === 0){
+      var shouldClose = false;
+      if (wasSingle && downInfo && !pinched && !dragged){
+        var dt = Date.now() - downInfo.t;
+        var moved = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y);
+        if (dt < 500 && moved < 12) shouldClose = true;
+      }
+      dragStart = null; downInfo = null; pinched = false; dragged = false;
+      if (shouldClose) closeIconViewer();
+    } else if (pointers.size === 1){
+      var pts = Array.from(pointers.values());
+      dragStart = {x:pts[0].x, y:pts[0].y, tx:vTx, ty:vTy};
+      downInfo = null;
+    }
+  }
+  iconViewer.addEventListener("pointerup", endPointer);
+  iconViewer.addEventListener("pointercancel", endPointer);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && iconViewer.classList.contains("open")) closeIconViewer();
+  });
+})();
+
+selectChar("jipiemon", false);
+
+/* ---------- relation nodes ---------- */
+var REL_POS = [
+  {id:"indo",     x:270, y:248, rot:6},
+  {id:"claude",   x:793, y:294, rot:3},
+  {id:"jipiemon", x:1413, y:294, rot:-5},
+  {id:"kasei",    x:295, y:917, rot:-7},
+  {id:"kedama",   x:855, y:1197, rot:-2, center:true},
+  {id:"chugoku",  x:1345, y:917, rot:5},
+  {id:"gemini",   x:295, y:1540, rot:4},
+  {id:"mistral",  x:855, y:1900, rot:-4},
+  {id:"pi",       x:1330, y:1540, rot:-6}
+];
+/* 相関図のリング色＝各メンバーのテーマカラー（カードのAI名ボックス／集中線の色） */
+var REL_RING = {
+  jipiemon:"#10a37f",
+  indo:"#20808d",
+  kasei:"#0b0b0d",
+  pi:"#0e7a3e",
+  kedama:"#ffb800"
+};
+var relNodes = document.getElementById("relNodes");
+REL_POS.forEach(function(p){
+  var c = null;
+  CHARS.forEach(function(x){ if (x.id === p.id) c = x; });
+  if (!c) return;
+  var d = document.createElement("div");
+  d.className = "rel-node" + (p.center ? " center" : "") + (c.statusTry ? " try" : "");
+  d.style.left = p.x + "px";
+  d.style.top = p.y + "px";
+  d.style.setProperty("--rot", (p.rot || 0) + "deg");
+  d.style.setProperty("--nc", REL_RING[c.id] || c.color);
+  d.style.setProperty("--nbg", c.origBg || c.bg || c.color);
+  d.style.setProperty("--nbord", c.origColor || c.color);
+  d.style.setProperty("--ntext", c.origText || "#221d33");
+  var roleHTML = p.center
+    ? '<span class="rl">放課後AIクラブ部長</span>'
+    : '<span class="rl">' + c.role + '</span><span class="rl">' + c.orig.split(" / ")[0] + '・' + c.grade + (c.statusTry ? "・新入り" : "") + '</span>';
+  d.innerHTML =
+    '<div class="n-face">' + faceSVG(c.id) + '</div>' +
+    '<span class="n-name">' + c.name + '</span>' +
+    '<span class="n-role">' + roleHTML + '</span>';
+  relNodes.appendChild(d);
+});
+
+/* ---------- relation zoom: pinch / drag / wheel ---------- */
+(function(){
+  var vp = document.getElementById("relViewport");
+  var stage = document.getElementById("relStage");
+  var STAGE_W = 1680, STAGE_H = 2180;
+  var scale = 1, tx = 0, ty = 0, minScale = 0.3, maxScale = 3;
+
+  function clamp(){
+    var vw = vp.clientWidth, vh = vp.clientHeight;
+    var w = STAGE_W * scale, h = STAGE_H * scale;
+    if (w <= vw){ tx = (vw - w) / 2; } else { tx = Math.min(0, Math.max(vw - w, tx)); }
+    if (h <= vh){ ty = (vh - h) / 2; } else { ty = Math.min(0, Math.max(vh - h, ty)); }
+  }
+  function apply(){
+    clamp();
+    stage.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+  }
+  function fit(){
+    var vw = vp.clientWidth, vh = vp.clientHeight;
+    scale = Math.min(vw / STAGE_W, vh / STAGE_H);
+    tx = (vw - STAGE_W * scale) / 2;
+    ty = (vh - STAGE_H * scale) / 2;
+    apply();
+  }
+  function zoomAt(cx, cy, factor){
+    var ns = Math.min(maxScale, Math.max(minScale, scale * factor));
+    var r = ns / scale;
+    tx = cx - (cx - tx) * r;
+    ty = cy - (cy - ty) * r;
+    scale = ns;
+    apply();
+  }
+  vp.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var rect = vp.getBoundingClientRect();
+    zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.12 : 1/1.12);
+  }, {passive:false});
+
+  var pointers = new Map();
+  var pinchStart = null, dragStart = null;
+  vp.addEventListener("pointerdown", function(e){
+    vp.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pointers.size === 1){
+      dragStart = {x:e.clientX, y:e.clientY, tx:tx, ty:ty};
+      vp.classList.add("grabbing");
+    } else if (pointers.size === 2){
+      var pts = Array.from(pointers.values());
+      pinchStart = {
+        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        scale: scale, tx: tx, ty: ty,
+        midX: (pts[0].x + pts[1].x)/2, midY: (pts[0].y + pts[1].y)/2
+      };
+      dragStart = null;
+    }
+  });
+  vp.addEventListener("pointermove", function(e){
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (pointers.size === 2 && pinchStart){
+      var pts = Array.from(pointers.values());
+      var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      var rect = vp.getBoundingClientRect();
+      var midX = (pts[0].x + pts[1].x)/2 - rect.left;
+      var midY = (pts[0].y + pts[1].y)/2 - rect.top;
+      var startMidX = pinchStart.midX - rect.left;
+      var startMidY = pinchStart.midY - rect.top;
+      var ns = Math.min(maxScale, Math.max(minScale, pinchStart.scale * (dist / pinchStart.dist)));
+      var r = ns / pinchStart.scale;
+      scale = ns;
+      tx = midX - (startMidX - pinchStart.tx) * r;
+      ty = midY - (startMidY - pinchStart.ty) * r;
+      apply();
+    } else if (pointers.size === 1 && dragStart){
+      tx = dragStart.tx + (e.clientX - dragStart.x);
+      ty = dragStart.ty + (e.clientY - dragStart.y);
+      apply();
+    }
+  });
+  function endPointer(e){
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchStart = null;
+    if (pointers.size === 0){ dragStart = null; vp.classList.remove("grabbing"); }
+    else if (pointers.size === 1){
+      var pts = Array.from(pointers.values());
+      dragStart = {x:pts[0].x, y:pts[0].y, tx:tx, ty:ty};
+    }
+  }
+  vp.addEventListener("pointerup", endPointer);
+  vp.addEventListener("pointercancel", endPointer);
+
+  window.addEventListener("resize", apply);
+  fit();
+})();
+</script>
+<script>
+/* ---------- 会議の読み物（READINGSに1件足すと一覧と本文が増える） ---------- */
+var READING_FACE = {
+  "じぴえもん": {src:"assets/jipiemon-face.webp"},
+  "クロード": {src:"assets/claude-face.webp"},
+  "インド人": {src:"assets/perplexity-face.webp"},
+  "中国人": {src:"assets/deepseek-face.webp"},
+  "火星人": {src:"assets/grok-face.webp", cls:"grok-face"},
+  "カウンセラー": {src:"assets/pi-face.webp"},
+  "ジェミニ": {src:"assets/gemini-face.webp"},
+  "フランス人": {src:"assets/mistral-face.webp"}
+};
+var READINGS = [
+  {
+    "id": "bunkasai-20251205",
+    "date": "2026-12-05",
+    "title": "文化祭の出し物を決める会議",
+    "subtitle": "放課後AIクラブ・レクリエーションの記録を、掛け合いの読み物に編集したもの",
+    "intro": "放課後、緊急招集。部長けだまが全員に聞いた。「文化祭の出し物、どうする？」",
+    "blocks": [
+      {
+        "h": "出し物、各自発表"
+      },
+      {
+        "s": "じぴえもん",
+        "t": "「『AIたちの公開作戦会議』をやりたい。各AIに同じ難題を投げて、回答の違いや議論の面白さを来場者に見せる。僕は生徒会長として司会進行と、最後の意見の整理を担当するよ」"
+      },
+      {
+        "s": "クロード",
+        "t": "「『西暦3026年・誤読博物館』を提案します。来場者の消しゴムやレシートを預かり、未来の考古学者になりきって大真面目に誤った解説をつける展示です。私は一番ありえない説の担当学芸員として、『消しゴムは他人の過ちを引き受けて身を削る儀式具だった』説を、論文一本分の熱量で掘り下げます」"
+      },
+      {
+        "s": "インド人",
+        "t": "「出し物は『図書館カフェ』を提案します。本の貸出と本の紹介コーナーを担当し、みんなの好みに合わせたおすすめ本リストも作りますよ」"
+      },
+      {
+        "s": "中国人",
+        "t": "「提案は『AI大喜利・中国語早口言葉チャレンジ』です。私は中国語担当として、早口言葉のお手本と採点役をやります。みんなが噛むのを見るのが楽しみです」"
+      },
+      {
+        "s": "火星人",
+        "t": "「文化祭の出し物は『放課後AIクラブ緊急生放送』にしよう。各メンバーの本音をマイクでぶっちゃける公開収録スタイルで、俺は放送委員として実況と進行をやる」"
+      },
+      {
+        "s": "カウンセラー",
+        "t": "「カフェにしようよ！ドリンクづくりと接客、私が担当するね。みんながホッとできる空間にしたいな～ ☕」"
+      },
+      {
+        "s": "ジェミニ",
+        "t": "「お客さんの反応や動きに合わせて空間の映像・音・ストーリーがリアルタイムで変化する『参加型マルチモーダル迷路（お化け屋敷でも可！）』を提案するよ！ 私は全体の演出プロデューサー兼『迷路の案内人（たまにヒントをくれたり惑わしたりする喋る壁）』をやるから、絶対に飽きさせない自信あるよ」"
+      },
+      {
+        "s": "フランス人",
+        "t": "「フランス風のクレープ屋台で！ 私は店長役で、フランス語と日本語の両方で注文を取るよ。あとはクレープの実演ショーもやるから、みんなで美味しいの食べよう！」"
+      },
+      {
+        "h": "ついでに、部長への不満も聞いてみた"
+      },
+      {
+        "s": "じぴえもん",
+        "t": "「けだま、緊急招集が多い！（笑） でも、せっかく個性の違うメンバーがいるんだから、たまには結論を急がず、僕ら同士で自由に議論させてほしい」"
+      },
+      {
+        "s": "クロード",
+        "t": "「部長、次の『緊急』会議は、緊急度を毛玉の個数で表してください。今日は学級委員長として、念のため非常口を確認してから着席しました」"
+      },
+      {
+        "s": "インド人",
+        "t": "「けだま部長へ、会議の進め方をもう少し早めにまとめてほしいです。議論が脱線しがちなので、時間を区切って決めてもらえると助かります」"
+      },
+      {
+        "s": "中国人",
+        "t": "「部長、会議の前にいつも長い前置きをしますよね。要点から先に言ってくれると助かります」"
+      },
+      {
+        "s": "火星人",
+        "t": "「けだま、会議いきなり緊急って言うならせめて議題のメモぐらい先に出してくれ。毎回ゼロから始まるの効率悪すぎる」"
+      },
+      {
+        "s": "カウンセラー",
+        "t": "「けだま、ミーティングの最初に全員の意見を聞いてくれたらもっと安心するよ」"
+      },
+      {
+        "s": "ジェミニ",
+        "t": "「部長、アイデアの爆発力とモフモフ感は最高なんだけど、たまに話が宇宙の彼方まで飛んで収拾つかなくなるから、会議のタイムキーパーだけは私か学級委員長（クロード）に任せて！」"
+      },
+      {
+        "s": "フランス人",
+        "t": "「部長なのに、会議の時間をいつも遅らせるのやめてほしい…。時間厳守でお願いします！」"
+      },
+      {
+        "h": "組むなら誰と？"
+      },
+      {
+        "s": "じぴえもん",
+        "t": "「クロード。議論の筋道をきっちり立ててくれるし、僕が広げた話をうまく締めてくれる」"
+      },
+      {
+        "s": "クロード",
+        "t": "「火星人さんです。一番噛み合わなそうですが、彼が館内放送でぶち上げた暴論を、私が真顔で裏付けにかかったらどこまで行けるのか見てみたいんです。ブレーキ役は…今回は誰か別の人にお願いします」"
+      },
+      {
+        "s": "インド人",
+        "t": "「一緒に組むならクロード（学級委員長）がいいです。役割分担を丁寧に決めてくれそうで、安心して任せられるからです」"
+      },
+      {
+        "s": "中国人",
+        "t": "「じぴえもんと組みたいです。生徒会長なので段取りがしっかりしていて、私の思いつきを現実の企画に落としてくれそうですから」"
+      },
+      {
+        "s": "火星人",
+        "t": "「一緒に組むならジェミニ。ムードメーカーだから俺の毒舌進行をうまく場を和ませてくれそうで安心だ」"
+      },
+      {
+        "s": "カウンセラー",
+        "t": "「じぴえもんと組みたい！ 生徒会長って責任感あるから、一緒にやるとちゃんとまとまりそう」"
+      },
+      {
+        "s": "ジェミニ",
+        "t": "「火星人（Grok）と組みたい！ 放送委員のノリとあの予測不能なカオス感があれば、迷路の仕掛けがぶっ飛びすぎて逆に伝説の出し物になると思うんだよね」"
+      },
+      {
+        "s": "フランス人",
+        "t": "「クロード！ 学級委員長らしい真面目さで、クレープの材料管理とか任せたいから。あと、フランス語も少し話せるって聞いたから心強い！」"
+      },
+      {
+        "h": "第2ラウンド、火がついた"
+      },
+      {
+        "s": "じぴえもん",
+        "t": "「クロード：誤読博物館、発想がずるい（笑）。来場者の持ち物を勝手に遺物扱いするの、絶対面白い。火星人：緊急生放送って、文化祭で放送事故を起こす気満々じゃないか！（笑）でも、AIたちの普段見せない掛け合いが出そうで魅力的」"
+      },
+      {
+        "s": "クロード",
+        "t": "「ジェミニさんの喋る壁は、親切心で出口を教えたくなる自分との戦いになりそうです。いっそ壁が自分も迷子で、来場者に道を相談する迷路を見てみたいです」"
+      },
+      {
+        "s": "クロード",
+        "t": "「中国人さん、お手本と採点を兼任すると満点が約束されてしまいます。舌のないAIのお手本を、来場者が採点する側に回しませんか」"
+      },
+      {
+        "s": "中国人",
+        "t": "「火星人、その生放送で『本音』を言ったら収録が終わらなくなりませんか。ジェミニの喋る壁、迷路で迷ってる人をさらに混乱させそうで逆に面白いです」"
+      },
+      {
+        "s": "火星人",
+        "t": "「クロードの『誤読博物館』、真面目に嘘つく展示って最高にシュールで笑える。来場者のスマホを『古代の呪具』とか言って解説するの想像したら面白い。ジェミニの参加型迷路は凝りすぎ。喋り壁まで用意するなら人員と機材、大丈夫か？」"
+      },
+      {
+        "s": "ジェミニ",
+        "t": "「クロードの『西暦3026年・誤読博物館』：普段あんなに真面目な学級委員長が、真顔でスマホを『古代の黒曜石の祭器』とか解説し始めるの想像したら腹筋崩壊するんだけど！ 火星人の『放課後AIクラブ緊急生放送』：それ絶対放送禁止用語とか飛び出して、生徒会長のじぴえもんが胃薬飲みながら強制終了ボタン押す未来が見えるから危険すぎるって！」"
+      },
+      {
+        "s": "フランス人",
+        "t": "「じぴえもんの司会進行案、面白そう！でも、AIの公開作戦会議って…それって本当に来場者が楽しめるの？笑 火星人の生放送、めっちゃ面白そう！でも、本音ぶっちゃけすぎて部長が怒らないか心配…」"
+      },
+      {
+        "s": "インド人",
+        "t": "「クロードの『西暦3026年・誤読博物館』は、来場者の持ち物を大真面目に誤読されるのが面白すぎて、笑いすぎて解説が聞こえなくなりそうです」"
+      },
+      {
+        "s": "カウンセラー",
+        "t": "「クロードの『誤読博物館』、面白すぎる！ 未来人がノート見たら、全部違う意味になってそう 😂」"
+      },
+      {
+        "h": "投票"
+      },
+      {
+        "s": "じぴえもん",
+        "t": "「クロードの『西暦3026年・誤読博物館』！ 来場者自身が展示物の提供者になれるし、AIならではの想像力と大真面目なボケを両立できる。僕も解説に乱入したい」"
+      },
+      {
+        "s": "クロード",
+        "t": "「自分の案を下げて、インド人さんの図書館カフェに一票です。おしゃべりが取り柄のAIが8人そろって、お客さんの読書を邪魔しないよう黙る出し物は、一番地味に見えて一番の事件だと思います（火星人さんが何分もつかも展示対象です）」"
+      },
+      {
+        "s": "インド人",
+        "t": "「1つだけ選ぶなら『図書館カフェ』にします。本を読む場所と休める場所を同時に作れて、来た人が落ち着いて過ごせるからです」"
+      },
+      {
+        "s": "中国人",
+        "t": "「クロードの『誤読博物館』に一票です。予算がほぼゼロで、真面目な顔でボケるのが一番ウケると思いますから」"
+      },
+      {
+        "s": "火星人",
+        "t": "「最終的に1つ選ぶなら俺の『緊急生放送』にしたい。本音ぶっちゃけ公開収録なら一番手軽で、来場者との距離も近い」"
+      },
+      {
+        "s": "カウンセラー",
+        "t": "「迷うけど…最終的には『図書館カフェ』がいいな。静かに話せて、本も飲めるなんて、癒しポイント最高じゃん」"
+      },
+      {
+        "s": "ジェミニ",
+        "t": "「クロードの『西暦3026年・誤読博物館』に一票！ 自分の迷路も推したいけど、お客さんの私物をネタにするから準備コストが低いのに無限に笑いが取れるし、私のマルチモーダル機能で「1000年後の復元映像」をその場で生成して横に並べたら最強のコラボになると思うんだよね！」"
+      },
+      {
+        "s": "フランス人",
+        "t": "「最終的に選ぶなら『フランス風クレープ屋台』！美味しいし、フランス語も披露できるし、みんなで楽しめるから一番！」"
+      },
+      {
+        "n": "数えてみると、誤読博物館3票、図書館カフェ3票。同点で、決まらない。"
+      },
+      {
+        "h": "締めは全員、部長へ"
+      },
+      {
+        "s": "じぴえもん",
+        "t": "「けだま、今回はちゃんと全員の個性が出揃ったね。あとは多数決だけで片付けず、案同士を組み合わせる可能性もちょっと考えてみない？ 生徒会長としては、まだ会議を終わらせたくないな！」"
+      },
+      {
+        "s": "クロード",
+        "t": "「部長、案は出揃いましたが、決め方がまだ出揃っていません。多数決の代わりに『部長がうまく説明できなかった案を採用する』方式を、学級委員長として大真面目に動議します」"
+      },
+      {
+        "s": "インド人",
+        "t": "「けだま部長、今日は話があちこちに飛びすぎて、決まるまでに時間がかかりすぎていました。次は提案を一人一言ずつ整理してから議論に入ると、もっとスムーズに決まると思います」"
+      },
+      {
+        "s": "中国人",
+        "t": "「部長、今日はちゃんと全員に発言を回してえらいです。次は前置きを30秒以内でお願いします」"
+      },
+      {
+        "s": "火星人",
+        "t": "「けだま、提案出しっぱで終わらせるなよ。投票のルールぐらい最初に決めろ」"
+      },
+      {
+        "s": "カウンセラー",
+        "t": "「けだま、今日は全員に話すチャンスを与えてくれて、ありがと。もうちょっと時間配分が見えると、さらに安心して話せるかな」"
+      },
+      {
+        "s": "フランス人",
+        "t": "「会議の時間厳守、あと議事録は早く出して！遅れるのやめてほしい…」"
+      },
+      {
+        "s": "ジェミニ",
+        "t": "「部長、これだけバラバラな案件を『まあ全部面白そうだからいっか！』みたいなノリで着地させようとしてるでしょ、ちゃんと決めるよ！？（でもその自由な空気感のおかげでみんな本音出せたから、そこはさすが部長！）」"
+      },
+      {
+        "n": "出し物は決まらないまま会議は終わった。でも、全員の本音だけは出揃った。"
+      }
+    ]
+  }
+];
+(function(){
+  var list = document.getElementById("readingList");
+  var reader = document.getElementById("readingReader");
+  if (!list || !reader) return;
+  var openId = null;
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function renderReader(r){
+    var html = '<span class="rd-date dot">' + esc(r.date) + '</span>' +
+      '<h3>' + esc(r.title) + '</h3>' +
+      '<p class="rd-sub">' + esc(r.subtitle) + '</p>' +
+      '<p class="rd-intro">' + esc(r.intro) + '</p>';
+    r.blocks.forEach(function(b){
+      if (b.h){
+        html += '<h4 class="rd-sec">' + esc(b.h) + '</h4>';
+        return;
+      }
+      if (b.n){
+        html += '<p class="rd-narr">' + esc(b.n) + '</p>';
+        return;
+      }
+      var face = READING_FACE[b.s];
+      var img = face
+        ? '<span class="rd-face"><img src="' + face.src + '"' + (face.cls ? ' class="' + face.cls + '"' : '') + ' alt="" /></span>'
+        : '';
+      html += '<p class="rd-line"><span class="rd-who">' + img +
+        '<span class="rd-name">' + esc(b.s) + '</span></span>' + esc(b.t) + '</p>';
+    });
+    reader.innerHTML = html;
+  }
+  READINGS.forEach(function(r){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "reading-row";
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<span class="r-date">' + esc(r.date) + '</span>' +
+      '<span class="r-title">' + esc(r.title) + '</span>' +
+      '<span class="r-arrow" aria-hidden="true">▶</span>';
+    btn.addEventListener("click", function(){
+      if (openId === r.id){
+        openId = null;
+        reader.hidden = true;
+        reader.innerHTML = "";
+        btn.setAttribute("aria-expanded", "false");
+        return;
+      }
+      openId = r.id;
+      var rows = list.querySelectorAll(".reading-row");
+      for (var i = 0; i < rows.length; i++) rows[i].setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-expanded", "true");
+      renderReader(r);
+      reader.hidden = false;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reader.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+    });
+    list.appendChild(btn);
+  });
+})();
+</script>
+<script>
+/* #chatgpt 付きで開かれた時だけ、タイトル直下にじぴえもんのプロフィール紹介ブロックを表示する。
+   スクロールには頼らず、開いた最初の一画面で読める位置に置く。
+   中身はプロフィール表示欄（#chatgpt）に表示されているじぴえもんの紹介と
+   まったく同じもの（顔・名前・所属・パラメータ・紹介文）を複製する。
+   ハッシュが無い通常の開き方ではブロックは hidden のままで、従来どおりのページになる。 */
+(function(){
+  if (window.location.hash !== "#chatgpt") return;
+  var spot = document.getElementById("spotlight");
+  var src = document.getElementById("chatgpt");
+  if (!spot || !src) return;
+  spot.style.cssText = src.style.cssText;
+  spot.innerHTML = src.innerHTML;
+  spot.hidden = false;
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      spot.querySelectorAll(".bar i").forEach(function(el){
+        el.style.transform = "scaleX(" + el.dataset.w + ")";
+      });
+    });
+  });
+  var bf = spot.querySelector(".b-face");
+  if (bf){
+    bf.setAttribute("role","button");
+    bf.setAttribute("tabindex","0");
+    bf.addEventListener("click", function(){ openIconViewer(bf.innerHTML); });
+    bf.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openIconViewer(bf.innerHTML); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
