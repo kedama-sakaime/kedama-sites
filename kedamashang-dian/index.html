@@ -116,9 +116,9 @@
         display: flex; align-items: center; gap: 12px; padding: 10px 4px; width: 100%; color: var(--ink);
       }
       .tile img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block; background: var(--bg-soft); }
-      .tile-name { font-size: 1.08rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.04em; white-space: nowrap; }
+      .tile-name { font-size: 1.08rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.04em; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--green-dark) 55%, transparent); text-underline-offset: 4px; }
       .tile-job { font-size: 0.92rem; color: var(--ink); }
-      .tile:hover .tile-name { text-decoration: underline; text-underline-offset: 4px; }
+      .tile:hover .tile-name { text-decoration: underline; text-decoration-color: var(--green-dark); text-underline-offset: 4px; }
       .tile[aria-expanded="true"] { background: var(--navy-soft); }
       .tile[aria-expanded="true"] .tile-name { color: var(--navy); }
       .tile:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
