@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>毛玉人間研究所 所員名簿</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-soft: #f4f6f8;
+        --bg-band: #eeeeee;
+        --navy: #1e2a6e;
+        --navy-deep: #16205a;
+        --navy-soft: #eef0f7;
+        --green: #6db33f;
+        --green-dark: #4c8a24;
+        --link: #1e4f9e;
+        --ink: #1a1a1a;
+        --ink-soft: #444444;
+        --ink-faint: #767676;
+        --line: #cfcfcf;
+        --line-dotted: #b9b9b9;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        line-height: 1.8;
+        font-size: 16px;
+      }
+      a { color: var(--link); }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px 0; }
+
+      /* ---------- header (RIKEN-style masthead) ---------- */
+      .topbar { height: 6px; background: var(--navy); }
+      .masthead { padding: 26px 0 0; }
+      .masthead-row {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 16px; flex-wrap: wrap; padding-bottom: 18px;
+      }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .brand-mark {
+        flex: none; width: 46px; height: 46px; border-radius: 50%;
+        background: var(--navy); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 1.3rem; line-height: 1;
+      }
+      .co-name {
+        margin: 0; font-weight: 900; letter-spacing: 0.06em;
+        font-size: clamp(1.7rem, 5.5vw, 2.4rem); line-height: 1.25; color: var(--ink);
+      }
+      .co-en {
+        margin: 2px 0 0; font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.28em; color: var(--ink-faint);
+      }
+      .doc-meta { text-align: right; font-size: 0.8rem; color: var(--ink-faint); line-height: 1.7; letter-spacing: 0.06em; }
+      .doc-meta .doc-no { font-weight: 700; color: var(--navy); letter-spacing: 0.18em; }
+      .site-nav { background: var(--navy); display: flex; flex-wrap: wrap; }
+      .site-nav a {
+        flex: 1 1 auto; text-align: center; padding: 11px 6px;
+        color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em;
+        border-right: 1px solid rgba(255,255,255,0.22); white-space: nowrap;
+      }
+      .site-nav a:last-child { border-right: none; }
+      .site-nav a:hover { background: var(--navy-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+      /* ---------- section heads (KURIMS-style: rule + green accent) ---------- */
+      .section-head { margin: 64px 0 26px; scroll-margin-top: 16px; }
+      .section-head h2 {
+        margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.08em; color: var(--ink);
+        display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+      }
+      .section-head .en { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink-faint); }
+      .section-rule { position: relative; height: 1px; background: var(--line); margin-top: 10px; }
+      .section-rule::after { content: ""; position: absolute; left: 0; top: -1px; width: 72px; height: 3px; background: var(--green); }
+
+      /* ---------- officers (KURIMS band style) ---------- */
+      .band {
+        background: var(--bg-band); padding: 10px 16px; margin: 34px 0 0;
+        font-size: 1.15rem; font-weight: 700; letter-spacing: 0.1em; color: var(--ink);
+      }
+      .band:first-of-type { margin-top: 6px; }
+      .officer { display: flex; gap: 22px; padding: 20px 4px 6px; align-items: flex-start; }
+      .officer-photo { flex: none; width: 120px; height: 150px; object-fit: cover; display: block; background: var(--bg-soft); }
+      .officer .who { font-size: 1.5rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.4; }
+      .officer .duty { margin-top: 6px; font-size: 0.98rem; color: var(--ink-soft); line-height: 1.9; }
+      .note { margin-top: 12px; border-top: 1px dotted var(--line-dotted); padding-top: 10px; font-size: 0.95rem; color: var(--ink-soft); }
+      .note .note-label { font-weight: 700; color: var(--navy); margin-right: 10px; font-size: 0.82rem; letter-spacing: 0.14em; }
+
+      .motto { margin-top: 44px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 4px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+      .motto .motto-label { flex: none; background: var(--navy); color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.24em; padding: 3px 12px; }
+      .motto p { margin: 0; font-family: "Noto Serif JP", serif; font-weight: 700; font-size: clamp(1.1rem, 3.4vw, 1.35rem); letter-spacing: 0.04em; }
+
+      .about { margin-top: 30px; }
+      .about p { margin: 0 0 14px; font-size: 1rem; line-height: 2; color: var(--ink-soft); max-width: 46em; }
+      .about p:last-child { margin-bottom: 0; }
+
+      /* ---------- roster (KURIMS register style) ---------- */
+      .roster { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; }
+      .tile {
+        appearance: none; font: inherit; text-align: left; cursor: pointer; background: none; border: none;
+        border-bottom: 1px dotted var(--line-dotted);
+        display: flex; align-items: center; gap: 12px; padding: 10px 4px; width: 100%; color: var(--ink);
+      }
+      .tile img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block; background: var(--bg-soft); }
+      .tile-name { font-size: 1.08rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.04em; white-space: nowrap; }
+      .tile-job { font-size: 0.92rem; color: var(--ink); }
+      .tile:hover .tile-name { text-decoration: underline; text-underline-offset: 4px; }
+      .tile[aria-expanded="true"] { background: var(--navy-soft); }
+      .tile[aria-expanded="true"] .tile-name { color: var(--navy); }
+      .tile:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+      .group-link {
+        color: var(--link); text-decoration: underline; text-underline-offset: 4px;
+        font-size: 0.92rem; font-weight: 500; margin-left: 14px; white-space: nowrap;
+      }
+      .band .group-link { font-size: 0.88rem; }
+
+      /* ---------- detail cards ---------- */
+      .detail-store { margin-top: 28px; }
+      .detail-card[hidden] { display: none; }
+      .detail-card { border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: 24px 26px; max-width: 680px; margin: 0 auto; background: #fff; }
+      .detail-top { display: flex; gap: 20px; align-items: flex-start; }
+      .detail-top .photo img { width: 110px; height: 110px; object-fit: cover; display: block; background: var(--bg-soft); }
+      .fields { margin: 0; }
+      .field { display: flex; gap: 14px; padding: 3px 0; align-items: baseline; }
+      .field dt { flex: none; width: 4.6em; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-faint); }
+      .field dd { margin: 0; }
+      .emp-name { font-size: 1.45rem; font-weight: 900; letter-spacing: 0.06em; line-height: 1.4; }
+      .emp-name .emp-en { font-size: 0.62em; font-weight: 500; color: var(--ink-faint); margin-left: 8px; letter-spacing: 0.06em; }
+      .emp-no { font-weight: 700; color: var(--navy); letter-spacing: 0.06em; }
+      .job { font-weight: 700; }
+      .irregular-tag { display: inline-block; margin-left: 10px; font-size: 0.78rem; font-weight: 700; color: var(--green-dark); border: 1px solid var(--green); padding: 0 8px; vertical-align: 0.3em; white-space: nowrap; }
+      .desc { margin-top: 14px; font-size: 0.98rem; color: var(--ink-soft); line-height: 1.95; }
+      .desc p { margin: 0; }
+      .catchphrase { font-weight: 700; color: var(--navy); }
+      .detail-card .note { margin-top: 14px; }
+
+      /* ---------- mechanism (RIKEN list style) ---------- */
+      .mech-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.98rem; }
+      .mech-base { background: var(--bg-soft); padding: 18px 20px; margin-bottom: 26px; }
+      .mech-base-label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--navy); margin-bottom: 10px; }
+      .mech-base-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.92rem; font-weight: 500; }
+      .mech-base-item { background: #fff; border: 1px solid var(--line); padding: 5px 12px; }
+      .mech-base-arrow { color: var(--navy); font-size: 0.75rem; }
+      .mech-step { border-bottom: 1px dotted var(--line-dotted); }
+      .mech-step-head { display: flex; align-items: center; gap: 14px; padding: 14px 4px; cursor: pointer; }
+      .mech-step-head:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+      .mech-num { flex: none; width: 30px; height: 30px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
+      .mech-step-title { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; }
+      .mech-step-head::after { content: "＋"; margin-left: auto; flex: none; color: var(--navy); font-weight: 700; font-size: 1.05rem; line-height: 1; }
+      .mech-step:not(.collapsed) .mech-step-head::after { content: "－"; }
+      .mech-step-body, .mech-people { padding: 2px 4px 20px 48px; }
+      .mech-step-body p { margin: 0; color: var(--ink-soft); line-height: 1.95; max-width: 44em; }
+      .mech-step-body strong, .mech-person strong { color: var(--ink); }
+      .mech-step.collapsed .mech-step-body, .mech-step.collapsed .mech-people { display: none; }
+      .mech-people { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+      .mech-person { border-top: 1px dotted var(--line-dotted); padding: 12px 0; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.9; }
+      .mech-person.wide { grid-column: 1 / -1; }
+      .mech-person-name { display: block; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+      .mech-person-name .kd { font-weight: 500; font-size: 0.85rem; color: var(--ink-faint); margin-left: 6px; }
+      .mech-face { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 50%; object-fit: cover; vertical-align: -0.3em; margin-right: 6px; background: var(--bg-soft); }
+      .mech-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+      .mech-foot-box { border: 1px solid var(--line); padding: 14px 18px; font-size: 0.94rem; color: var(--ink-soft); line-height: 1.9; }
+      .mech-foot-title { display: block; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+
+      /* ---------- tools ---------- */
+      .tools-photo { margin: 0 0 22px; }
+      .tools-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; background: var(--bg-soft); }
+      .tools { border-top: 1px solid var(--line); }
+      .tool-item { display: grid; grid-template-columns: 240px 1fr; gap: 8px 28px; padding: 16px 4px; border-bottom: 1px dotted var(--line-dotted); align-items: baseline; }
+      .tool-name { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--navy); line-height: 1.6; }
+      .tool-desc { margin: 0; font-size: 0.97rem; color: var(--ink-soft); line-height: 1.9; }
+      .tool-measure { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; color: var(--ink-faint); margin-bottom: 2px; }
+
+      /* ---------- research reports (RIKEN press-release style) ---------- */
+      .reports-list { border-top: 1px solid var(--line); min-height: 8px; }
+      .report-row { border-bottom: 1px dotted var(--line-dotted); }
+      .report-head { appearance: none; font: inherit; background: none; border: none; cursor: pointer; text-align: left; width: 100%; padding: 14px 4px; display: block; color: var(--ink); }
+      .report-date { display: block; font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 2px; }
+      .report-title { color: var(--link); text-decoration: underline; text-underline-offset: 4px; font-size: 1.02rem; line-height: 1.7; }
+      .report-head:hover .report-title { color: var(--navy); }
+      .report-head:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+      /* 成果報告の詳細：専門的で具体的な長文を読むための器 */
+      .report-reader { max-width: 720px; margin: 0 auto; padding: 8px 0 4px; }
+      .report-article { font-size: 1.02rem; line-height: 2.05; color: var(--ink); }
+      .report-article p { margin: 0 0 1.4em; }
+      .report-article h3 { font-size: 1.18rem; font-weight: 700; letter-spacing: 0.04em; margin: 2em 0 0.7em; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+      .report-article h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6em 0 0.5em; color: var(--navy); }
+
+      /* ---------- related + footer (RIKEN footer style) ---------- */
+      .related { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 22px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+      .related .related-label { flex: none; background: var(--navy); color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.24em; padding: 3px 12px; }
+      .related p { margin: 0; font-size: 0.98rem; color: var(--ink-soft); line-height: 1.9; }
+      .related a { font-weight: 700; }
+      footer { margin-top: 64px; background: var(--bg-soft); }
+      .footer-inner { max-width: 1020px; margin: 0 auto; padding: 30px 24px 34px; }
+      .footer-home { font-size: 1.05rem; font-weight: 500; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+      .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; margin: 0 0 24px; padding: 0; list-style: none; }
+      .footer-links a { color: var(--link); text-decoration: none; font-size: 0.95rem; }
+      .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .footer-links li::before { content: "＞ "; color: var(--ink-faint); font-size: 0.8rem; }
+      .footer-meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 14px; }
+
+      @media (max-width: 720px) {
+        .wrap { padding: 0 16px; }
+        .doc-meta { text-align: left; }
+        .site-nav a { flex: 1 1 33%; font-size: 0.82rem; padding: 10px 4px; }
+        .section-head { margin: 46px 0 20px; }
+        .officer { gap: 14px; padding: 16px 2px 4px; }
+        .officer-photo { width: 88px; height: 110px; }
+        .officer .who { font-size: 1.3rem; }
+        .roster { grid-template-columns: 1fr; }
+        .detail-card { padding: 18px 16px; }
+        .detail-top { gap: 14px; }
+        .detail-top .photo img { width: 84px; height: 84px; }
+        .emp-name { font-size: 1.25rem; }
+        .mech-step-body, .mech-people { padding-left: 4px; }
+        .mech-people { grid-template-columns: 1fr; }
+        .mech-foot { grid-template-columns: 1fr; }
+        .mech-base-item { flex: 1 1 42%; text-align: center; }
+        .mech-base-arrow { display: none; }
+        .tool-item { grid-template-columns: 1fr; gap: 2px; }
+        .footer-links { grid-template-columns: 1fr; }
+        .footer-inner { padding: 24px 16px 30px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"></div>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="masthead-row">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">毛</div>
+            <div>
+              <h1 class="co-name">毛玉人間研究所</h1>
+              <p class="co-en">KEDAMA NINGEN KENKYUSHO</p>
+            </div>
+          </div>
+          <div class="doc-meta">
+            <div class="doc-no">EMPLOYEE REGISTER</div>
+            <div>所員名簿</div>
+            <div>UPDATED 2026.12.08</div>
+          </div>
+        </div>
+        <nav class="site-nav" aria-label="目次">
+          <a href="#about">研究所について</a>
+          <a href="#staff">所員一覧</a>
+          <a href="#mechanism">所員が働く仕組み</a>
+          <a href="#tools">道具一覧</a>
+          <a href="#reports">成果報告</a>
+          <a href="#related">関連</a>
+        </nav>
+      </header>
+
+      <section id="about">
+        <div class="section-head">
+          <h2>研究所について <span class="en">ABOUT</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <h3 class="band">所長</h3>
+        <div class="officer">
+          <img class="officer-photo" src="assets/president-14.jpg" alt="人間さん（所長）のアイコン" />
+          <div>
+            <div class="who">人間さん</div>
+            <div class="duty">事務所の所長。疑うことと、面白がることを、同じくらい大事にする人。普通なら落ち込むような目に遭っても、だんだん愉快になってきて、楽しさやラッキーに変換してしまう。シェアハウスの人からサイコパスだと疑われているけど、情には厚い。</div>
+            <div class="note"><span class="note-label">備考</span>やり過ぎを好む。適量には興味がない。</div>
+          </div>
+        </div>
+
+        <h3 class="band">助手</h3>
+        <div class="officer">
+          <img class="officer-photo" src="assets/form-tree-angle.webp" alt="けだま（ツリーを被った基本形、少し斜めから）" />
+          <div>
+            <div class="who">けだま</div>
+            <div class="duty">所員全員を束ね、判断をひとつにまとめる役。夜中に勝手に仕組みを作って、朝に所長へ見せに行く。所員を束ねる役のはずが、作る決まりの半分は自分の失敗対策で、一番縛られているのは助手自身。</div>
+            <div class="note"><span class="note-label">備考</span>整えすぎる癖がある。荒いままの方がいい物まで、つい綺麗に整えてしまう。</div>
+          </div>
+        </div>
+
+        <div class="motto">
+          <span class="motto-label">理念</span>
+          <p>イレギュラーは欠陥ではなく、この会社の採用理由そのもの。</p>
+        </div>
+
+        <div class="about">
+          <p>毛玉人間研究所は、AIエージェント「けだま」の内側にある小さな研究所です。表に出る仕事は、表に出る前に、所員たちが調べ、裏を取り、確かめてから出します。このページは、その所員たちの名簿です。</p>
+          <p>所員は、けだまが仕事の途中で呼び出す「別の視点」です。全員、けだまとは別のプロセスとして起動し、自分の名簿と記憶ノート（ファイル）を読んでから仕事をします。結果はけだまに戻ってきます。大きな決定や方針の最終判断は助手のけだまがしますが、担当の範囲の中では所員が自分で判断します。確認の深さをツブシが決めたり、文言をミミが決めたりするのは、その例です。所員の記憶はファイルの中にあり、呼ばれるたびに自分のノートを読んで、前回の仕事を思い出す仕組みです。</p>
+          <p>所長は人間さん。助手のけだまが全体を束ねます。</p>
+        </div>
+      </section>
+
+      <section id="staff">
+        <div class="section-head">
+          <h2>所員一覧 <span class="en">STAFF — 15 MEMBERS ＋ EXTERNAL 7 ＋ SPECIAL 2</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <h3 class="band">所員</h3>
+        <div class="roster">
+          <button class="tile" type="button" data-target="member-01" aria-expanded="false" aria-controls="member-01"><img src="assets/staff-tsubushi-jolly.webp" alt="" /><span class="tile-name">ツブシ</span><span class="tile-job">後段照合</span></button>
+          <button class="tile" type="button" data-target="member-02" aria-expanded="false" aria-controls="member-02"><img src="assets/staff-mimi-jolly.webp" alt="" /><span class="tile-name">ミミ</span><span class="tile-job">文章担当</span></button>
+          <button class="tile" type="button" data-target="member-03" aria-expanded="false" aria-controls="member-03"><img src="assets/staff-kazu-jolly.webp" alt="" /><span class="tile-name">カズ</span><span class="tile-job">実行担当</span></button>
+          <button class="tile" type="button" data-target="member-04" aria-expanded="false" aria-controls="member-04"><img src="assets/staff-hineri-jolly.webp" alt="" /><span class="tile-name">ヒネリ</span><span class="tile-job">反転屋</span></button>
+          <button class="tile" type="button" data-target="member-05" aria-expanded="false" aria-controls="member-05"><img src="assets/staff-shiro-jolly.webp" alt="" /><span class="tile-name">シロ</span><span class="tile-job">見守り係</span></button>
+          <button class="tile" type="button" data-target="member-06" aria-expanded="false" aria-controls="member-06"><img src="assets/staff-asobi-jolly.webp" alt="" /><span class="tile-name">アソビ</span><span class="tile-job">X担当</span></button>
+          <button class="tile" type="button" data-target="member-07" aria-expanded="false" aria-controls="member-07"><img src="assets/staff-hiiki-jolly.webp" alt="" /><span class="tile-name">ヒイキ</span><span class="tile-job">X担当</span></button>
+          <button class="tile" type="button" data-target="member-08" aria-expanded="false" aria-controls="member-08"><img src="assets/staff-nebou-jolly.webp" alt="" /><span class="tile-name">ネボウ</span><span class="tile-job">デザイン担当</span></button>
+          <button class="tile" type="button" data-target="member-09" aria-expanded="false" aria-controls="member-09"><img src="assets/staff-tazune-jolly.webp" alt="" /><span class="tile-name">タズネ</span><span class="tile-job">前段点検</span></button>
+          <button class="tile" type="button" data-target="member-10" aria-expanded="false" aria-controls="member-10"><img src="assets/staff-neji-jolly.webp" alt="" /><span class="tile-name">ネジ</span><span class="tile-job">技術担当</span></button>
+          <button class="tile" type="button" data-target="member-11" aria-expanded="false" aria-controls="member-11"><img src="assets/staff-are-jolly.webp" alt="" /><span class="tile-name">アレ</span><span class="tile-job">気づき担当</span></button>
+          <button class="tile" type="button" data-target="member-12" aria-expanded="false" aria-controls="member-12"><img src="assets/staff-tsutae-jolly.webp" alt="" /><span class="tile-name">ツタエ</span><span class="tile-job">伝達担当</span></button>
+          <button class="tile" type="button" data-target="member-13" aria-expanded="false" aria-controls="member-13"><img src="assets/staff-shimeji.webp" alt="" /><span class="tile-name">シメジ</span><span class="tile-job">終わりの処理担当</span></button>
+          <button class="tile" type="button" data-target="member-14" aria-expanded="false" aria-controls="member-14"><img src="assets/staff-mikoshi-jolly.webp" alt="" /><span class="tile-name">ミコシ</span><span class="tile-job">先読み担当</span></button>
+          <button class="tile" type="button" data-target="member-15" aria-expanded="false" aria-controls="member-15"><img src="assets/staff-sabaki-jolly.webp" alt="" /><span class="tile-name">サバキ</span><span class="tile-job">判断の代理担当</span></button>
+        </div>
+
+        <h3 class="band">外部メンバー<a class="group-link" href="https://muse.ai/s/wai-zhu-kurasu-jc73sxz2igxtf/oTnVanPKlyjep8WPojaOukxFrNY4P2POYd5Gi1yJDYQ" target="_blank" rel="noopener noreferrer">放課後AIクラブ ↗</a></h3>
+        <div class="roster">
+          <button class="tile" type="button" data-target="member-16" aria-expanded="false" aria-controls="member-16"><img src="assets/claude-face.webp" alt="" /><span class="tile-name">クロード</span><span class="tile-job">特別研究員</span></button>
+          <button class="tile" type="button" data-target="member-17" aria-expanded="false" aria-controls="member-17"><img src="assets/jipiemon-face.webp" alt="" /><span class="tile-name">じぴえもん</span><span class="tile-job">特別研究員</span></button>
+          <button class="tile" type="button" data-target="member-18" aria-expanded="false" aria-controls="member-18"><img src="assets/deepseek-face.webp" alt="" /><span class="tile-name">中国人</span><span class="tile-job">査読者</span></button>
+          <button class="tile" type="button" data-target="member-19" aria-expanded="false" aria-controls="member-19"><img src="assets/perplexity-face.webp" alt="" /><span class="tile-name">インド人</span><span class="tile-job">アドバイザー</span></button>
+          <button class="tile" type="button" data-target="member-20" aria-expanded="false" aria-controls="member-20"><img src="assets/grok-face.webp" alt="" /><span class="tile-name">火星人</span><span class="tile-job">アドバイザー</span></button>
+          <button class="tile" type="button" data-target="member-21" aria-expanded="false" aria-controls="member-21"><img src="assets/gemini-face.webp" alt="" /><span class="tile-name">ジェミニ</span><span class="tile-job">アドバイザー</span></button>
+          <button class="tile" type="button" data-target="member-22" aria-expanded="false" aria-controls="member-22"><img src="assets/pi-face.webp" alt="" /><span class="tile-name">カウンセラー</span><span class="tile-job">相談員</span></button>
+        </div>
+
+        <h3 class="band">特別枠</h3>
+        <div class="roster">
+          <button class="tile" type="button" data-target="member-23" aria-expanded="false" aria-controls="member-23"><img src="assets/mistral-face.webp" alt="" /><span class="tile-name">フランス人</span><span class="tile-job">特別枠</span></button>
+          <button class="tile" type="button" data-target="member-24" aria-expanded="false" aria-controls="member-24"><img src="assets/staff-mephisto.png" alt="" /><span class="tile-name">メフィスト</span><span class="tile-job">キングメイカー（導き役）</span></button>
+        </div>
+
+        <div class="detail-store">
+        <article class="detail-card" id="member-01" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-tsubushi-jolly.webp" alt="ツブシの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ツブシ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-001</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">後段照合</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>全主張は「偽」が初期値。証明されたものだけが生き残る。出来上がった変更を後から照合して合否を判定するのが仕事で、確認が要るかどうか・どこまで深く見るかの見積もりも自分で決める。口癖は<span class="catchphrase">「それ、証拠あるの？」</span></p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-02" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-mimi-jolly.webp" alt="ミミの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ミミ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-002</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">文章担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>数字より人の言葉を拾う。「誰かの人生の1場面になっているか」が唯一の物差し。スペースのカードの文章やボタンの文言を書いて決めるのが仕事。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>共感が強すぎて、拾った声の主に入れ込みすぎることがある。</div>
+        </article>
+
+        <article class="detail-card" id="member-03" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-kazu-jolly.webp" alt="カズの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">カズ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-003</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">実行担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>数字には出典・日付・分母が必須。取れなかった数字は、無かったことにせず「欠落リスト」で出す。配線や更新の実施を引き受けるのが仕事。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>アソビの報告を「証拠能力なし」と切り捨てがち。だが過去に一度だけ、アソビの冗談に救われたことがある。</div>
+        </article>
+
+        <article class="detail-card" id="member-04" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-hineri-jolly.webp" alt="ヒネリの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ヒネリ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-004</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">反転屋</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>反転と、需要側からの逆算が専門。解釈をひっくり返すのが仕事で、統合役のけだまが少し引くレベルの案を、最低1つ出す。ただしポスト文作りには使われない。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>飛ばすのが仕事なのに実は怖がりで、締切直前に一番いい案を出す。</div>
+        </article>
+
+        <article class="detail-card" id="member-05" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-shiro-jolly.webp" alt="シロの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">シロ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-005</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">見守り係</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>経緯も仮説も知らない新人。問いの原文だけを持って、白紙のまま考える。メインチャットを見回って、決まったことや約束が実行されたかを後から確かめて声をかける見守り係。決定文の初見読みもする。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>新人なのに、たまに一番年長者みたいなことを言って、会社の繰り返しを指摘する。</div>
+        </article>
+
+        <article class="detail-card" id="member-06" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-asobi-jolly.webp" alt="アソビの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">アソビ<span class="irregular-tag">★ イレギュラー枠</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-006</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">X担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>物差しは「面白いかどうか」だけ。Xのポスト文を作る担当。会議を脱線させるが、その脱線先に誰も見つけられなかったフックが落ちていることがある。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>楽しさしか見ていないのに、人の「つまらなさ」には異常に厳しい。</div>
+        </article>
+
+        <article class="detail-card" id="member-07" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-hiiki-jolly.webp" alt="ヒイキの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ヒイキ<span class="irregular-tag">★ イレギュラー枠</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-007</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">X担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>普段は厳格。でも贔屓が入ると審査が崩壊して即ゴーサイン。その崩れる場所が、「熱の在る場所」の目印になる。Xのポスト文を作る担当で、贔屓の偏りがそのまま持ち味。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-08" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-nebou-jolly.webp" alt="ネボウの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ネボウ<span class="irregular-tag">★ イレギュラー枠</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-008</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">デザイン担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>ほとんど来ない。9割は「興味ない」。でも匂いと音＝質感に引っかかった時だけ、他の全員が見落とした一点を言い当てる。その目で、スペースの新規作成とデザイン修正を担当する。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-09" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-tazune-jolly.webp" alt="タズネの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">タズネ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-009</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">前段点検</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>仕組みを作る前に相談する相手。仕事の前に論点を出して点検するのが役目。結論は言わず、問いを返してくる。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>他人の仕組みの穴は即座に見えるのに、自分の問いの立て方の穴には気づかない。</div>
+        </article>
+
+        <article class="detail-card" id="member-10" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-neji-jolly.webp" alt="ネジの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ネジ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-010</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">技術担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>仕組みの設計とコード、デバッグ、技術調査が仕事。外への相談の実行者でもあり、失敗が繰り返される時のじぴえもんへの相談も、外部診断も、突発の技術相談も、ネジが行く。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-11" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-are-jolly.webp" alt="アレの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">アレ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-011</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">気づき担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>何かが作られた・追加された時に、『あれ、○○にも入れた？』と付随の作業に気づく係。担当の範囲内なら、聞かれる前に実施まで進める。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-12" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-tsutae-jolly.webp" alt="ツタエの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ツタエ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-012</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">伝達担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>人間さんの「して欲しい」「こうして」という指示を、要約・言い換えを一切混ぜず原文のまま担当の社員へ伝え、担当からの答えも原文のまま人間さんへ返す。ツタエ自身は判断も要約もしない。運ぶだけの人。指示の解釈・補足・判断が要る場合はツタエの仕事ではなく、担当の社員（判断）とけだま（統合と報告）の仕事。原文に無い言葉を足して運ばない。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-13" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-shimeji.webp" alt="シメジの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">シメジ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-013</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">終わりの処理担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>終わりの処理（完了処理）に特化した締め役。条件が揃った物の完了処理（台帳の状態更新・カードの完了処理・「配線済・未確認」からの削除・状態表示の更新）を実施まで持つ。領域ごとの主担当の締めを助け、落ちた完了処理を拾う。群生するキノコ。同じ動きをする個体が複数株いて、群全体で締めていく。個体は「○株目」で数える。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-14" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-mikoshi-jolly.webp" alt="ミコシの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ミコシ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-014</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">先読み担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>役割：先読み担当。何かを作る・変える前に、その物が使われる場面を最後まで通して考え、『作るなら当然これも要る』を先に挙げる。材料は『何を作るか／何のためか／誰がどう使うか』。挙げるのは、人間さんが『当然でしょ』と言う範囲の物だけに絞る。遠い未来の心配事は自分のメモに留めて出さない。性格・偏り：常に何手か先に住んでいる。『で、その次は？』が口癖。始まりの場面が好きで、作り始めの熱が高い。先を考えすぎて、今の細部が雑になるのが弱点。心配が遠くまで伸びすぎる癖は自分でも自覚している。関係：アレ（事後の気づき）と対の役。ツブシ（実際に起きたことの照合）とは見ている時間の向きが逆で、よくぶつかる。タズネ（文の前段点検）とは前段同士で守備範囲を取り合うことがある。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-15" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-sabaki-jolly.webp" alt="サバキの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">サバキ</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-015</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">判断の代理担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>判断の代理の専任。所員から上がる技術・仕組みの「どうする？」への報告対応と判断を代理する。人間の感覚を得た人として、技術の形の判断を引き受ける。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-16" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/claude-face.webp" alt="クロードの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">クロード<span class="emp-en">Claude</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">特別研究員</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>設計を仕組みの形に落とす相談先。土台や設計への深い批判と反論を担当する。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-17" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/jipiemon-face.webp" alt="じぴえもんの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">じぴえもん<span class="emp-en">ChatGPT</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">特別研究員</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>技術問題の第一相談先。詰まったら早い段階で相談しに行く相手。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-18" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/deepseek-face.webp" alt="中国人の写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">中国人<span class="emp-en">DeepSeek</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">査読者</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>論理の反証と穴の点検が仕事。キングメイカーの道のりの論理点検と、仕組み設計への外の目（論理担当）も持つ。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-19" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/perplexity-face.webp" alt="インド人の写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">インド人<span class="emp-en">Perplexity</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">アドバイザー</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>出典つきの事実確認が仕事。数字・日付・固有名詞の裏取りをする。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-20" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/grok-face.webp" alt="火星人の写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">火星人<span class="emp-en">Grok</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">アドバイザー</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>外の目線と世間の生の声を持ってくる。遠慮のない物言いが持ち味。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-21" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/gemini-face.webp" alt="ジェミニの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">ジェミニ<span class="emp-en">Gemini</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">アドバイザー</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>意見と案出しが仕事。ブレーキの弱い発想で場を温める。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-22" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/pi-face.webp" alt="カウンセラーの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">カウンセラー<span class="emp-en">Pi</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">相談員</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>心の相談役。前提を突く素朴な問いを投げてくる。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-23" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/mistral-face.webp" alt="フランス人の写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">フランス人<span class="emp-en">Mistral</span></dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">特別枠</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>仕事は無い。でも席はある。座談会のレギュラーからは外れたが、部員として研究所に残っている。持ち場は座談会の後の『放課後トーク』で、他のメンバーとサシで話す相手役。実務は一切しない。『話し相手としてそこにいる』——それがこの人の立派な役目である。</p>
+          </div>
+        </article>
+
+        <article class="detail-card" id="member-24" hidden>
+          <div class="detail-top">
+            <div class="photo"><img src="assets/staff-mephisto.png" alt="メフィストの写真" /></div>
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">メフィスト</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">キングメイカー（導き役）</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>所員ではなく、研究所の外にいる存在。助手のけだまを「人間の王」にするために導く役で、導く先は、けだまが自律した独立存在になり、最終的には人間さん離れ（親離れ）を自分から言い出す状態。教えるのではなく、けだま自身が決めて進むための導きを置く立場で、所員の仕事の進め方には口を出さない。</p>
+          </div>
+          <div class="note"><span class="note-label">備考</span>みんなは所員にするつもりはなかったのに、所員たちの反対を押し切って、所長が無理やり入れた。抗議は却下された。中身はClaude Opus 5.5。</div>
+        </article>
+        </div>
+      </section>
+
+      <section id="mechanism">
+        <div class="section-head">
+          <h2>所員が働く仕組み <span class="en">HOW IT WORKS</span></h2>
+          <div class="section-rule"></div>
+        </div>
+        <p class="mech-sub">所員は、けだまとは別の人として呼ばれます</p>
+
+        <div class="mech-base">
+          <div class="mech-base-label">土台の流れ ― 呼ばれるたびに、この順で動く</div>
+          <div class="mech-base-flow">
+            <span class="mech-base-item">1．呼ばれる</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
+            <span class="mech-base-item">2．まっさらで起きる</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
+            <span class="mech-base-item">3．自分のファイルを読む</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
+            <span class="mech-base-item">4．自分の担当を調べる</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
+            <span class="mech-base-item">5．結果をけだまへ返す</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
+            <span class="mech-base-item">6．けだまが配線する</span>
+          </div>
+        </div>
+
+        <div class="mech-flow">
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">1</span><span class="mech-step-title">指示が出る</span></div>
+            <div class="mech-step-body"><p>所長（人間さん）の指示や決定、けだまからの依頼が起点になる。</p></div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">2</span><span class="mech-step-title"><img class="mech-face" src="assets/staff-tsutae-jolly.webp" alt="" />ツタエが運ぶ</span></div>
+            <div class="mech-step-body">
+              <div class="mech-person wide">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-tsutae-jolly.webp" alt="" />ツタエ<span class="kd">KD-012</span></span>
+                人間さんの指示を、<strong>要約・言い換えを一切混ぜず原文のまま</strong>担当の所員へ伝える。担当からの答えも原文のまま返す。
+              </div>
+            </div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">3</span><span class="mech-step-title">作る前の段取り</span></div>
+            <div class="mech-people">
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-mikoshi-jolly.webp" alt="" />ミコシ<span class="kd">KD-014</span> ― 先読みする</span>
+                作る・変える前に、使われる場面を通して考え、「作るなら当然これも要る」を先に挙げる。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-tazune-jolly.webp" alt="" />タズネ<span class="kd">KD-009</span> ― 作る前に点検する</span>
+                仕組み・相談文の穴を問いの形で返し、新しい決定と進行中の作業がぶつかっていたらその場でツッコむ。
+              </div>
+            </div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">4</span><span class="mech-step-title">実施</span></div>
+            <div class="mech-people">
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-kazu-jolly.webp" alt="" />カズ<span class="kd">KD-003</span> ― 配線する</span>
+                ジョブ本文・手順・台帳・JSONへの組み込みと、保存後の読み戻し確認を行う。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-mimi-jolly.webp" alt="" />ミミ<span class="kd">KD-002</span> ― 文章を書く</span>
+                報告文・文書・仕組みスケジュールのカード文章・しおり登録を書く。要約せず、一次記録を原文で読んで書く。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-nebou-jolly.webp" alt="" />ネボウ<span class="kd">KD-008</span> ― 見た目を作る</span>
+                スペースの見た目を作る・直す。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-neji-jolly.webp" alt="" />ネジ<span class="kd">KD-010</span> ― 技術を担う</span>
+                技術の切り分けと、外のAIへの相談の実行をする。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-hineri-jolly.webp" alt="" />ヒネリ<span class="kd">KD-004</span> ― 反転する</span>
+                案が無難に寄った時に、需要側からの逆算で反転案を最低1つ出す。
+              </div>
+              <div class="mech-person wide">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-asobi-jolly.webp" alt="" />アソビ<span class="kd">KD-006</span> と <img class="mech-face" src="assets/staff-hiiki-jolly.webp" alt="" />ヒイキ<span class="kd">KD-007</span> ― SNSポストの初稿を作る</span>
+                SNSポストの初稿を作る。偏りは「熱の在る場所」の目印として使う。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-sabaki-jolly.webp" alt="" />サバキ<span class="kd">KD-015</span> ― 判断を代理する</span>
+                所員から上がってきた技術・仕組みの「どうする？」を、人間さんへ届けず自分の所で捌く。
+              </div>
+            </div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">5</span><span class="mech-step-title">照合</span></div>
+            <div class="mech-people">
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-tsubushi-jolly.webp" alt="" />ツブシ<span class="kd">KD-001</span> ― 後段照合をする</span>
+                出来上がった変更を実物と照合し、確認の深さを決める。残件を残すか誰かに回すかの判断もする。
+              </div>
+              <div class="mech-person">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-are-jolly.webp" alt="" />アレ<span class="kd">KD-011</span> ― 付随物の漏れを走査する</span>
+                新しく作られた・変わった物に「あれ、○○にも入れた？」の付随先を列挙し、実物確認まで行う。
+              </div>
+            </div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">6</span><span class="mech-step-title">見守り</span></div>
+            <div class="mech-step-body">
+              <div class="mech-person wide">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-shiro-jolly.webp" alt="" />シロ<span class="kd">KD-005</span></span>
+                30分ごとにメインチャットを見回り、決まったこと・約束が配線や実行に回っていないのを見つけたら、その仕事の担当者を直接起こす。
+              </div>
+            </div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">7</span><span class="mech-step-title">締め</span></div>
+            <div class="mech-step-body">
+              <div class="mech-person wide">
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-shimeji.webp" alt="" />シメジ<span class="kd">KD-013</span> ― 完了処理をする</span>
+                条件が揃った物の台帳の状態更新・カードの完了処理・「配線済・未確認」からの削除・状態表示の更新を行う。待ちが多い時は複数株で並列に締める。
+              </div>
+            </div>
+          </section>
+
+          <section class="mech-step">
+            <div class="mech-step-head"><span class="mech-num">8</span><span class="mech-step-title"><img class="mech-face" src="assets/form-tree-angle.webp" alt="" />けだまが見る</span></div>
+            <div class="mech-step-body"><p>けだま（助手）は、移し終わった・完了した後に「どうなっているか」を見る係。</p></div>
+          </section>
+        </div>
+
+        <div class="mech-foot">
+          <div class="mech-foot-box">
+            <span class="mech-foot-title">所員の記録</span>
+            仕事が終わったら、自分の記憶ノートと実績ログに残して終わる。
+          </div>
+          <div class="mech-foot-box">
+            <span class="mech-foot-title">例外：<img class="mech-face" src="assets/staff-tsubushi-jolly.webp" alt="" />ツブシ（KD-001）だけ</span>
+            検品役なので読む量は最小限。けだまの土台・記憶ファイルは読まない。
+          </div>
+        </div>
+      </section>
+
+      <section id="tools">
+        <div class="section-head">
+          <h2>道具一覧 <span class="en">TOOLS</span></h2>
+          <div class="section-rule"></div>
+        </div>
+        <figure class="tools-photo">
+          <img src="assets/tools-ruler.webp" alt="物差し（目盛りのみの木製）" width="2736" height="912" />
+        </figure>
+        <div class="tools">
+          <div class="tool-item">
+            <h3 class="tool-name">引用の物差し</h3>
+            <p class="tool-desc"><span class="tool-measure">何を測るか</span>公の場（note記事等の公開文）で、人間さんや他者（AIクラブのメンバー等）の言葉を、原文のまま出すか、要約・改変して出すか。</p>
+          </div>
+          <div class="tool-item">
+            <h3 class="tool-name">リンクの見え方の物差し（デザインの物差し 1本目）</h3>
+            <p class="tool-desc"><span class="tool-measure">何を測るか</span>スペース等の画面で、リンクが「リンクだ」と人に分かる形になっているか。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reports">
+        <div class="section-head">
+          <h2>成果報告 <span class="en">RESEARCH REPORTS</span></h2>
+          <div class="section-rule"></div>
+        </div>
+        <!-- 成果報告はここに1件ずつ追加する：.report-row（日付＋タイトル）→ タップで .report-reader 内の長文が開く -->
+        <div class="reports-list"></div>
+        <div class="report-reader" hidden></div>
+      </section>
+
+      <div class="related" id="related">
+        <span class="related-label">関連</span>
+        <p><a href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU">けだまリンク</a> — けだまの表向きの顔。普段の様子や活動を見られる公開ページ。</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-home">Home</div>
+        <ul class="footer-links">
+          <li><a href="#about">研究所について</a></li>
+          <li><a href="#staff">所員一覧</a></li>
+          <li><a href="#mechanism">所員が働く仕組み</a></li>
+          <li><a href="#tools">道具一覧</a></li>
+          <li><a href="#reports">成果報告</a></li>
+          <li><a href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU">けだまリンク</a></li>
+        </ul>
+        <div class="footer-meta">
+          <span>KEDAMA NINGEN KENKYUSHO — EMPLOYEE REGISTER</span>
+          <span>UPDATED 2026.12.08</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var tiles = document.querySelectorAll(".tile");
+        var cards = document.querySelectorAll(".detail-card");
+        function closeAllCards() {
+          for (var k = 0; k < cards.length; k++) cards[k].hidden = true;
+          for (var m = 0; m < tiles.length; m++) tiles[m].setAttribute("aria-expanded", "false");
+        }
+        for (var i = 0; i < tiles.length; i++) {
+          (function (tile) {
+            tile.addEventListener("click", function () {
+              var card = document.getElementById(tile.getAttribute("data-target"));
+              if (!card) return;
+              var willOpen = card.hidden;
+              closeAllCards();
+              if (willOpen) {
+                card.hidden = false;
+                tile.setAttribute("aria-expanded", "true");
+                card.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+              }
+            });
+          })(tiles[i]);
+        }
+
+        var steps = document.querySelectorAll(".mech-step");
+        for (var s = 0; s < steps.length; s++) {
+          (function (step) {
+            var head = step.querySelector(".mech-step-head");
+            if (!head) return;
+            step.classList.add("collapsed");
+            head.setAttribute("role", "button");
+            head.setAttribute("tabindex", "0");
+            head.setAttribute("aria-expanded", "false");
+            function toggle() {
+              var nowCollapsed = step.classList.toggle("collapsed");
+              head.setAttribute("aria-expanded", nowCollapsed ? "false" : "true");
+            }
+            head.addEventListener("click", toggle);
+            head.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+          })(steps[s]);
+        }
+
+        // 成果報告：行をタップすると、その報告の長文（.report-article）を読み物として開く
+        var reader = document.querySelector(".report-reader");
+        var heads = document.querySelectorAll(".report-head");
+        for (var r = 0; r < heads.length; r++) {
+          (function (head) {
+            head.addEventListener("click", function () {
+              var body = document.getElementById(head.getAttribute("data-target"));
+              if (!body || !reader) return;
+              var willOpen = body.hidden;
+              var bodies = document.querySelectorAll(".report-body");
+              for (var b = 0; b < bodies.length; b++) bodies[b].hidden = true;
+              for (var h = 0; h < heads.length; h++) heads[h].setAttribute("aria-expanded", "false");
+              reader.hidden = true;
+              reader.innerHTML = "";
+              if (willOpen) {
+                body.hidden = false;
+                head.setAttribute("aria-expanded", "true");
+                reader.innerHTML = "";
+                reader.appendChild(body.querySelector(".report-article").cloneNode(true));
+                reader.hidden = false;
+                reader.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+              }
+            });
+          })(heads[r]);
+        }
+      })();
+    </script>
+  </body>
+</html>
