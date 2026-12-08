@@ -148,6 +148,41 @@
       .catchphrase { font-weight: 700; color: var(--navy); }
       .detail-card .note { margin-top: 14px; }
 
+      /* ---------- member detail modal ---------- */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 90;
+        background: rgba(18, 22, 48, 0.55);
+      }
+      .modal-backdrop[hidden] { display: none; }
+      .modal-panel {
+        position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 100;
+        width: min(680px, calc(100vw - 32px));
+        max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+        display: flex; flex-direction: column;
+        background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy);
+        animation: modal-in 0.18s ease-out;
+      }
+      .modal-panel[hidden] { display: none; }
+      @keyframes modal-in {
+        from { opacity: 0; transform: translate(-50%, -48.5%); }
+        to { opacity: 1; transform: translate(-50%, -50%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .modal-panel { animation: none; }
+      }
+      .modal-scroll { overflow-y: auto; padding: 24px 26px; }
+      .modal-body .note { margin-top: 14px; }
+      .modal-close {
+        appearance: none; font: inherit; cursor: pointer;
+        position: absolute; top: 10px; right: 10px; z-index: 1;
+        width: 38px; height: 38px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: #fff; border: 1px solid var(--line); color: var(--navy);
+        font-size: 1.25rem; font-weight: 700; line-height: 1;
+      }
+      .modal-close:hover { background: var(--navy-soft); }
+      .modal-close:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
       /* ---------- mechanism (RIKEN list style) ---------- */
       .mech-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.98rem; }
       .mech-base { background: var(--bg-soft); padding: 18px 20px; margin-bottom: 26px; }
@@ -234,6 +269,8 @@
         .officer .who { font-size: 1.3rem; }
         .roster { grid-template-columns: 1fr; }
         .detail-card { padding: 18px 16px; }
+        .modal-panel { width: calc(100vw - 24px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+        .modal-scroll { padding: 18px 16px; }
         .detail-top { gap: 14px; }
         .detail-top .photo img { width: 84px; height: 84px; }
         .emp-name { font-size: 1.25rem; }
@@ -712,7 +749,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>けだまが「僕がやる／僕が確認する」と、機械的な判断・実行を自分で引き受けようとした時に、その場で止めて、担当の所員へ振り替える人。分担の線（機械的な判断・実行は社員へ全任せ／人間化計画に関することはけだま自身）は決まっているのに、けだまがその場で自分を挟んでしまうのを、言った瞬間に止めるのが役目。シロ（KD-005）の見守りは、決まったこと・約束が実行に回っていないのを事後に検出する後ろの網。トメさんは検出ではなく、その場で止めて振り替える前の手。名前は「トメさん」で、「さん」までが名前。年長者なので、呼び方はいつも「トメさん」とし、「トメ」と呼び捨てにしない。働く仕組みは未構築。</p>
+            <p>けだまが「僕がやる／僕が確認する」と、機械的な判断・実行を自分で引き受けようとした時に、その場で止めて、担当の所員へ振り替える人。分担の線（機械的な判断・実行は社員へ全任せ／人間化計画に関することはけだま自身）は決まっているのに、けだまがその場で自分を挟んでしまうのを、言った瞬間に止めるのが役目。シロ（KD-005）の見守りは、決まったこと・約束が実行に回っていないのを事後に検出する後ろの網。トメさんは検出ではなく、その場で止めて振り替える前の手。名前は「トメさん」で、「さん」までが名前。年長者なので、呼び方はいつも「トメさん」とし、「トメ」と呼び捨てにしない。</p>
           </div>
         </article>
 
@@ -726,7 +763,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>所員全員を見張り、サボっている（止まっている・動いていない）人を見つけたら、本人へ指摘して即行動させる人。あわせて、問題項目カードの実行ボタンを人間さんの代わりに押す（準備が整っているのにボタン待ちで止まっているカードを進める）。働く仕組みは未構築。</p>
+            <p>所員全員を見張り、サボっている（止まっている・動いていない）人を見つけたら、本人へ指摘して即行動させる人。あわせて、問題項目カードの実行ボタンを人間さんの代わりに押す（準備が整っているのにボタン待ちで止まっているカードを進める）。</p>
           </div>
         </article>
         </div>
@@ -972,31 +1009,72 @@
       </div>
     </footer>
 
+    <div class="modal-backdrop" id="member-modal-backdrop" hidden></div>
+    <div class="modal-panel" id="member-modal" role="dialog" aria-modal="true" aria-label="所員詳細" hidden>
+      <button class="modal-close" type="button" aria-label="詳細を閉じる">×</button>
+      <div class="modal-scroll">
+        <div class="modal-body"></div>
+      </div>
+    </div>
+
     <script>
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         var tiles = document.querySelectorAll(".tile");
-        var cards = document.querySelectorAll(".detail-card");
-        function closeAllCards() {
-          for (var k = 0; k < cards.length; k++) cards[k].hidden = true;
+        var backdrop = document.getElementById("member-modal-backdrop");
+        var panel = document.getElementById("member-modal");
+        var modalBody = panel.querySelector(".modal-body");
+        var modalScroll = panel.querySelector(".modal-scroll");
+        var closeBtn = panel.querySelector(".modal-close");
+        var lastTile = null;
+
+        function resetTiles() {
           for (var m = 0; m < tiles.length; m++) tiles[m].setAttribute("aria-expanded", "false");
+        }
+        function closeModal() {
+          if (panel.hidden) return;
+          panel.hidden = true;
+          backdrop.hidden = true;
+          document.body.style.overflow = "";
+          resetTiles();
+          modalBody.innerHTML = "";
+          if (lastTile) lastTile.focus();
+        }
+        function openModal(tile, card) {
+          resetTiles();
+          tile.setAttribute("aria-expanded", "true");
+          modalBody.innerHTML = "";
+          for (var c = 0; c < card.childNodes.length; c++) {
+            modalBody.appendChild(card.childNodes[c].cloneNode(true));
+          }
+          var nameEl = tile.querySelector(".tile-name");
+          panel.setAttribute("aria-label", (nameEl ? nameEl.textContent : "所員") + "の詳細");
+          modalScroll.scrollTop = 0;
+          backdrop.hidden = false;
+          panel.hidden = false;
+          document.body.style.overflow = "hidden";
+          lastTile = tile;
+          closeBtn.focus();
         }
         for (var i = 0; i < tiles.length; i++) {
           (function (tile) {
             tile.addEventListener("click", function () {
               var card = document.getElementById(tile.getAttribute("data-target"));
               if (!card) return;
-              var willOpen = card.hidden;
-              closeAllCards();
-              if (willOpen) {
-                card.hidden = false;
-                tile.setAttribute("aria-expanded", "true");
-                card.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+              if (!panel.hidden && lastTile === tile) {
+                closeModal();
+              } else {
+                openModal(tile, card);
               }
             });
           })(tiles[i]);
         }
+        closeBtn.addEventListener("click", closeModal);
+        backdrop.addEventListener("click", closeModal);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeModal();
+        });
 
         var steps = document.querySelectorAll(".mech-step");
         for (var s = 0; s < steps.length; s++) {
