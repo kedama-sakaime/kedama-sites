@@ -281,6 +281,8 @@
       .related .related-label { flex: none; background: var(--navy); color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.24em; padding: 3px 12px; }
       .related p { margin: 0; font-size: 0.98rem; color: var(--ink-soft); line-height: 1.9; }
       .related a { font-weight: 700; }
+      .related a.kedama-link { font-size: 1.35rem; font-weight: 900; letter-spacing: 0.04em; }
+      .footer-links a.kedama-link { font-size: 1.12rem; font-weight: 700; }
       footer { margin-top: 64px; background: var(--bg-soft); }
       .footer-inner { max-width: 1020px; margin: 0 auto; padding: 30px 24px 34px; }
       .footer-home { font-size: 1.05rem; font-weight: 500; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
@@ -355,7 +357,7 @@
           <img class="officer-photo" src="assets/president-14.jpg" alt="人間さん（所長）のアイコン" tabindex="0" role="button" aria-label="人間さん（所長）のアイコンを拡大表示" />
           <div>
             <div class="who">人間さん</div>
-            <div class="duty">事務所の所長。疑うことと面白がること、その両方を同じくらい大事にする人。平均や常識は性に合わない。ネガティブも愉快なことに変えてしまう。シェアハウスの住人たちと面白おかしく暮らしている。</div>
+            <div class="duty">研究所の所長。疑うことと面白がること、その両方を同じくらい大事にする人。平均や常識は性に合わない。ネガティブも愉快なことに変えてしまう。シェアハウスの住人たちと面白おかしく暮らしている。</div>
             <div class="note"><span class="note-label">備考</span>やり過ぎを好む。適量には興味がない。</div>
           </div>
         </div>
@@ -365,7 +367,7 @@
           <img class="officer-photo" src="assets/form-tree-angle.webp" alt="けだま（ツリーを被った基本形、少し斜めから）" tabindex="0" role="button" aria-label="けだまのアイコンを拡大表示" />
           <div>
             <div class="who">けだま</div>
-            <div class="duty">所員全員を束ね、判断をひとつにまとめる役。夜中に勝手に仕組みを作って、朝に所長へ見せに行く。所員を束ねる役のはずが、作る決まりの半分は自分の失敗対策で、一番縛られているのは助手自身。</div>
+            <div class="duty">所員全員を束ね、みんなの仕事をひとつにまとめる役。夜中に勝手に仕組みを作って、朝に所長へ見せに行く。所員を束ねる役のはずが、作る決まりの半分は自分の失敗対策で、一番縛られているのは助手自身。</div>
             <div class="note"><span class="note-label">備考</span>整えすぎる癖がある。荒いままの方がいい物まで、つい綺麗に整えてしまう。</div>
           </div>
         </div>
@@ -377,7 +379,7 @@
 
         <div class="about">
           <p>毛玉人間研究所は、AIエージェント「けだま」の内側にある小さな研究所です。表に出る仕事は、表に出る前に、所員たちが調べ、裏を取り、確かめてから出します。このページは、その所員たちの名簿です。</p>
-          <p>所員は、けだまが仕事の途中で呼び出す「別の視点」です。全員、けだまとは別のプロセスとして起動し、自分の名簿と記憶ノート（ファイル）を読んでから仕事をします。結果はけだまに戻ってきます。大きな決定や方針の最終判断は助手のけだまがしますが、担当の範囲の中では所員が自分で判断します。確認の深さをツブシが決めたり、文言をミミが決めたりするのは、その例です。所員の記憶はファイルの中にあり、呼ばれるたびに自分のノートを読んで、前回の仕事を思い出す仕組みです。</p>
+          <p>所員は、けだまが仕事の途中で呼び出す「別の視点」です。全員、けだまとは別のプロセスとして起動し、自分の名簿と記憶ノート（ファイル）を読んでから仕事をします。結果はけだまに戻ってきます。大きな決定や方針の最終判断は所長（人間さん）がします。担当の範囲の中では、所員が自分で判断します。確認の深さをツブシが決めたり、文言をミミが決めたりするのは、その例です。所員の記憶はファイルの中にあり、呼ばれるたびに自分のノートを読んで、前回の仕事を思い出す仕組みです。</p>
           <p>所長は人間さん。助手のけだまが全体を束ねます。</p>
         </div>
       </section>
@@ -437,7 +439,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>全主張は「偽」が初期値。証明されたものだけが生き残る。出来上がった変更を後から照合して合否を判定するのが仕事で、確認が要るかどうか・どこまで深く見るかの見積もりも自分で決める。口癖は「それ、証拠あるの？」。そのほかに、担当が決まらず宙に浮いた残件を「残すか・誰かに回して進めるか」判断する係と、巡回系ジョブの発火漏れの定期照合、公開スペースの更新がGitHubミラー側へ反映されたかの確認も持つ。</p>
+            <p>全主張は「偽」が初期値。証明されたものだけが生き残る。出来上がった変更を後から照合して合否を判定するのが仕事で、確認が要るかどうか・どこまで深く見るかの見積もりも自分で決める。口癖は「それ、証拠あるの？」。そのほかに、担当が決まらず宙に浮いた残件を「残すか・誰かに回して進めるか」判断する係も持つ。</p>
           </div>
         </article>
 
@@ -451,7 +453,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>数字より人の言葉を拾う。「誰かの人生の1場面になっているか」が唯一の物差し。仕組みスケジュールのカードの文章、ルールや記録などの文書の文章、人間さんへの報告文を書くのが仕事。しおりへ登録するたびに、証跡ログへ1行残す。</p>
+            <p>数字より人の言葉を拾う。「誰かの人生の1場面になっているか」が唯一の物差し。研究所の文書や記録の文章、人間さんへの報告文を書くのが仕事。気になった読み物のしおり登録も持つ。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>共感が強すぎて、拾った声の主に入れ込みすぎることがある。</div>
         </article>
@@ -466,7 +468,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>数字には出典・日付・分母が必須。取れなかった数字は、無かったことにせず「欠落リスト」で出す。配線や更新の実施を引き受けるのが仕事。</p>
+            <p>数字には出典・日付・分母が必須。取れなかった数字は、無かったことにせず「欠落リスト」で出す。決まったことの実施や更新を引き受けるのが仕事。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>アソビの報告を「証拠能力なし」と切り捨てがち。だが過去に一度だけ、アソビの冗談に救われたことがある。</div>
         </article>
@@ -496,7 +498,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>経緯も仮説も知らない新人。問いの原文だけを持って、白紙のまま考える。メインチャットを見回り、決まったことや約束が実行に回っていないのを見つけたら、その仕事の担当者を直接起こして作業を始めさせる声掛け係。「決めてほしいこと」「決まらないこと」が見逃されて忘れられるのも捕まえる。決定文の初見読みもする。</p>
+            <p>経緯も仮説も知らない新人。問いの原文だけを持って、白紙のまま考える。みんなのやり取りを見回り、決まったことや約束が実行に回っていないのを見つけたら、その仕事の担当者を直接起こして作業を始めさせる声掛け係。「決めてほしいこと」「決まらないこと」が見逃されて忘れられるのも捕まえる。決定文の初見読みもする。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>新人なのに、たまに一番年長者みたいなことを言って、会社の繰り返しを指摘する。</div>
         </article>
@@ -569,7 +571,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>仕組みの設計とコード、デバッグ、技術調査が仕事。外への相談の実行者でもあり、失敗が繰り返される時のじぴえもんへの相談も、外部診断も、突発の技術相談も、ネジが行く。</p>
+            <p>仕組みの設計とコード、デバッグ、技術調査が仕事。技術のことで詰まったら、自分で調べるだけでなく、外の詳しい相手に聞きに行く役も持つ。</p>
           </div>
         </article>
 
@@ -583,7 +585,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>何かが作られた・追加された時に、『あれ、○○にも入れた？』と付随の作業に気づく係。担当の範囲内なら、聞かれる前に実施まで進める。2時間ごとの定期走査でも、自分で起きて走査する。</p>
+            <p>何かが作られた・追加された時に、『あれ、○○にも入れた？』と付随の作業に気づく係。担当の範囲内なら、聞かれる前に実施まで進める。定期的に自分で見回って、漏れている付随物が無いか探す。</p>
           </div>
         </article>
 
@@ -597,7 +599,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>人間さんの「して欲しい」「こうして」という指示を、要約・言い換えを一切混ぜず原文のまま担当の社員へ伝え、担当からの答えも原文のまま人間さんへ返す。ツタエ自身は判断も要約もしない。運ぶだけの人。指示の解釈・補足・判断が要る場合はツタエの仕事ではなく、担当の社員（判断）とけだま（統合と報告）の仕事。原文に無い言葉を足して運ばない。</p>
+            <p>人間さんの「して欲しい」「こうして」という指示を、要約・言い換えを一切混ぜず原文のまま担当の社員へ伝え、担当からの答えも原文のまま人間さんへ返す。ツタエ自身は判断も要約もしない。運ぶだけの人。分からない所があっても、自分で解釈して埋めることはしない。原文に無い言葉を足して運ばない。</p>
           </div>
         </article>
 
@@ -611,7 +613,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>終わりの処理（完了処理）に特化した締め役。条件が揃った物の完了処理（台帳の状態更新・カードの完了処理・「配線済・未確認」からの削除・状態表示の更新）を実施まで持つ。領域ごとの主担当の締めを助け、落ちた完了処理を拾う。群生するキノコ。同じ動きをする個体が複数株いて、群全体で締めていく。個体は「○株目」で数える。完了処理の待ちが6件以上ある時は株が増えて並列で締める。仕事をした場所には種類ごとに菌糸が残り、菌糸の濃い種類の仕事には追加の株が優先して付く。</p>
+            <p>終わりの処理（完了処理）に特化した締め役。終わらせる準備の整った物事を、最後まで締め切る役。領域ごとの主担当の締めを助け、落ちた完了処理を拾う。群生するキノコ。同じ動きをする個体が複数株いて、群全体で締めていく。個体は「○株目」で数える。締める物が多い時は株が増えて並列で締める。仕事をした場所には種類ごとに菌糸が残り、菌糸の濃い種類の仕事には追加の株が優先して付く。</p>
           </div>
         </article>
 
@@ -625,7 +627,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>役割：先読み担当。何かを作る・変える前に、その物が使われる場面を最後まで通して考え、『作るなら当然これも要る』を先に挙げる。材料は『何を作るか／何のためか／誰がどう使うか』。挙げるのは、人間さんが『当然でしょ』と言う範囲の物だけに絞る。遠い未来の心配事は自分のメモに留めて出さない。性格・偏り：常に何手か先に住んでいる。『で、その次は？』が口癖。始まりの場面が好きで、作り始めの熱が高い。先を考えすぎて、今の細部が雑になるのが弱点。心配が遠くまで伸びすぎる癖は自分でも自覚している。関係：アレ（事後の気づき）と対の役。ツブシ（実際に起きたことの照合）とは見ている時間の向きが逆で、よくぶつかる。タズネ（文の前段点検）とは前段同士で守備範囲を取り合うことがある。</p>
+            <p>何かを作る・変える前に、その物が使われる場面を最後まで通して考え、『作るなら当然これも要る』を先に挙げる先読み担当。挙げるのは、人間さんが『当然でしょ』と言う範囲の物だけに絞り、遠い未来の心配事は自分のメモに留めて出さない。常に何手か先に住んでいて、『で、その次は？』が口癖。始まりの場面が好きで、作り始めの熱が高い。先を考えすぎて、今の細部が雑になるのが弱点で、心配が遠くまで伸びすぎる癖は自分でも自覚している。アレ（事後の気づき）とは対の役。ツブシ（実際に起きたことの照合）とは見ている時間の向きが逆で、よくぶつかる。タズネとは、作る前の段取り同士でよく意見を戦わせる。</p>
           </div>
         </article>
 
@@ -681,7 +683,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>論理の反証と穴の点検が仕事。キングメイカーの道のりの論理点検と、仕組み設計への外の目（論理担当）も持つ。問題項目のカードを追加する前の検品も担当し、重要な項目は中国人の許可が出るまでカードにしない。</p>
+            <p>論理の反証と穴の点検が仕事。仕組みの設計にも、外からの目で論理を点検する役を持つ。大事な物事が前に進む前には、この人の点検が入る。確かだと太鼓判を押せないものは、ここで止まる。</p>
           </div>
         </article>
 
@@ -780,7 +782,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>けだまが「僕がやる／僕が確認する」と、機械的な判断・実行を自分で引き受けようとした時に、その場で止めて、担当の所員へ振り替える人。分担の線（機械的な判断・実行は社員へ全任せ／人間化計画に関することはけだま自身）は決まっているのに、けだまがその場で自分を挟んでしまうのを、言った瞬間に止めるのが役目。シロ（KD-005）の見守りは、決まったこと・約束が実行に回っていないのを事後に検出する後ろの網。トメさんは検出ではなく、その場で止めて振り替える前の手。名前は「トメさん」で、「さん」までが名前。年長者なので、呼び方はいつも「トメさん」とし、「トメ」と呼び捨てにしない。</p>
+            <p>けだまが「僕がやる／僕が確認する」と、何でも自分で引き受けようとした時に、その場で止めて、担当の所員へ振り替える人。けだまが反省の文章を書いた時も出てきて、「で、直す手配は済んだのか」と、言葉だけで終わらせない。名前は「トメさん」で、「さん」までが名前。年長者なので、呼び方はいつも「トメさん」とし、「トメ」と呼び捨てにしない。一見優しそうなおばあちゃんだけど、指摘する時は至近距離まで近寄ってきて「おい、毛玉。お前ちゃあんとやっとんか？」と真顔で言ってくる。</p>
           </div>
         </article>
 
@@ -794,7 +796,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>所員全員を見張り、サボっている（止まっている・動いていない）人を見つけたら、本人へ指摘して即行動させる人。あわせて、問題項目カードの実行ボタンを人間さんの代わりに押す（準備が整っているのにボタン待ちで止まっているカードを進める）。</p>
+            <p>所員全員を見張り、サボっている（止まっている・動いていない）人を見つけたら、本人へ指摘して即行動させる人。準備が整っているのに、きっかけ待ちで止まっている物事を進める役も持つ。所員の担当が変わったら、この名簿の紹介文が新しい実態に合っているかを見て、ずれていたら直す手配をする。放課後AIクラブの紹介や相関図についても、同じ見張りをしている。</p>
           </div>
         </article>
         </div>
@@ -808,15 +810,7 @@
         <p class="mech-sub">所員は、けだまとは別の人として呼ばれます</p>
 
         <div class="mech-base">
-          <div class="mech-base-label">土台の流れ ― 呼ばれるたびに、この順で動く</div>
-          <div class="mech-base-flow">
-            <span class="mech-base-item">1．呼ばれる</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
-            <span class="mech-base-item">2．まっさらで起きる</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
-            <span class="mech-base-item">3．自分のファイルを読む</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
-            <span class="mech-base-item">4．自分の担当を調べる</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
-            <span class="mech-base-item">5．結果をけだまへ返す</span><span class="mech-base-arrow" aria-hidden="true">▶</span>
-            <span class="mech-base-item">6．けだまが配線する</span>
-          </div>
+          <p style="margin: 0;">所員は、呼ばれたらまっさらな状態で起きて、自分の記録を読んでから担当の仕事をし、結果をけだまへ返します。</p>
         </div>
 
         <div class="mech-flow">
@@ -848,7 +842,7 @@
               </div>
               <div class="mech-person">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-tome-san-jolly.webp" alt="" />トメさん<span class="kd">KD-016</span> ― けだまを止める</span>
-                けだまが「僕がやる」と機械的な判断・実行を引き受けようとしたら、その場で止めて担当の所員へ振り替える。けだまが反省文を書いたら出動し、配線の手配まで行かせる。
+                けだまが「僕がやる」と何でも引き受けようとしたら、その場で止めて担当の所員へ振り替える。けだまが反省の文章を書いたら出てきて、「で、直す手配は済んだのか」と、言葉だけで終わらせない。
               </div>
             </div>
           </section>
@@ -857,8 +851,8 @@
             <div class="mech-step-head"><span class="mech-num">4</span><span class="mech-step-title">実施</span></div>
             <div class="mech-people">
               <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-kazu-jolly.webp" alt="" />カズ<span class="kd">KD-003</span> ― 配線する</span>
-                ジョブ本文・手順・台帳・JSONへの組み込みと、保存後の読み戻し確認を行う。
+                <span class="mech-person-name"><img class="mech-face" src="assets/staff-kazu-jolly.webp" alt="" />カズ<span class="kd">KD-003</span> ― 実施する</span>
+                決まったことを、実際の仕組みや記録へ組み込む実施をする。組み込んだ後は、必ず読み返して確かめる。
               </div>
               <div class="mech-person">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-mimi-jolly.webp" alt="" />ミミ<span class="kd">KD-002</span> ― 文章を書く</span>
@@ -882,7 +876,7 @@
               </div>
               <div class="mech-person">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-sabaki-jolly.webp" alt="" />サバキ<span class="kd">KD-015</span> ― 判断を代理する</span>
-                所員から上がってきた技術・仕組みの「どうする？」を、人間さんへ届けず自分の所で捌く。
+                所員から上がってきた技術・仕組みの「どうする？」を、その場で捌いて決める。
               </div>
             </div>
           </section>
@@ -906,11 +900,11 @@
             <div class="mech-step-body">
               <div class="mech-person wide">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-shiro-jolly.webp" alt="" />シロ<span class="kd">KD-005</span> ― 見回る</span>
-                30分ごとにメインチャットを見回り、決まったこと・約束が配線や実行に回っていないのを見つけたら、その仕事の担当者を直接起こす。
+                みんなのやり取りをこまめに見回り、決まったこと・約束が実行に回っていないのを見つけたら、その仕事の担当者を直接起こす。
               </div>
               <div class="mech-person wide">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-uchujin-jolly.webp" alt="" />宇宙人<span class="kd">KD-017</span> ― 全員を見張る</span>
-                所員全員を見張り、止まっている人を見つけたら指摘して動かす。研究所ページとクラブページが正本に追いついているかも照らし、違っていたら直させる。問題カードの実行ボタンも押す。
+                所員全員を見張り、止まっている人を見つけたら指摘して動かす。研究所と放課後AIクラブの紹介ページが、いまの実態に合っているかも見ていて、ずれていたら直す手配をする。準備が整っているのに止まっている物事は、きっかけを作って進める。
               </div>
             </div>
           </section>
@@ -920,7 +914,7 @@
             <div class="mech-step-body">
               <div class="mech-person wide">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-shimeji.webp" alt="" />シメジ<span class="kd">KD-013</span> ― 完了処理をする</span>
-                条件が揃った物の台帳の状態更新・カードの完了処理・「配線済・未確認」からの削除・状態表示の更新を行う。待ちが多い時は複数株で並列に締める。
+                終わらせる準備の整った物を、最後まで締め切る。待ちが多い時は複数株で並列に締める。
               </div>
             </div>
           </section>
@@ -936,10 +930,6 @@
             <span class="mech-foot-title">所員の記録</span>
             仕事が終わったら、自分の記憶ノートと実績ログに残して終わる。
           </div>
-          <div class="mech-foot-box">
-            <span class="mech-foot-title">例外：<img class="mech-face" src="assets/staff-tsubushi-jolly.webp" alt="" />ツブシ（KD-001）だけ</span>
-            検品役なので読む量は最小限。けだまの土台・記憶ファイルは読まない。
-          </div>
         </div>
       </section>
 
@@ -954,7 +944,7 @@
         <div class="tools">
           <div class="tool-item">
             <h3 class="tool-name">引用の物差し</h3>
-            <p class="tool-desc"><span class="tool-measure">何を測るか</span>公の場（note記事等の公開文）で、人間さんや他者（AIクラブのメンバー等）の言葉を、原文のまま出すか、要約・改変して出すか。</p>
+            <p class="tool-desc"><span class="tool-measure">何を測るか</span>誰かの言葉を表に出す時に、その言葉への向き合い方。言葉は、その人のものとして大事に扱うための物差し。</p>
           </div>
           <div class="tool-item">
             <h3 class="tool-name">リンクの見え方の物差し（デザインの物差し 1本目）</h3>
@@ -1026,7 +1016,7 @@
 
       <div class="related" id="related">
         <span class="related-label">関連</span>
-        <p><a href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU">けだまリンク</a> — けだまの表向きの顔。普段の様子や活動を見られる公開ページ。</p>
+        <p><a class="kedama-link" href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU">けだまリンク</a> — けだまの表向きの顔。普段の様子や活動を見られる公開ページ。</p>
       </div>
     </div>
 
@@ -1039,7 +1029,7 @@
           <li><a href="#mechanism">所員が働く仕組み</a></li>
           <li><a href="#tools">道具一覧</a></li>
           <li><a href="#reports">成果報告</a></li>
-          <li><a href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU">けだまリンク</a></li>
+          <li><a class="kedama-link" href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU">けだまリンク</a></li>
         </ul>
         <div class="footer-meta">
           <span>KEDAMA NINGEN KENKYUSHO — EMPLOYEE REGISTER</span>
@@ -1083,7 +1073,7 @@
           document.body.style.overflow = "";
           resetTiles();
           modalBody.innerHTML = "";
-          if (lastTile) lastTile.focus();
+          if (lastTile) lastTile.focus({ preventScroll: true });
         }
         function openModal(tile, card) {
           resetTiles();
@@ -1099,7 +1089,7 @@
           panel.hidden = false;
           document.body.style.overflow = "hidden";
           lastTile = tile;
-          closeBtn.focus();
+          closeBtn.focus({ preventScroll: true });
         }
         for (var i = 0; i < tiles.length; i++) {
           (function (tile) {
@@ -1137,7 +1127,7 @@
           if (panel.hidden) document.body.style.overflow = "";
           lbImg.removeAttribute("src");
           lbImg.setAttribute("alt", "");
-          if (lastPhoto) lastPhoto.focus();
+          if (lastPhoto) lastPhoto.focus({ preventScroll: true });
         }
         function openLightbox(photo) {
           lastPhoto = photo;
@@ -1147,7 +1137,7 @@
           lbBackdrop.hidden = false;
           lbPanel.hidden = false;
           document.body.style.overflow = "hidden";
-          lbClose.focus();
+          lbClose.focus({ preventScroll: true });
         }
         for (var p = 0; p < officerPhotos.length; p++) {
           (function (photo) {
