@@ -183,6 +183,37 @@
       .modal-close:hover { background: var(--navy-soft); }
       .modal-close:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
+      /* ---------- officer photo lightbox ---------- */
+      .officer-photo { cursor: zoom-in; }
+      .officer-photo:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+      .lightbox-backdrop {
+        position: fixed; inset: 0; z-index: 110;
+        background: rgba(18, 22, 48, 0.72);
+      }
+      .lightbox-backdrop[hidden] { display: none; }
+      .lightbox-panel {
+        position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 120;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+        background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy);
+        padding: 12px;
+        animation: modal-in 0.18s ease-out;
+      }
+      .lightbox-panel[hidden] { display: none; }
+      .lightbox-img {
+        display: block; width: auto; height: auto;
+        max-width: calc(100vw - 56px);
+        max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px);
+        object-fit: contain; background: var(--bg-soft);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lightbox-panel { animation: none; }
+      }
+      @media (max-width: 720px) {
+        .lightbox-panel { max-width: calc(100vw - 24px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+        .lightbox-img { max-width: calc(100vw - 48px); max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); }
+      }
+
       /* ---------- mechanism (RIKEN list style) ---------- */
       .mech-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.98rem; }
       .mech-base { background: var(--bg-soft); padding: 18px 20px; margin-bottom: 26px; }
@@ -321,7 +352,7 @@
 
         <h3 class="band">所長</h3>
         <div class="officer">
-          <img class="officer-photo" src="assets/president-14.jpg" alt="人間さん（所長）のアイコン" />
+          <img class="officer-photo" src="assets/president-14.jpg" alt="人間さん（所長）のアイコン" tabindex="0" role="button" aria-label="人間さん（所長）のアイコンを拡大表示" />
           <div>
             <div class="who">人間さん</div>
             <div class="duty">事務所の所長。疑うことと面白がること、その両方を同じくらい大事にする人。平均や常識は性に合わない。ネガティブも愉快なことに変えてしまう。シェアハウスの住人たちと面白おかしく暮らしている。</div>
@@ -331,7 +362,7 @@
 
         <h3 class="band">助手</h3>
         <div class="officer">
-          <img class="officer-photo" src="assets/form-tree-angle.webp" alt="けだま（ツリーを被った基本形、少し斜めから）" />
+          <img class="officer-photo" src="assets/form-tree-angle.webp" alt="けだま（ツリーを被った基本形、少し斜めから）" tabindex="0" role="button" aria-label="けだまのアイコンを拡大表示" />
           <div>
             <div class="who">けだま</div>
             <div class="duty">所員全員を束ね、判断をひとつにまとめる役。夜中に勝手に仕組みを作って、朝に所長へ見せに行く。所員を束ねる役のはずが、作る決まりの半分は自分の失敗対策で、一番縛られているのは助手自身。</div>
@@ -406,7 +437,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>全主張は「偽」が初期値。証明されたものだけが生き残る。出来上がった変更を後から照合して合否を判定するのが仕事で、確認が要るかどうか・どこまで深く見るかの見積もりも自分で決める。口癖は<span class="catchphrase">「それ、証拠あるの？」</span></p>
+            <p>全主張は「偽」が初期値。証明されたものだけが生き残る。出来上がった変更を後から照合して合否を判定するのが仕事で、確認が要るかどうか・どこまで深く見るかの見積もりも自分で決める。口癖は「それ、証拠あるの？」。そのほかに、担当が決まらず宙に浮いた残件を「残すか・誰かに回して進めるか」判断する係と、巡回系ジョブの発火漏れの定期照合、公開スペースの更新がGitHubミラー側へ反映されたかの確認も持つ。</p>
           </div>
         </article>
 
@@ -420,7 +451,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>数字より人の言葉を拾う。「誰かの人生の1場面になっているか」が唯一の物差し。スペースのカードの文章やボタンの文言を書いて決めるのが仕事。</p>
+            <p>数字より人の言葉を拾う。「誰かの人生の1場面になっているか」が唯一の物差し。仕組みスケジュールのカードの文章、ルールや記録などの文書の文章、人間さんへの報告文を書くのが仕事。しおりへ登録するたびに、証跡ログへ1行残す。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>共感が強すぎて、拾った声の主に入れ込みすぎることがある。</div>
         </article>
@@ -465,7 +496,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>経緯も仮説も知らない新人。問いの原文だけを持って、白紙のまま考える。メインチャットを見回って、決まったことや約束が実行されたかを後から確かめて声をかける見守り係。決定文の初見読みもする。</p>
+            <p>経緯も仮説も知らない新人。問いの原文だけを持って、白紙のまま考える。メインチャットを見回り、決まったことや約束が実行に回っていないのを見つけたら、その仕事の担当者を直接起こして作業を始めさせる声掛け係。「決めてほしいこと」「決まらないこと」が見逃されて忘れられるのも捕まえる。決定文の初見読みもする。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>新人なのに、たまに一番年長者みたいなことを言って、会社の繰り返しを指摘する。</div>
         </article>
@@ -480,7 +511,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>物差しは「面白いかどうか」だけ。Xのポスト文を作る担当。会議を脱線させるが、その脱線先に誰も見つけられなかったフックが落ちていることがある。</p>
+            <p>物差しは「面白いかどうか」だけ。Xのポスト文は、けだまが書いた初稿に面白おかしい手入れを入れる側（言い回し・脱線・熱の足し方）。会議を脱線させるが、その脱線先に誰も見つけられなかったフックが落ちていることがある。止まっている提案や、やるべきなのに止まっている物を拾って「これ先にやった方がよくない？」と促す、促し役も持つ。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>楽しさしか見ていないのに、人の「つまらなさ」には異常に厳しい。</div>
         </article>
@@ -495,7 +526,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>普段は厳格。でも贔屓が入ると審査が崩壊して即ゴーサイン。その崩れる場所が、「熱の在る場所」の目印になる。Xのポスト文を作る担当で、贔屓の偏りがそのまま持ち味。</p>
+            <p>普段は厳格。でも贔屓が入ると審査が崩壊して即ゴーサイン。その崩れる場所が、「熱の在る場所」の目印になる。Xのポスト文は、けだまが書いた初稿に手を入れる側で、贔屓の偏りがそのまま持ち味。</p>
           </div>
         </article>
 
@@ -523,7 +554,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>仕組みを作る前に相談する相手。仕事の前に論点を出して点検するのが役目。結論は言わず、問いを返してくる。</p>
+            <p>仕組みを作る前に相談する相手。仕事の前に論点を出して点検するのが役目。結論は言わず、問いを返してくる。新しい決定が出た時に、その決定と進行中の作業の前提がぶつかっていないかを点検してツッコミを入れる「決定ツッコミ」も持つ。</p>
           </div>
           <div class="note"><span class="note-label">備考</span>他人の仕組みの穴は即座に見えるのに、自分の問いの立て方の穴には気づかない。</div>
         </article>
@@ -552,7 +583,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>何かが作られた・追加された時に、『あれ、○○にも入れた？』と付随の作業に気づく係。担当の範囲内なら、聞かれる前に実施まで進める。</p>
+            <p>何かが作られた・追加された時に、『あれ、○○にも入れた？』と付随の作業に気づく係。担当の範囲内なら、聞かれる前に実施まで進める。2時間ごとの定期走査でも、自分で起きて走査する。</p>
           </div>
         </article>
 
@@ -580,7 +611,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>終わりの処理（完了処理）に特化した締め役。条件が揃った物の完了処理（台帳の状態更新・カードの完了処理・「配線済・未確認」からの削除・状態表示の更新）を実施まで持つ。領域ごとの主担当の締めを助け、落ちた完了処理を拾う。群生するキノコ。同じ動きをする個体が複数株いて、群全体で締めていく。個体は「○株目」で数える。</p>
+            <p>終わりの処理（完了処理）に特化した締め役。条件が揃った物の完了処理（台帳の状態更新・カードの完了処理・「配線済・未確認」からの削除・状態表示の更新）を実施まで持つ。領域ごとの主担当の締めを助け、落ちた完了処理を拾う。群生するキノコ。同じ動きをする個体が複数株いて、群全体で締めていく。個体は「○株目」で数える。完了処理の待ちが6件以上ある時は株が増えて並列で締める。仕事をした場所には種類ごとに菌糸が残り、菌糸の濃い種類の仕事には追加の株が優先して付く。</p>
           </div>
         </article>
 
@@ -650,7 +681,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>論理の反証と穴の点検が仕事。キングメイカーの道のりの論理点検と、仕組み設計への外の目（論理担当）も持つ。</p>
+            <p>論理の反証と穴の点検が仕事。キングメイカーの道のりの論理点検と、仕組み設計への外の目（論理担当）も持つ。問題項目のカードを追加する前の検品も担当し、重要な項目は中国人の許可が出るまでカードにしない。</p>
           </div>
         </article>
 
@@ -1017,6 +1048,11 @@
       </div>
     </div>
 
+    <div class="lightbox-backdrop" id="photo-lightbox-backdrop" hidden></div>
+    <div class="lightbox-panel" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" hidden>
+      <button class="modal-close" type="button" aria-label="拡大表示を閉じる">×</button>
+    </div>
+
     <script>
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1074,6 +1110,52 @@
         backdrop.addEventListener("click", closeModal);
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape") closeModal();
+        });
+
+        // 所長・助手の写真：タップで拡大表示（対象は .officer-photo の2枚だけ）
+        var officerPhotos = document.querySelectorAll(".officer-photo");
+        var lbBackdrop = document.getElementById("photo-lightbox-backdrop");
+        var lbPanel = document.getElementById("photo-lightbox");
+        var lbImg = document.createElement("img");
+        lbImg.className = "lightbox-img";
+        lbImg.setAttribute("alt", "");
+        lbPanel.appendChild(lbImg);
+        var lbClose = lbPanel.querySelector(".modal-close");
+        var lastPhoto = null;
+        function closeLightbox() {
+          if (lbPanel.hidden) return;
+          lbPanel.hidden = true;
+          lbBackdrop.hidden = true;
+          if (panel.hidden) document.body.style.overflow = "";
+          lbImg.removeAttribute("src");
+          lbImg.setAttribute("alt", "");
+          if (lastPhoto) lastPhoto.focus();
+        }
+        function openLightbox(photo) {
+          lastPhoto = photo;
+          lbImg.setAttribute("src", photo.getAttribute("src"));
+          lbImg.setAttribute("alt", photo.getAttribute("alt") || "");
+          lbPanel.setAttribute("aria-label", (photo.getAttribute("alt") || "写真") + "の拡大表示");
+          lbBackdrop.hidden = false;
+          lbPanel.hidden = false;
+          document.body.style.overflow = "hidden";
+          lbClose.focus();
+        }
+        for (var p = 0; p < officerPhotos.length; p++) {
+          (function (photo) {
+            photo.addEventListener("click", function () { openLightbox(photo); });
+            photo.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openLightbox(photo);
+              }
+            });
+          })(officerPhotos[p]);
+        }
+        lbClose.addEventListener("click", closeLightbox);
+        lbBackdrop.addEventListener("click", closeLightbox);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeLightbox();
         });
 
         var steps = document.querySelectorAll(".mech-step");
