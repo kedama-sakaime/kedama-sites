@@ -13,7 +13,7 @@ Museスペースのうち、公開（共有）されている静的ページの�
 
 ## 対象（静的・共有済みのみ）
 - kedamashang-dian（毛玉人間研究所）… 第1号、同期済み
-- kedama（公的けだま）… 同期済み
+- kedama（けだまリンク）… 同期済み
 - wai-zhu-kurasu（放課後AIクラブ）… 同期済み
 - ya-sitenaihato（押してないハート）… 同期済み
 - xing-banku（型バンク）、kedamanoshi-bai-noxing（失敗の型）、zipiemon（じぴえもん専用）、chess-with-mephisto（チェス）… 順次追加
