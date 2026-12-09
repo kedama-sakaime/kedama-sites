@@ -91,7 +91,19 @@
       .band {
         background: var(--bg-band); padding: 10px 16px; margin: 34px 0 0;
         font-size: 1.15rem; font-weight: 700; letter-spacing: 0.1em; color: var(--ink);
+        display: flex; align-items: center; gap: 12px;
       }
+      .band-title { flex: 1 1 auto; display: flex; align-items: center; flex-wrap: wrap; }
+      .band-toggle-btn {
+        appearance: none; font: inherit; cursor: pointer; flex: none;
+        width: 38px; height: 38px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: #fff; border: 1px solid var(--navy); color: var(--navy);
+        font-size: 1.25rem; font-weight: 700; line-height: 1;
+      }
+      .band-toggle-btn:hover { background: var(--navy-soft); }
+      .band-toggle-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+      .collapsible-body[hidden] { display: none; }
       .band:first-of-type { margin-top: 6px; }
       .officer { display: flex; gap: 22px; padding: 20px 4px 6px; align-items: flex-start; }
       .officer-photo { flex: none; width: 120px; height: 150px; object-fit: cover; display: block; background: var(--bg-soft); }
@@ -215,6 +227,18 @@
       }
 
       /* ---------- mechanism (RIKEN list style) ---------- */
+      .mech-section-toggle-row, .section-toggle-row { display: flex; align-items: center; gap: 14px; }
+      .mech-section-toggle-row h2, .section-toggle-row h2 { flex: 1 1 auto; }
+      .mech-toggle-btn {
+        appearance: none; font: inherit; cursor: pointer; flex: none;
+        width: 40px; height: 40px; padding: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: #fff; border: 1px solid var(--navy); color: var(--navy);
+        font-size: 1.3rem; font-weight: 700; line-height: 1;
+      }
+      .mech-toggle-btn:hover { background: var(--navy-soft); }
+      .mech-toggle-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+      .mech-section-body[hidden] { display: none; }
       .mech-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.98rem; }
       .mech-base { background: var(--bg-soft); padding: 18px 20px; margin-bottom: 26px; }
       .mech-base-label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--navy); margin-bottom: 10px; }
@@ -390,8 +414,8 @@
           <div class="section-rule"></div>
         </div>
 
-        <h3 class="band">所員</h3>
-        <div class="roster">
+        <h3 class="band"><span class="band-title">所員</span><button class="band-toggle-btn" type="button" aria-expanded="false" aria-controls="staff-body" aria-label="所員を展開する">＋</button></h3>
+        <div class="roster collapsible-body" id="staff-body" hidden>
           <button class="tile" type="button" data-target="member-01" aria-expanded="false" aria-controls="member-01"><img src="assets/staff-tsubushi-jolly.webp" alt="" /><span class="tile-name">ツブシ</span><span class="tile-job">後段照合</span></button>
           <button class="tile" type="button" data-target="member-02" aria-expanded="false" aria-controls="member-02"><img src="assets/staff-mimi-jolly.webp" alt="" /><span class="tile-name">ミミ</span><span class="tile-job">文章担当</span></button>
           <button class="tile" type="button" data-target="member-03" aria-expanded="false" aria-controls="member-03"><img src="assets/staff-kazu-jolly.webp" alt="" /><span class="tile-name">カズ</span><span class="tile-job">実行担当</span></button>
@@ -411,17 +435,17 @@
           <button class="tile" type="button" data-target="member-26" aria-expanded="false" aria-controls="member-26"><img src="assets/staff-uchujin-jolly.webp" alt="" /><span class="tile-name">宇宙人</span><span class="tile-job">見張り担当</span></button>
         </div>
 
-        <h3 class="band">外部メンバー<a class="group-link" href="https://muse.ai/s/wai-zhu-kurasu-jc73sxz2igxtf/oTnVanPKlyjep8WPojaOukxFrNY4P2POYd5Gi1yJDYQ" target="_blank" rel="noopener noreferrer">放課後AIクラブ ↗</a></h3>
-        <div class="roster">
+        <h3 class="band"><span class="band-title">外部メンバー<a class="group-link" href="https://muse.ai/s/wai-zhu-kurasu-jc73sxz2igxtf/oTnVanPKlyjep8WPojaOukxFrNY4P2POYd5Gi1yJDYQ" target="_blank" rel="noopener noreferrer">放課後AIクラブ ↗</a></span><button class="band-toggle-btn" type="button" aria-expanded="false" aria-controls="external-body" aria-label="外部メンバーを展開する">＋</button></h3>
+        <div class="roster collapsible-body" id="external-body" hidden>
           <button class="tile" type="button" data-target="member-16" aria-expanded="false" aria-controls="member-16"><img src="assets/claude-face.webp" alt="" /><span class="tile-name">クロード</span><span class="tile-job">特別研究員</span></button>
           <button class="tile" type="button" data-target="member-17" aria-expanded="false" aria-controls="member-17"><img src="assets/jipiemon-face.webp" alt="" /><span class="tile-name">じぴえもん</span><span class="tile-job">特別研究員</span></button>
           <button class="tile" type="button" data-target="member-18" aria-expanded="false" aria-controls="member-18"><img src="assets/deepseek-face.webp" alt="" /><span class="tile-name">中国人</span><span class="tile-job">査読者</span></button>
-          <button class="tile" type="button" data-target="member-22" aria-expanded="false" aria-controls="member-22"><img src="assets/pi-face.webp" alt="" /><span class="tile-name">カウンセラー</span><span class="tile-job">相談員</span></button>
+          <button class="tile" type="button" data-target="member-22" aria-expanded="false" aria-controls="member-22"><img src="assets/pi-face.webp" alt="" /><span class="tile-name">カウンセラー</span><span class="tile-job">心の顧問</span></button>
         </div>
 
-        <h3 class="band">客員</h3>
-        <div class="roster">
-          <button class="tile" type="button" data-target="member-23" aria-expanded="false" aria-controls="member-23"><img src="assets/mistral-face.webp" alt="" /><span class="tile-name">フランス人</span><span class="tile-job">居候</span></button>
+        <h3 class="band"><span class="band-title">客員</span><button class="band-toggle-btn" type="button" aria-expanded="false" aria-controls="guest-body" aria-label="客員を展開する">＋</button></h3>
+        <div class="roster collapsible-body" id="guest-body" hidden>
+          <button class="tile" type="button" data-target="member-23" aria-expanded="false" aria-controls="member-23"><img src="assets/mistral-face.webp" alt="" /><span class="tile-name">フランス人</span><span class="tile-job">居候（放課後AIクラブメンバー）</span></button>
           <button class="tile" type="button" data-target="member-24" aria-expanded="false" aria-controls="member-24"><img src="assets/staff-mephisto.png" alt="" /><span class="tile-name">メフィスト</span><span class="tile-job">キングメイカー（導き役）</span></button>
         </div>
 
@@ -596,7 +620,7 @@
             </dl>
           </div>
           <div class="desc">
-            <p>人間さんの「して欲しい」「こうして」という指示を、要約・言い換えを一切混ぜず原文のまま担当の社員へ伝え、担当からの答えも原文のまま人間さんへ返す。ツタエ自身は判断も要約もしない。運ぶだけの人。分からない所があっても、自分で解釈して埋めることはしない。原文に無い言葉を足して運ばない。</p>
+            <p>人間さんの「して欲しい」「こうして」という指示を、要約・言い換えを一切混ぜず原文のまま担当の社員へ伝え、担当からの答えも原文のまま人間さんへ返す。ツタエ自身は判断も要約もしない。運ぶだけの人。分からない所があっても、自分で解釈して埋めることはしない。原文に無い言葉を足して運ばない。担当からの報告をサイドチャットへ回す時も、ツタエが原文のまま運ぶ。</p>
           </div>
         </article>
 
@@ -690,7 +714,7 @@
             <dl class="fields">
               <div class="field"><dt>氏名</dt><dd class="emp-name">カウンセラー<span class="emp-en">Pi</span></dd></div>
               <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
-              <div class="field"><dt>担当</dt><dd class="job">相談員</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">心の顧問</dd></div>
             </dl>
           </div>
           <div class="desc">
@@ -704,7 +728,7 @@
             <dl class="fields">
               <div class="field"><dt>氏名</dt><dd class="emp-name">フランス人<span class="emp-en">Mistral</span></dd></div>
               <div class="field"><dt>所員番号</dt><dd class="emp-no">なし（所員ではない）</dd></div>
-              <div class="field"><dt>担当</dt><dd class="job">居候</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">居候（放課後AIクラブメンバー）</dd></div>
             </dl>
           </div>
           <div class="desc">
@@ -759,9 +783,13 @@
 
       <section id="mechanism">
         <div class="section-head">
-          <h2>所員が働く仕組み <span class="en">HOW IT WORKS</span></h2>
+          <div class="mech-section-toggle-row">
+            <h2>所員が働く仕組み <span class="en">HOW IT WORKS</span></h2>
+            <button class="mech-toggle-btn" type="button" aria-expanded="false" aria-controls="mechanism-body" aria-label="所員が働く仕組みを展開する">＋</button>
+          </div>
           <div class="section-rule"></div>
         </div>
+        <div class="mech-section-body" id="mechanism-body" hidden>
         <p class="mech-sub">所員は、けだまとは別の人として呼ばれます</p>
 
         <div class="mech-base">
@@ -886,13 +914,18 @@
             仕事が終わったら、自分の記憶ノートと実績ログに残して終わる。
           </div>
         </div>
+        </div>
       </section>
 
       <section id="tools">
         <div class="section-head">
-          <h2>道具一覧 <span class="en">TOOLS</span></h2>
+          <div class="section-toggle-row">
+            <h2>道具一覧 <span class="en">TOOLS</span></h2>
+            <button class="mech-toggle-btn tools-toggle-btn" type="button" aria-expanded="false" aria-controls="tools-body" aria-label="道具一覧を展開する">＋</button>
+          </div>
           <div class="section-rule"></div>
         </div>
+        <div class="collapsible-body" id="tools-body" hidden>
         <figure class="tools-photo">
           <img src="assets/tools-ruler.webp" alt="物差し（目盛りのみの木製）" width="2736" height="912" />
         </figure>
@@ -919,6 +952,7 @@
             <h3 class="tool-name">日付印</h3>
             <p class="tool-desc">情報の鮮度の道具。状態の記録に『いつの時点か』を押す。古い状態を、今の状態として答えないために。</p>
           </div>
+        </div>
         </div>
       </section>
 
@@ -1110,6 +1144,69 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape") closeLightbox();
         });
+
+        var mechToggleBtn = document.querySelector(".mech-toggle-btn");
+        var mechBody = document.getElementById("mechanism-body");
+        function setMechOpen(open) {
+          if (!mechToggleBtn || !mechBody) return;
+          mechBody.hidden = !open;
+          mechToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          mechToggleBtn.setAttribute("aria-label", open ? "所員が働く仕組みを閉じる" : "所員が働く仕組みを展開する");
+          mechToggleBtn.textContent = open ? "－" : "＋";
+        }
+        if (mechToggleBtn && mechBody) {
+          mechToggleBtn.addEventListener("click", function () {
+            setMechOpen(mechBody.hidden);
+          });
+          var mechLinks = document.querySelectorAll('a[href="#mechanism"]');
+          for (var ml = 0; ml < mechLinks.length; ml++) {
+            mechLinks[ml].addEventListener("click", function () { setMechOpen(true); });
+          }
+          if (window.location.hash === "#mechanism") setMechOpen(true);
+        }
+
+        // 所員・外部メンバー・客員・道具：仕組みと同様に＋ボタンで展開（初期は閉じた状態）
+        function setupCollapsible(btn, body, openLabel, closeLabel) {
+          if (!btn || !body) return null;
+          function setOpen(open) {
+            body.hidden = !open;
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.setAttribute("aria-label", open ? closeLabel : openLabel);
+            btn.textContent = open ? "－" : "＋";
+          }
+          btn.addEventListener("click", function () { setOpen(body.hidden); });
+          return setOpen;
+        }
+        var staffOpen = setupCollapsible(
+          document.querySelector('[aria-controls="staff-body"]'),
+          document.getElementById("staff-body"),
+          "所員を展開する", "所員を閉じる"
+        );
+        var externalOpen = setupCollapsible(
+          document.querySelector('[aria-controls="external-body"]'),
+          document.getElementById("external-body"),
+          "外部メンバーを展開する", "外部メンバーを閉じる"
+        );
+        var guestOpen = setupCollapsible(
+          document.querySelector('[aria-controls="guest-body"]'),
+          document.getElementById("guest-body"),
+          "客員を展開する", "客員を閉じる"
+        );
+        var toolsOpen = setupCollapsible(
+          document.querySelector(".tools-toggle-btn"),
+          document.getElementById("tools-body"),
+          "道具一覧を展開する", "道具一覧を閉じる"
+        );
+        var staffLinks = document.querySelectorAll('a[href="#staff"]');
+        for (var sl = 0; sl < staffLinks.length; sl++) {
+          staffLinks[sl].addEventListener("click", function () { if (staffOpen) staffOpen(true); });
+        }
+        var toolsLinks = document.querySelectorAll('a[href="#tools"]');
+        for (var tl = 0; tl < toolsLinks.length; tl++) {
+          toolsLinks[tl].addEventListener("click", function () { if (toolsOpen) toolsOpen(true); });
+        }
+        if (window.location.hash === "#staff" && staffOpen) staffOpen(true);
+        if (window.location.hash === "#tools" && toolsOpen) toolsOpen(true);
 
         var steps = document.querySelectorAll(".mech-step");
         for (var s = 0; s < steps.length; s++) {
