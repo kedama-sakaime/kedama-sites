@@ -2,7 +2,8 @@
  "endpoint": "https://webhook.site/e53218af-f7ee-4714-8ac0-7c75c6f8b2c0",
  "result_box": "b2c78ddf-036a-4d65-bcf5-ad2abb5b90ab",
  "result_requests_url": "https://webhook.site/token/b2c78ddf-036a-4d65-bcf5-ad2abb5b90ab/requests",
+ "results_url": "https://kedama-sakaime.github.io/kedama-sites/hokuto/results.json",
  "token": "ba6b41b8f05cba5a521b1ce6e1c61b29bf5fdd9be6588e19",
- "version": 1,
- "updated_at": "2026-12-10T17:13:21+09:00"
+ "updated_at": "2026-12-10T17:48:32+09:00",
+ "version": 2
 }

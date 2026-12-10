@@ -2463,7 +2463,7 @@ var qrcode = function() {
             return res.json();
           })
           .then(function (data) {
-            if (!data || !data.endpoint || !data.result_requests_url || !data.token) {
+            if (!data || !data.endpoint || !data.token || (!data.results_url && !data.result_requests_url)) {
               throw new Error("config incomplete");
             }
             config = data;
@@ -2497,13 +2497,37 @@ var qrcode = function() {
         return "完了しました。" + detail;
       }
 
-      // 結果箱を約5秒間隔で読み、自分の request_id の done を探す（最大3分）。
+      // 結果を約5秒間隔で読み、自分の request_id の done を探す（最大5分）。
+      // 本線は GitHub Pages の結果ファイル（config.results_url）。ブラウザから CORS で読める。
+      // results_url が無い旧 config の時だけ、結果箱の一覧APIへフォールバックする。
       function pollResult() {
-        var deadline = Date.now() + 3 * 60 * 1000;
+        var deadline = Date.now() + 5 * 60 * 1000;
         var timer = setInterval(function () {
           if (Date.now() > deadline) {
             clearInterval(timer);
             setStatus("受け付けました。処理中です。");
+            return;
+          }
+          if (config.results_url) {
+            fetch(config.results_url + "?t=" + Date.now(), { cache: "no-store" })
+              .then(function (res) {
+                if (!res.ok) throw new Error("result fetch failed");
+                return res.json();
+              })
+              .then(function (data) {
+                var items = (data && data.results) || [];
+                for (var i = 0; i < items.length; i++) {
+                  var parsed = items[i];
+                  if (parsed && parsed.request_id === requestId && parsed.status === "done") {
+                    clearInterval(timer);
+                    setStatus(describeDone(parsed));
+                    return;
+                  }
+                }
+              })
+              .catch(function () {
+                // 読み取りに失敗しても次の間隔で再試行する（締切まで）。
+              });
             return;
           }
           var sep = config.result_requests_url.indexOf("?") === -1 ? "?" : "&";
