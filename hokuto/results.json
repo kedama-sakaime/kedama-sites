@@ -1,6 +1,14 @@
 {
   "results": [
     {
+      "request_id": "7ecc5969-44fa-41bd-8c39-89a8bc7cac83",
+      "status": "done",
+      "requested": 30,
+      "already_pending": 27,
+      "total_active": 57,
+      "at": "2026-12-10T22:28:37+09:00"
+    },
+    {
       "request_id": "1869ccb2-3c52-484c-8c33-b286b7a60c05",
       "status": "done",
       "requested": 50,
@@ -121,6 +129,6 @@
       "total_active": 129
     }
   ],
-  "updated_at": "2026-12-10T22:19:17+09:00",
+  "updated_at": "2026-12-10T22:28:37+09:00",
   "version": 1
 }
