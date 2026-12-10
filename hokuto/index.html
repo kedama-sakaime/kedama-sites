@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#cc0000" />
+    <meta name="theme-color" content="#ffd91a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,33 +15,27 @@
     <title>全部実行ボタン</title>
     <style>
       :root {
-        --bg: #f4f4f4;
-        --ink: #1a1a1a;
+        --ink: #161616;
+        --yellow: #ffd91a;
+        --black: #141414;
+        --plate: #2e2a26;
         --status-bg: #ffffff;
-        --status-border: #d8d8d8;
         --red: #cc0000;
         --red-hi: #f0442e;
         --red-lo: #a80000;
         --red-edge: #7d0000;
-        --ok-bg: #e9f9ec;
-        --ok-border: #2f9e4f;
-        --ok-ink: #14532d;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #161616;
-          --ink: #f2f2f2;
-          --status-bg: #232323;
-          --status-border: #3d3d3d;
-          --ok-bg: #12351b;
-          --ok-border: #3d9e4d;
-          --ok-ink: #b9f0c0;
-        }
+        --ok-bg: #2fd673;
+        --ok-ink: #04331a;
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
-        background: var(--bg);
+        background-color: var(--yellow);
+        background-image:
+          radial-gradient(rgba(204, 0, 0, 0.16) 5px, transparent 6.5px),
+          radial-gradient(rgba(20, 20, 20, 0.13) 5px, transparent 6.5px);
+        background-size: 74px 74px, 74px 74px;
+        background-position: 0 0, 37px 37px;
         color: var(--ink);
         font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
         min-height: 100dvh;
@@ -49,17 +43,107 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 28px;
-        padding: 32px 20px calc(32px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        gap: 30px;
+        padding: 64px 18px calc(64px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-x: hidden;
+      }
+
+      /* 上下のハザードテープ */
+      .tape {
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 26px;
+        z-index: 5;
+        pointer-events: none;
+        background: repeating-linear-gradient(-45deg, var(--black) 0 26px, var(--yellow) 26px 52px);
+      }
+      .tape.top { top: 0; border-bottom: 4px solid var(--black); }
+      .tape.bottom { bottom: 0; border-top: 4px solid var(--black); }
+
+      /* 浮いてる飾り */
+      .deco {
+        position: fixed;
+        z-index: 0;
+        pointer-events: none;
+        font-weight: 900;
+        line-height: 1;
+        animation: deco-bob 3.4s ease-in-out infinite;
+      }
+      @keyframes deco-bob {
+        0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+        50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+      }
+      .deco.d1 { top: 11%; left: 5%; font-size: 46px; color: var(--red); --rot: -14deg; }
+      .deco.d2 { top: 17%; right: 6%; font-size: 34px; color: var(--black); --rot: 8deg; animation-delay: -0.8s; }
+      .deco.d3 { bottom: 15%; left: 7%; font-size: 30px; color: #ffffff; text-shadow: 3px 3px 0 var(--black); --rot: 0deg; animation-delay: -1.6s; }
+      .deco.d4 { bottom: 19%; right: 5%; font-size: 38px; color: var(--red); --rot: 10deg; animation-delay: -2.3s; }
+      .deco.d5 { top: 45%; left: 2.5%; font-size: 26px; color: var(--black); --rot: -20deg; animation-delay: -0.4s; }
+      .deco.d6 { top: 54%; right: 2.5%; font-size: 26px; color: #ffffff; text-shadow: 3px 3px 0 var(--black); --rot: 0deg; animation-delay: -2.9s; }
+
+      /* 見出しバナー（問題項目スペースの「全部実行済み」バナーと同じ世界観） */
+      .banner {
+        position: relative;
+        z-index: 1;
+        transform: rotate(-1.6deg);
+        background: repeating-linear-gradient(-45deg, var(--black) 0 22px, var(--yellow) 22px 44px);
+        padding: 10px;
+        box-shadow: 8px 8px 0 rgba(20, 20, 20, 0.9);
+        max-width: 100%;
+      }
+      .banner-inner {
+        background: var(--plate);
+        color: #ffffff;
+        font-weight: 900;
+        font-size: clamp(1.3rem, 6vw, 2.4rem);
+        letter-spacing: 0.05em;
+        line-height: 1.25;
+        padding: 12px 20px;
+        text-align: center;
+        white-space: nowrap;
+        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+      }
+      .banner-inner .tri { color: var(--yellow); }
+
+      /* ボタンのハザード枠 */
+      .btn-frame {
+        position: relative;
+        z-index: 1;
+        width: min(604px, 100%);
+        transform: rotate(0.9deg);
+        background: repeating-linear-gradient(45deg, var(--black) 0 22px, var(--yellow) 22px 44px);
+        padding: 13px;
+        box-shadow: 10px 10px 0 rgba(20, 20, 20, 0.9);
+      }
+      .burst {
+        position: absolute;
+        top: -26px;
+        left: -14px;
+        z-index: 2;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 4px solid var(--black);
+        box-shadow: 4px 4px 0 var(--black);
+        color: var(--red);
+        font-size: 34px;
+        font-weight: 900;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-12deg);
+        pointer-events: none;
       }
 
       #run-all {
         -webkit-appearance: none;
         appearance: none;
-        width: min(560px, 100%);
+        width: 100%;
         min-height: 168px;
         padding: 36px 24px;
-        border: none;
+        border: 4px solid var(--black);
         border-radius: 24px;
         background: linear-gradient(180deg, var(--red-hi) 0%, var(--red) 55%, var(--red-lo) 100%);
         color: #ffffff;
@@ -68,7 +152,7 @@
         font-weight: 900;
         letter-spacing: 0.06em;
         line-height: 1.1;
-        text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+        text-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
         cursor: pointer;
         box-shadow:
           0 14px 0 var(--red-edge),
@@ -117,14 +201,18 @@
       }
 
       #status {
+        position: relative;
+        z-index: 1;
         width: min(560px, 100%);
-        min-height: 84px;
+        min-height: 88px;
         padding: 20px 22px;
         background: var(--status-bg);
-        border: 2px solid var(--status-border);
-        border-radius: 14px;
-        font-size: 1.25rem;
-        font-weight: 700;
+        border: 4px solid var(--black);
+        border-radius: 8px;
+        box-shadow: 8px 8px 0 var(--black);
+        transform: rotate(-0.7deg);
+        font-size: 1.3rem;
+        font-weight: 900;
         line-height: 1.6;
         text-align: center;
         display: flex;
@@ -138,9 +226,8 @@
       /* 「押せた！」の確定表示。待たされている見た目にしない */
       #status.ok {
         background: var(--ok-bg);
-        border-color: var(--ok-border);
         color: var(--ok-ink);
-        font-size: 1.5rem;
+        font-size: 1.55rem;
       }
 
       /* 押した瞬間に飛ぶ粒 */
@@ -161,13 +248,29 @@
       @media (prefers-reduced-motion: reduce) {
         #run-all.pop { animation: none; }
         .spark { animation-duration: 0.01s; }
+        .deco { animation: none; }
       }
     </style>
   </head>
   <body>
-    <button id="run-all" type="button">全部実行</button>
+    <div class="tape top" aria-hidden="true"></div>
+    <div class="tape bottom" aria-hidden="true"></div>
+    <span class="deco d1" aria-hidden="true">★</span>
+    <span class="deco d2" aria-hidden="true">▶</span>
+    <span class="deco d3" aria-hidden="true">●</span>
+    <span class="deco d4" aria-hidden="true">▲</span>
+    <span class="deco d5" aria-hidden="true">★</span>
+    <span class="deco d6" aria-hidden="true">▶</span>
+
+    <div class="banner"><div class="banner-inner"><span class="tri">▶▶</span> 全部実行ボタン <span class="tri">◀◀</span></div></div>
+
+    <div class="btn-frame">
+      <span class="burst" aria-hidden="true">★</span>
+      <button id="run-all" type="button">全部実行</button>
+    </div>
 
     <div id="status" role="status" aria-live="polite"></div>
+
 
     <script>
 
