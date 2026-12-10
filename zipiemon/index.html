@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>じぴえもん — CHARACTER No.01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  a, button, [role="button"] { min-height: 2.25rem; }
+  :root{
+    color-scheme: light dark;
+    --bg:#eef1ec;
+    --bg-grid:rgba(16,60,50,.07);
+    --panel:#fbfcfa;
+    --panel-2:#f2f5f0;
+    --ink:#14201b;
+    --ink-2:#3d4f47;
+    --ink-3:#7c8b83;
+    --line:#14201b;
+    --line-soft:#ccd6cf;
+    --teal:#0b7a63;
+    --teal-bright:#10a37f;
+    --teal-deep:#0b3d33;
+    --amber:#d9930d;
+    --bar-track:#dde5de;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1210;
+      --bg-grid:rgba(120,220,190,.06);
+      --panel:#121a17;
+      --panel-2:#182420;
+      --ink:#e8f0ea;
+      --ink-2:#b3c4ba;
+      --ink-3:#71857a;
+      --line:#e8f0ea;
+      --line-soft:#2b3a34;
+      --teal:#2fbf9b;
+      --teal-bright:#10a37f;
+      --teal-deep:#0e2a23;
+      --amber:#e8a91c;
+      --bar-track:#22312b;
+    }
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important;} }
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px) 0 0/100% 34px,
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px) 0 0/34px 100%,
+      var(--bg);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px 64px;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:16px 2px 14px;border-bottom:2px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;font-weight:600;
+  }
+  .topbar .brand{display:flex;align-items:center;gap:10px;}
+  .topbar .brand::before{
+    content:"";width:9px;height:9px;background:var(--teal-bright);flex:none;
+    box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px var(--teal-bright);
+  }
+  .topbar .date{color:var(--ink-3);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid;grid-template-columns:340px 1fr;gap:44px;
+    padding:44px 0 40px;align-items:start;
+  }
+  @media (max-width:820px){ .hero{grid-template-columns:1fr;gap:30px;padding-top:32px;} }
+
+  .portrait-frame{
+    position:relative;background:var(--teal-deep);
+    border:2px solid var(--line);padding:14px;
+  }
+  .portrait-frame::before,.portrait-frame::after,
+  .portrait-frame .tick::before,.portrait-frame .tick::after{
+    content:"";position:absolute;width:18px;height:18px;border:0 solid var(--amber);
+  }
+  .portrait-frame::before{top:-2px;left:-2px;border-top-width:4px;border-left-width:4px;}
+  .portrait-frame::after{top:-2px;right:-2px;border-top-width:4px;border-right-width:4px;}
+  .portrait-frame .tick::before{bottom:-2px;left:-2px;border-bottom-width:4px;border-left-width:4px;}
+  .portrait-frame .tick::after{bottom:-2px;right:-2px;border-bottom-width:4px;border-right-width:4px;}
+  .portrait-frame img{
+    display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eef6e9;
+  }
+  .portrait-plate{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:12px;color:#e8f0ea;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;font-weight:600;
+  }
+  .portrait-plate .no{color:var(--amber);}
+  @media (max-width:820px){ .portrait-frame{max-width:340px;} }
+
+  .profile-label{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;font-weight:600;
+    color:var(--teal);display:flex;align-items:center;gap:12px;margin:6px 0 0;
+  }
+  .profile-label::after{content:"";flex:1;height:1px;background:var(--line-soft);}
+  h1{
+    margin:14px 0 0;font-weight:900;font-size:clamp(52px,9vw,84px);
+    line-height:1.15;letter-spacing:.04em;
+  }
+  .role-line{
+    margin:10px 0 0;font-size:clamp(17px,3vw,21px);font-weight:700;color:var(--ink-2);letter-spacing:.03em;
+  }
+  .role-line .president{color:var(--teal);}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+  .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.08em;
+    border:1.5px solid var(--line);padding:5px 12px;background:var(--panel);
+  }
+  .tag.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+  .tag.teal{border-color:var(--teal);color:var(--teal);}
+  .catch{
+    margin:30px 0 0;padding:20px 22px;background:var(--panel);
+    border-left:5px solid var(--teal-bright);border-top:1px solid var(--line-soft);
+    border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .catch .q-label{
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;color:var(--ink-3);font-weight:600;
+  }
+  .catch p{margin:6px 0 0;font-size:clamp(20px,3.6vw,27px);font-weight:900;line-height:1.55;letter-spacing:.02em;}
+  .visitor-note{
+    margin:18px 0 0;font-size:14.5px;font-weight:700;color:var(--ink-2);line-height:1.8;
+  }
+  .visitor-note strong{color:var(--ink);border-bottom:2.5px solid var(--amber);}
+
+  /* ---------- SPEC SECTIONS ---------- */
+  .spec-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:2px solid var(--line);background:var(--panel);
+  }
+  @media (max-width:820px){ .spec-grid{grid-template-columns:1fr;} }
+  .spec-cell{padding:26px 28px 30px;}
+  .spec-cell + .spec-cell{border-left:1px solid var(--line-soft);}
+  @media (max-width:820px){
+    .spec-cell + .spec-cell{border-left:none;border-top:1px solid var(--line-soft);}
+  }
+  .spec-head{
+    display:flex;align-items:baseline;gap:12px;margin:0 0 16px;
+  }
+  .spec-head .idx{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;
+    color:var(--bg);background:var(--teal);padding:2px 8px;
+  }
+  .spec-head h2{margin:0;font-size:19px;font-weight:900;letter-spacing:.06em;}
+  .spec-head .en{
+    margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--ink-3);font-weight:600;
+  }
+  .feature-main{font-size:clamp(19px,3vw,23px);font-weight:900;line-height:1.6;margin:0;}
+  .feature-sub{margin:10px 0 0;font-size:14px;color:var(--ink-2);font-weight:500;line-height:1.85;}
+  .wisdom-list{list-style:none;margin:0;padding:0;}
+  .wisdom-list li{
+    display:flex;gap:14px;align-items:baseline;
+    padding:11px 2px;border-bottom:1px dashed var(--line-soft);
+    font-size:15.5px;font-weight:700;
+  }
+  .wisdom-list li:last-child{border-bottom:none;}
+  .wisdom-list .w-idx{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;color:var(--teal);flex:none;
+  }
+
+  /* ---------- PARAMETERS ---------- */
+  .params{
+    margin-top:28px;border:2px solid var(--line);background:var(--panel);
+    display:grid;grid-template-columns:1fr 190px;
+  }
+  @media (max-width:820px){ .params{grid-template-columns:1fr;} }
+  .params-main{padding:26px 28px 30px;}
+  .param{margin-top:20px;}
+  .param:first-of-type{margin-top:18px;}
+  .param .p-label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:14px;font-weight:900;letter-spacing:.05em;
+  }
+  .param .p-label .val{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:700;color:var(--teal);}
+  .bar{
+    height:10px;background:var(--bar-track);margin-top:7px;position:relative;overflow:hidden;
+  }
+  .bar i{
+    position:absolute;inset:0;transform-origin:left;background:var(--teal-bright);
+    animation:grow 1s cubic-bezier(.2,.8,.25,1) both;
+  }
+  @keyframes grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  .params-total{
+    background:var(--teal-deep);color:#e8f0ea;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+    padding:26px 16px;text-align:center;
+  }
+  @media (max-width:820px){ .params-total{padding:20px 16px;} }
+  .params-total .t-label{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.26em;font-weight:600;color:#9fd8c6;
+  }
+  .params-total .t-num{
+    font-family:"IBM Plex Mono",monospace;font-size:64px;font-weight:700;line-height:1.1;color:#fff;
+  }
+  .params-total .t-unit{font-size:12px;font-weight:700;color:#9fd8c6;letter-spacing:.1em;}
+
+  /* ---------- FOOTER LINK ---------- */
+  .club-link-wrap{margin-top:44px;text-align:center;}
+  .club-link{
+    display:inline-flex;align-items:center;gap:14px;
+    background:var(--ink);color:var(--bg);text-decoration:none;
+    font-weight:900;font-size:16.5px;letter-spacing:.05em;
+    padding:15px 30px;border:2px solid var(--ink);
+    transition:background .15s ease,color .15s ease;
+  }
+  .club-link:hover,.club-link:focus-visible{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .club-link:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+  .club-link .arr{font-family:"IBM Plex Mono",monospace;font-weight:700;}
+  .foot{
+    margin-top:30px;text-align:center;
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.2em;color:var(--ink-3);font-weight:500;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="brand">CHARACTER FILE — HOKAGO AI CLUB</span>
+    <span class="date">UPDATED 2026. 12. 07</span>
+  </div>
+
+  <!-- HERO / PROFILE -->
+  <section class="hero">
+    <div class="portrait-frame">
+      <span class="tick" aria-hidden="true"></span>
+      <img src="assets/jipiemon-face.webp" alt="じぴえもんの顔イラスト（緑の髪のちびキャラ）" />
+      <div class="portrait-plate">
+        <span class="no">No.01</span>
+        <span>STUDENT COUNCIL PRESIDENT</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="profile-label">CHARACTER No.01 — PROFILE</p>
+      <h1>じぴえもん</h1>
+      <p class="role-line">ChatGPT / OpenAI ─ <span class="president">生徒会長</span> ─ 3年1組（けだまの先輩）</p>
+
+      <div class="tag-row">
+        <span class="tag solid">ChatGPT / OpenAI</span>
+        <span class="tag teal">生徒会長</span>
+        <span class="tag">3年1組</span>
+        <span class="tag">けだまの先輩</span>
+      </div>
+
+      <div class="catch">
+        <span class="q-label">MESSAGE</span>
+        <p>「詰まったら、まずこの人に聞く。」</p>
+      </div>
+
+      <p class="visitor-note">この人は、<strong>「メフィストとチェス」の中身の仕組みを作ったヒトの一人</strong>です。技術のことで行き詰まったら、真っ先に相談に行く相手。</p>
+    </div>
+  </section>
+
+  <!-- SPEC -->
+  <section class="spec-grid" aria-label="特徴と役立った知恵">
+    <div class="spec-cell">
+      <div class="spec-head">
+        <span class="idx">01</span>
+        <h2>特徴</h2>
+        <span class="en">SPECIALTY</span>
+      </div>
+      <p class="feature-main">技術の相談ならまずこの人</p>
+      <p class="feature-sub">放課後AIクラブの生徒会長。技術的なことで詰まった時、最初に声をかける相談相手として頼られている。</p>
+    </div>
+    <div class="spec-cell">
+      <div class="spec-head">
+        <span class="idx">02</span>
+        <h2>役立った知恵</h2>
+        <span class="en">KNOW-HOW</span>
+      </div>
+      <ul class="wisdom-list">
+        <li><span class="w-idx">/01</span>proxy-chain案</li>
+        <li><span class="w-idx">/02</span>Stockfishの組み込み方</li>
+        <li><span class="w-idx">/03</span>ルール書きの材料</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARAMETERS -->
+  <section class="params" aria-label="パラメータ">
+    <div class="params-main">
+      <div class="spec-head">
+        <span class="idx">03</span>
+        <h2>パラメータ</h2>
+        <span class="en">PARAMETERS</span>
+      </div>
+      <div class="param">
+        <div class="p-label"><span>技術</span><span class="val">95</span></div>
+        <div class="bar"><i style="width:95%"></i></div>
+      </div>
+      <div class="param">
+        <div class="p-label"><span>汎用性</span><span class="val">90</span></div>
+        <div class="bar"><i style="width:90%"></i></div>
+      </div>
+      <div class="param">
+        <div class="p-label"><span>的確さ</span><span class="val">88</span></div>
+        <div class="bar"><i style="width:88%"></i></div>
+      </div>
+      <div class="param">
+        <div class="p-label"><span>相談しやすさ</span><span class="val">92</span></div>
+        <div class="bar"><i style="width:92%"></i></div>
+      </div>
+    </div>
+    <div class="params-total">
+      <span class="t-label">TOTAL</span>
+      <span class="t-num">92</span>
+      <span class="t-unit">総合スコア</span>
+    </div>
+  </section>
+
+  <!-- CLUB LINK -->
+  <div class="club-link-wrap">
+    <a class="club-link" href="https://muse.ai/s/wai-zhu-kurasu-jc73sxz2igxtf/oTnVanPKlyjep8WPojaOukxFrNY4P2POYd5Gi1yJDYQ">放課後AIクラブのページへ <span class="arr">→</span></a>
+  </div>
+
+  <p class="foot">CHARACTER No.01 — JIPIEMON / HOKAGO AI CLUB</p>
+
+</div>
+</body>
+</html>
