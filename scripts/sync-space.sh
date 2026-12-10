@@ -29,6 +29,20 @@ rsync -a --delete "$SRCROOT/assets/" "$DST/assets/" 2>/dev/null || { cp -r "$SRC
 cp "$SRCROOT/index.html" "$DST/index.html"
 [ -f "$FALLBACK/icon.webp" ] && cp "$FALLBACK/icon.webp" "$DST/icon.webp"
 
+# ミラー内リンクの差し替え（2026-12-10、人間さんの指示：じぴえもんページ内の
+# AIクラブのリンクはGitHub側にしておく。スペース側は変更しないため、
+# 同期のたびにここで差し替えて戻らないようにする）
+# 放課後AIクラブ（wai-zhu-kurasu）の muse.ai 共有URL → GitHub Pages側URL
+python3 - "$DST/index.html" <<'PYEOF'
+import re, sys, pathlib
+p = pathlib.Path(sys.argv[1]); s = p.read_text()
+s2 = re.sub(r'https://muse\.ai/s/wai-zhu-kurasu[^"<\s]*',
+            'https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/', s)
+if s2 != s:
+    p.write_text(s2)
+    print('LINK_REWRITTEN: wai-zhu-kurasu -> GitHub Pages')
+PYEOF
+
 cd "$REPO"
 git add -A -- "$SLUG"
 if git diff --cached --quiet -- "$SLUG"; then

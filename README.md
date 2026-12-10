@@ -16,8 +16,9 @@ Museスペースのうち、公開（共有）されている静的ページの�
 - kedamashang-dian（毛玉人間研究所）… 第1号、同期済み
 - kedama（けだまリンク）… 同期済み
 - wai-zhu-kurasu（放課後AIクラブ）… 同期済み
+- zipiemon（じぴえもん専用）… 同期済み（2026-12-10追加。ページ内のAIクラブへのリンクはGitHub側URLへ差し替え済みで、同期スクリプトが毎回差し替える）
 - ya-sitenaihato（押してないハート）… 同期済み
-- xing-banku（型バンク）、kedamanoshi-bai-noxing（失敗の型）、zipiemon（じぴえもん専用）、chess-with-mephisto（チェス）… 順次追加
+- xing-banku（型バンク）、kedamanoshi-bai-noxing（失敗の型）、chess-with-mephisto（チェス）… 順次追加
 - kedamanorinkuji（けだまとめ）… 対象外。人間さんが確認しやすくするための管理用で、公開しない（2026-12-09に人間さんが訂正）
 
 データを保存する仕組みのあるスペース（日記・メモ・理想部屋・画像置き場・しおり等）は、静的サイトへは写せないため対象外。
