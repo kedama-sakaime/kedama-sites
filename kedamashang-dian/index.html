@@ -128,6 +128,7 @@
         display: flex; align-items: center; gap: 12px; padding: 10px 4px; width: 100%; color: var(--ink);
       }
       .tile img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; display: block; background: var(--bg-soft); }
+      .tile .tile-face-empty { flex: none; width: 44px; height: 44px; display: block; }
       .tile-name { font-size: 1.08rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.04em; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--green-dark) 55%, transparent); text-underline-offset: 4px; }
       .tile-job { font-size: 0.92rem; color: var(--ink); }
       .tile:hover .tile-name { text-decoration: underline; text-decoration-color: var(--green-dark); text-underline-offset: 4px; }
@@ -435,6 +436,7 @@
           <button class="tile" type="button" data-target="member-26" aria-expanded="false" aria-controls="member-26"><img src="assets/staff-uchujin-jolly.webp" alt="" /><span class="tile-name">宇宙人</span><span class="tile-job">見張り担当</span></button>
           <button class="tile" type="button" data-target="member-27" aria-expanded="false" aria-controls="member-27"><img src="assets/staff-sotoki-san-jolly.webp" alt="" /><span class="tile-name">そときさん</span><span class="tile-job">継続管理担当</span></button>
           <button class="tile" type="button" data-target="member-28" aria-expanded="false" aria-controls="member-28"><img src="assets/staff-kd-019-jolly.webp" alt="" /><span class="tile-name">雨宮 剛</span><span class="tile-job">雛形・前提の監査役</span></button>
+          <button class="tile" type="button" data-target="member-30" aria-expanded="false" aria-controls="member-30"><span class="tile-face-empty" aria-hidden="true"></span><span class="tile-name">意図汲み直し係</span><span class="tile-job">意図汲み直し担当</span></button>
         </div>
 
         <h3 class="band"><span class="band-title">外部メンバー<a class="group-link" href="https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/" target="_blank" rel="noopener noreferrer">放課後AIクラブ ↗</a></span><button class="band-toggle-btn" type="button" aria-expanded="false" aria-controls="external-body" aria-label="外部メンバーを展開する">＋</button></h3>
@@ -831,6 +833,19 @@
             <p>フランス人の友達で私立探偵をしており、人間化計画に興味を持って入所した。けだまとは別の『外の目』として監査している。</p>
           </div>
         </article>
+
+        <article class="detail-card" id="member-30" hidden>
+          <div class="detail-top">
+            <dl class="fields">
+              <div class="field"><dt>氏名</dt><dd class="emp-name">意図汲み直し係</dd></div>
+              <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-021</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">意図汲み直し担当</dd></div>
+            </dl>
+          </div>
+          <div class="desc">
+            <p>短い指示の奥にある意図を、言葉と実物を見比べて汲み直す人。所長（人間さん）の指示は短く切り詰められていることが多く、位置や並び、前後関係のような大事な部分が言葉の外に置かれたままになることがある。その省略を、対象のスペースやファイルの今の姿、直前の会話、これまでの決定と照らし合わせて組み立て直し、「何を・どこに・どういう形で」という意図票にして渡す。元の言葉は元のまま票に載せ、読みが割れる時は決めつけずに分岐として出す。触る場所だけでなく、触らない場所も書く。実行そのものは担当の所員が行い、作る前の点検はタズネが担う——この人は、その手前で「そもそも何を言っているのか」を確かめる役である。</p>
+          </div>
+        </article>
         </div>
       </section>
 
@@ -868,6 +883,10 @@
           <section class="mech-step">
             <div class="mech-step-head"><span class="mech-num">3</span><span class="mech-step-title">作る前の段取り</span></div>
             <div class="mech-people">
+              <div class="mech-person">
+                <span class="mech-person-name">意図汲み直し係<span class="kd">KD-021</span> ― 意図を汲み直す</span>
+                短い指示を言葉と実物で見比べて組み立て直し、意図票にして渡す。元の言葉はそのまま載せ、触る場所と触らない場所の両方を書く。
+              </div>
               <div class="mech-person">
                 <span class="mech-person-name"><img class="mech-face" src="assets/staff-mikoshi-jolly.webp" alt="" />ミコシ<span class="kd">KD-014</span> ― 先読みする</span>
                 作る・変える前に、使われる場面を通して考え、「作るなら当然これも要る」を先に挙げる。
