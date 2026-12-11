@@ -316,6 +316,18 @@
     padding-left:1em;text-indent:-1em;
   }
   .reading-reader .rt-hr{border:0;border-top:4px dotted var(--ink-3);opacity:.55;margin:26px 8px;}
+  /* 本文の最後の「閉じる」：読み終わった場所からそのまま閉じて、一覧のその回へ戻れるように */
+  .reader-close-wrap{margin:34px 0 4px;padding-top:24px;border-top:3px dotted var(--ink-3);text-align:center;}
+  .reader-close{
+    appearance:none;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:8px;min-height:50px;
+    font-size:16px;font-weight:900;letter-spacing:.08em;line-height:1.4;
+    color:#fff;background:var(--accent);border:3px solid var(--line);border-radius:999px;
+    padding:9px 32px 10px;transform:rotate(-.8deg);box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .reader-close:hover{transform:rotate(0deg) translate(-2px,-3px);box-shadow:6px 7px 0 rgba(34,29,51,.9);}
+  .reader-close:focus-visible{outline:4px solid var(--accent-2);outline-offset:3px;}
   @media (max-width:620px){
     .rt-members{gap:12px 8px;padding:12px;}
     .rt-member{min-width:52px;}
@@ -1944,7 +1956,8 @@ var ROUNDTABLES = [{"id": "zadankai-9", "date": "2026-12-11", "title": "AI座談
       '<span class="rd-date dot">' + esc(r.date) + "</span>" +
       '<h3 class="rt-title">' + esc(r.title) + "</h3>" +
       membersHtml(r) +
-      '<div class="rt-body">' + renderMd(r.md) + "</div>";
+      '<div class="rt-body">' + renderMd(r.md) + "</div>" +
+      '<p class="reader-close-wrap"><button type="button" class="reader-close">× 閉じる</button></p>';
   }
   var topList = document.getElementById("rtTopList");
   function openRoundtable(r, btn, jump){
@@ -1954,6 +1967,18 @@ var ROUNDTABLES = [{"id": "zadankai-9", "date": "2026-12-11", "title": "AI座談
     btn.setAttribute("aria-expanded", "true");
     renderReader(r);
     reader.hidden = false;
+    /* 本文末尾の「閉じる」：閉じたら一覧のその回の行へ戻る（長い本文を遡らずに済むよう即時に飛ぶ） */
+    var closeBtn = reader.querySelector(".reader-close");
+    if (closeBtn){
+      closeBtn.addEventListener("click", function(){
+        openId = null;
+        reader.hidden = true;
+        reader.innerHTML = "";
+        btn.setAttribute("aria-expanded", "false");
+        btn.scrollIntoView({behavior: "auto", block: "start"});
+        btn.focus({preventScroll: true});
+      });
+    }
     if (jump){
       reader.scrollIntoView({behavior: "auto", block: "start"});
     } else {
