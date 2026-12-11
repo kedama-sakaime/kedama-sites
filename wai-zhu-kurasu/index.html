@@ -46,7 +46,8 @@
     }
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  /* ジャンプナビは即時に飛ぶ（長いページをスムーズスクロールで辿らない） */
+  html{scroll-behavior:auto;}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none!important; transition:none!important;} }
   body{
     margin:0;
@@ -90,10 +91,11 @@
     text-shadow:4px 4px 0 var(--accent-2), 8px 8px 0 rgba(255,77,141,.55);
     transform:rotate(-1.2deg);transform-origin:left center;
   }
-  h1 .h1-sub{
+  /* 「部員の名簿」タグは名簿の紹介文の直上（座談会の記録一覧の下）に置く */
+  .h1-sub{
     display:inline-block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(14px,3.2vw,20px);font-weight:900;letter-spacing:.22em;
     color:#fff;background:var(--sky);border:2.5px solid var(--line);border-radius:999px;
-    padding:4px 18px 5px;margin-top:20px;transform:rotate(1deg);text-shadow:none;box-shadow:var(--shadow-sm);
+    padding:4px 18px 5px;margin-top:28px;transform:rotate(1deg);box-shadow:var(--shadow-sm);
   }
   .hero-lead{
     max-width:660px;margin:24px 0 0;font-size:15.5px;color:var(--ink-2);font-weight:700;
@@ -117,7 +119,44 @@
   .legend-chip .sq-reg{background:var(--accent-2);}
   .legend-chip .sq-try{background:#e0218a;}
 
-  .section-head{display:flex;align-items:center;gap:14px;margin:56px 0 6px;flex-wrap:wrap;}
+  /* ---------- TOP ROUNDTABLE INDEX（大タイトルの下・名簿の上：タイトルだけの一覧。記録そのものは元の場所 FILE 03 のまま。研究所の成果報告＝日付＋タイトルの行をタップして本文へ、と同じ形） ---------- */
+  .rt-top{margin:24px 0 2px;position:relative;max-width:820px;}
+  .rt-top-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .rt-top-head h2{
+    margin:0;font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    font-size:clamp(16px,3.8vw,19px);letter-spacing:.05em;line-height:1.3;text-shadow:2px 2px 0 var(--accent-2);
+  }
+  .rt-top-head .star{color:var(--pink);font-size:13px;animation:tw 4s ease-in-out infinite;display:inline-block;}
+  .rt-top-list{margin-top:7px;border-top:2.5px solid var(--line);}
+  .rt-top-item{
+    appearance:none;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);
+    display:flex;align-items:baseline;gap:10px;width:100%;min-height:40px;
+    background:none;border:none;border-bottom:2px dotted var(--ink-3);
+    padding:7px 3px 8px;
+  }
+  .rt-top-item:hover .t-title{color:var(--accent);}
+  .rt-top-item:focus-visible{outline:4px solid var(--accent);outline-offset:2px;}
+  .rt-top-item .t-date{
+    flex:none;width:78px;font-family:"DotGothic16",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-3);
+  }
+  .rt-top-item .t-title{
+    flex:1;font-size:13.5px;font-weight:800;line-height:1.45;
+    text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--accent-2);
+  }
+  .rt-top-item .t-arrow{flex:none;font-family:"DotGothic16",monospace;font-size:12px;color:var(--accent);}
+  .new-badge{
+    flex:none;display:inline-block;background:var(--pink);color:#fff;border:2px solid var(--line);
+    font-family:"DotGothic16",monospace;font-size:10.5px;letter-spacing:.08em;line-height:1.5;
+    padding:0 7px 1px;border-radius:999px;transform:rotate(-6deg);box-shadow:var(--shadow-sm);
+  }
+  @media (max-width:620px){
+    .rt-top{margin-top:20px;}
+    .rt-top-item{gap:8px;padding:7px 2px 8px;}
+    .rt-top-item .t-date{width:70px;font-size:10.5px;}
+    .rt-top-item .t-title{font-size:13px;}
+  }
+
+  .section-head{display:flex;align-items:center;gap:14px;margin:56px 0 6px;flex-wrap:wrap;scroll-margin-top:18px;}
   .section-head .no{
     font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.1em;color:#fff;
     background:var(--accent);border:2.5px solid var(--line);border-radius:8px;padding:4px 10px;
@@ -208,29 +247,34 @@
 
 
   /* ---------- ROUNDTABLE（座談会の記録・長文） ---------- */
+  /* 長文のリーダーは傾けると上端が横へずれて左端が切れるため、座談会だけ傾きを外す */
   #zadankaiReader{transform:none;}
-  .reading-reader h3.rt-title{font-size:clamp(28px,6vw,38px);}
+  .reading-reader h3.rt-title{font-size:clamp(28px,6vw,38px);line-height:1.3;}
   .rt-members{
     display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 24px;padding:14px 16px;
     background:var(--panel-2);border:2.5px solid var(--line);border-radius:16px;
   }
   .rt-member{flex:none;min-width:56px;text-align:center;position:relative;}
   .rt-member .rt-face{
-    width:48px;height:48px;margin:0 auto;border:2.5px solid var(--line);border-radius:50%;
-    overflow:hidden;background:#eef6e9;display:block;
+    display:block;width:48px;height:48px;margin:0 auto;border-radius:50%;overflow:hidden;
+    border:2.5px solid var(--line);background:#eef6e9;
   }
   .rt-member .rt-face img{width:100%;height:100%;display:block;object-fit:cover;}
   .rt-member img.grok-face{transform:translate(-4.38%,-2.81%) scale(1.081);transform-origin:54.38% 52.81%;}
-  .rt-member .rt-mname{display:block;margin-top:4px;font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .rt-member .rt-member-name{
+    display:block;margin-top:4px;font-size:11.5px;font-weight:800;color:var(--ink);
+    line-height:1.4;white-space:nowrap;
+  }
   .rt-member.is-absent .rt-face{border-style:dashed;border-color:var(--ink-3);}
   .rt-member.is-absent .rt-face img{filter:grayscale(1);opacity:.38;}
-  .rt-member.is-absent .rt-mname{color:var(--ink-3);}
-  .rt-absent-badge{
-    position:absolute;top:-4px;right:-2px;font-size:9.5px;font-weight:800;color:#fff;
-    background:var(--ink-3);padding:1px 5px;border-radius:999px;transform:rotate(-6deg);white-space:nowrap;
+  .rt-member.is-absent .rt-member-name{color:var(--ink-3);}
+  .rt-member .rt-absent-badge{
+    position:absolute;top:-4px;right:-2px;z-index:1;
+    font-size:9.5px;font-weight:800;line-height:1.5;color:#fff;background:var(--ink-3);
+    padding:1px 5px;border-radius:999px;transform:rotate(-6deg);white-space:nowrap;
   }
   .reading-reader .rt-body p{margin:0 0 14px;font-size:15.5px;line-height:1.95;font-weight:700;color:var(--ink-2);}
-  .reading-reader .rt-body p strong{color:var(--ink);font-weight:900;}
+  .reading-reader .rt-body p strong{color:var(--ink);font-weight:900;font-size:inherit;}
   .reading-reader .rt-body .rd-sec{font-size:23px;margin:38px 0 14px;}
   .reading-reader .rt-body .rd-sec::before{font-size:19px;}
   .reading-reader .rt-h5{
@@ -238,12 +282,8 @@
     font-size:18.5px;line-height:1.45;color:var(--ink);
   }
   .reading-reader .rt-body p.rt-speaker{
-    font-size:17px;font-weight:900;color:var(--ink);letter-spacing:.05em;
-    margin:26px 0 6px;padding-left:10px;border-left:5px solid var(--pink);line-height:1.5;
-  }
-  .reading-reader .rt-body p.rt-note{
-    font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.75;
-    padding-left:1em;text-indent:-1em;
+    margin:26px 0 6px;padding-left:10px;border-left:5px solid var(--pink);
+    font-size:17px;line-height:1.5;font-weight:900;color:var(--ink);letter-spacing:.05em;
   }
   .reading-reader .rt-quote{
     margin:0 0 16px;padding:14px 18px;background:var(--panel-2);
@@ -251,22 +291,50 @@
     border-radius:6px 16px 16px 6px;box-shadow:var(--shadow-sm);
     font-size:16px;line-height:1.85;font-weight:800;color:var(--ink-2);
   }
-  .reading-reader .rt-quote p{margin:0 0 6px;font-size:16px;line-height:1.85;}
-  .reading-reader .rt-quote p:last-child{margin-bottom:0;}
+  .reading-reader .rt-body .rt-quote p{
+    margin:0 0 6px;font-size:16px;line-height:1.85;font-weight:800;color:var(--ink-2);
+  }
+  .reading-reader .rt-body .rt-quote p:last-child{margin-bottom:0;}
+  .reading-reader .rt-body p.rt-note{
+    font-size:12.5px;line-height:1.75;font-weight:700;color:var(--ink-3);
+    padding-left:1em;text-indent:-1em;
+  }
   .reading-reader .rt-hr{border:0;border-top:4px dotted var(--ink-3);opacity:.55;margin:26px 8px;}
   @media (max-width:620px){
     .rt-members{gap:12px 8px;padding:12px;}
     .rt-member{min-width:52px;}
     .rt-member .rt-face{width:40px;height:40px;}
-    .rt-member .rt-mname{font-size:10.5px;}
+    .rt-member .rt-member-name{font-size:10.5px;}
     .reading-reader .rt-body p{font-size:14.5px;line-height:1.9;}
     .reading-reader .rt-body .rd-sec{font-size:20.5px;margin:32px 0 12px;}
     .reading-reader .rt-body .rd-sec::before{font-size:17px;}
     .reading-reader .rt-h5{font-size:17px;}
     .reading-reader .rt-body p.rt-speaker{font-size:16px;}
-    .reading-reader .rt-body p.rt-note{font-size:12px;}
     .reading-reader .rt-quote{font-size:15px;padding:12px 14px;}
-    .reading-reader .rt-quote p{font-size:15px;}
+    .reading-reader .rt-body .rt-quote p{font-size:15px;}
+    .reading-reader .rt-body p.rt-note{font-size:12px;}
+  }
+  /* 閉じた一覧の各回行：参加者アイコン列を常時表示し、回タイトルを本文よりはっきり大きく */
+  .reading-row.rt-row{flex-direction:column;align-items:stretch;gap:10px;padding:16px 18px;}
+  .rt-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .reading-row.rt-row .r-title{font-size:clamp(22px,6vw,30px);line-height:1.35;}
+  .reading-row.rt-row{scroll-margin-top:18px;}
+  .rt-row-date{display:inline-flex;align-items:center;gap:10px;}
+  .reading-row.rt-row .rt-members{
+    margin:0;padding:2px 2px 10px;background:transparent;border:none;
+    border-bottom:3px dotted var(--line-soft);border-radius:0;gap:9px;
+  }
+  .reading-row.rt-row .rt-member{min-width:42px;}
+  .reading-row.rt-row .rt-member .rt-face{width:32px;height:32px;border-width:2px;}
+  .reading-row.rt-row .rt-member .rt-member-name{font-size:10px;margin-top:2px;}
+  .reading-row.rt-row .rt-member .rt-absent-badge{font-size:8.5px;padding:0 4px;top:-5px;right:-4px;}
+  @media (max-width:620px){
+    .reading-row.rt-row{padding:14px 14px 12px;gap:8px;}
+    .reading-row.rt-row .r-title{font-size:clamp(21px,6.2vw,26px);}
+    .reading-row.rt-row .rt-members{gap:8px 6px;padding-bottom:8px;}
+    .reading-row.rt-row .rt-member{min-width:38px;}
+    .reading-row.rt-row .rt-member .rt-face{width:28px;height:28px;}
+    .reading-row.rt-row .rt-member .rt-member-name{font-size:9.5px;}
   }
 
   /* ---------- SELECT GRID ---------- */
@@ -557,6 +625,18 @@
   .update-note p{margin:0;font-size:13.5px;color:var(--ink-2);font-weight:700;}
   .update-note p strong{color:var(--ink);}
   .foot{margin-top:24px;text-align:center;font-family:"DotGothic16",monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-3);}
+  .kedama-link-wrap{margin:30px 0 6px;text-align:center;}
+  .kedama-link{
+    display:inline-flex;align-items:center;gap:8px;min-height:56px;
+    font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;
+    font-size:clamp(20px,5.4vw,26px);letter-spacing:.05em;line-height:1.3;
+    color:#fff;background:var(--pink);border:3px solid var(--line);border-radius:999px;
+    padding:10px 30px 12px;text-decoration:none;transform:rotate(-1.2deg);
+    box-shadow:var(--shadow);text-shadow:2px 2px 0 rgba(34,29,51,.45);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .kedama-link:hover{transform:rotate(0deg) translate(-2px,-3px);box-shadow:8px 9px 0 rgba(34,29,51,.9);}
+  .kedama-link:focus-visible{outline:4px solid var(--accent);outline-offset:3px;}
 </style>
 </head>
 <body>
@@ -571,8 +651,18 @@
       <span class="file-tag">CHARACTER FILE — HOKAGO AI CLUB</span>
       <span class="hero-date dot">UPDATED 2026.12.11</span>
     </div>
-    <h1>放課後AIクラブ<span class="h1-sub">部員の名簿</span></h1>
+    <h1>放課後AIクラブ</h1>
+  <!-- 座談会のタイトル一覧（大タイトルの下・名簿の上）: タイトルだけを置き、タップで元の場所（FILE 03）の該当回へジャンプして本文が開く。NEWはデータ先頭＝最新回に自動で付く -->
+  <nav class="rt-top" aria-label="座談会の記録一覧">
+    <div class="rt-top-head">
+      <h2>座談会の記録一覧</h2>
+      <span class="star" aria-hidden="true">★</span>
+    </div>
+    <div class="rt-top-list" id="rtTopList"></div>
+  </nav>
+
     <section class="detail" id="spotlight" hidden aria-label="じぴえもんのプロフィール紹介"></section>
+    <span class="h1-sub">部員の名簿</span>
     <p class="hero-lead">
       いつも一緒に考えるクラスメイトたち、<strong>放課後AIクラブの部員</strong>をまとめた名簿。
       困ったときの知恵や違う目線はこの部員たちに聞き、<strong>みんなへの橋渡しは部長のけだま</strong>が担う。
@@ -585,7 +675,7 @@
   </header>
 
   <!-- SELECT -->
-  <div class="section-head">
+  <div class="section-head" id="members">
     <span class="no">FILE 01</span>
     <h2>部員紹介</h2>
     <span class="star" aria-hidden="true">★</span>
@@ -600,7 +690,7 @@
   <section class="detail" id="chatgpt" hidden role="dialog" aria-modal="true" aria-live="polite" aria-label="キャラクタープロフィール"></section>
 
   <!-- RELATION -->
-  <div class="section-head">
+  <div class="section-head" id="relation">
     <span class="no">FILE 02</span>
     <h2>相関図</h2>
     <span class="star" style="animation-delay:.9s" aria-hidden="true">★</span>
@@ -740,7 +830,7 @@
   </div>
 
   <!-- ROUNDTABLE -->
-  <div class="section-head">
+  <div class="section-head" id="zadankai">
     <span class="no">FILE 03</span>
     <h2>座談会の記録</h2>
     <span class="star" style="animation-delay:.7s" aria-hidden="true">★</span>
@@ -752,7 +842,7 @@
   <article class="reading-reader" id="zadankaiReader" hidden aria-live="polite"></article>
 
   <!-- READING -->
-  <div class="section-head">
+  <div class="section-head" id="reading">
     <span class="no">READING</span>
     <h2>活動記録</h2>
     <span class="star" style="animation-delay:.4s" aria-hidden="true">★</span>
@@ -764,7 +854,7 @@
   <article class="reading-reader" id="readingReader" hidden aria-live="polite"></article>
 
   <p class="foot">HOKAGO AI CLUB — CHARACTER FILE / LAST UPDATE 2026.12.11</p>
-  <p class="foot" style="margin-top:12px;"><a href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">けだまのリンクまとめ ↗</a></p>
+  <p class="kedama-link-wrap"><a class="kedama-link" href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU" target="_blank" rel="noopener">けだまのリンクまとめ ↗</a></p>
 </div>
 
 <div class="icon-viewer" id="iconViewer" aria-hidden="true">
@@ -1738,32 +1828,47 @@ var ROUNDTABLES = [{"id": "zadankai-9", "date": "2026-12-11", "title": "AI座談
   function inline(s){
     return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   }
+  var RT_NAME = {
+    kedama: "けだま", claude: "クロード", gemini: "ジェミニ", jipiemon: "じぴえもん",
+    pi: "カウンセラー", mistral: "フランス人", indo: "インド人", chugoku: "中国人", kasei: "火星人"
+  };
+  var RT_SPEAKERS = ["けだま","クロード","ジェミニ","じぴえもん","カウンセラー","フランス人","インド人","中国人","火星人"];
+  function membersHtml(r){
+    function unit(id, absent){
+      var name = RT_NAME[id] || id;
+      return '<div class="rt-member' + (absent ? ' is-absent" aria-label="' + esc(name) + '（欠席）' : "") + '">' +
+        '<span class="rt-face" aria-hidden="true">' + faceSVG(id) + "</span>" +
+        (absent ? '<span class="rt-absent-badge" aria-hidden="true">欠席</span>' : "") +
+        '<span class="rt-member-name">' + esc(name) + "</span></div>";
+    }
+    var html = '<div class="rt-members">';
+    (r.members || []).forEach(function(id){ html += unit(id, false); });
+    (r.absent || []).forEach(function(id){ html += unit(id, true); });
+    return html + "</div>";
+  }
   function renderMd(md){
     var lines = md.split("\n");
     var out = [];
     var para = [];
     var quote = [];
     var introSkipped = false;
-    var SPEAKERS = ["けだま","クロード","ジェミニ","じぴえもん","カウンセラー","フランス人","インド人","中国人","火星人"];
     function flushPara(){
       if (para.length){
-        var text = para.join("\n");
-        if (!introSkipped && (/^参加者は/.test(text) || /^司会と最終判断はけだま/.test(text))){
+        var first = para[0];
+        /* 冒頭の参加者説明の段落1つだけ、アイコン列に置き換えて表示から外す（md自体は無変更） */
+        if (!introSkipped && (/^参加者は/.test(first) || /^司会と最終判断はけだま。/.test(first))){
           introSkipped = true;
           para = [];
           return;
         }
-        var m = /^\*\*([^*]+)\*\*$/.exec(para[0].trim());
-        if (m && SPEAKERS.indexOf(m[1]) >= 0){
-          out.push('<p class="rt-speaker">' + esc(m[1]) + "</p>");
-          if (para.length > 1){
-            out.push("<p>" + para.slice(1).map(inline).join("<br>") + "</p>");
-          }
-        } else if (/^[※＊]/.test(para[0]) || /^注：/.test(para[0])){
-          out.push('<p class="rt-note">' + para.map(inline).join("<br>") + "</p>");
-        } else {
-          out.push("<p>" + para.map(inline).join("<br>") + "</p>");
+        var speaker = first.match(/^\*\*([^*]+)\*\*$/);
+        if (speaker && RT_SPEAKERS.indexOf(speaker[1]) !== -1){
+          out.push('<p class="rt-speaker">' + esc(speaker[1]) + "</p>");
+          para = para.slice(1);
+          if (!para.length) return;
         }
+        var note = /^[※＊]/.test(para[0]) || /^注：/.test(para[0]);
+        out.push((note ? '<p class="rt-note">' : "<p>") + para.map(inline).join("<br>") + "</p>");
         para = [];
       }
     }
@@ -1805,22 +1910,6 @@ var ROUNDTABLES = [{"id": "zadankai-9", "date": "2026-12-11", "title": "AI座談
     flushPara(); flushQuote();
     return out.join("");
   }
-  var RT_NAME = {kedama:"けだま", claude:"クロード", gemini:"ジェミニ", jipiemon:"じぴえもん",
-    pi:"カウンセラー", mistral:"フランス人", indo:"インド人", chugoku:"中国人", kasei:"火星人"};
-  function membersHtml(r){
-    function one(id, absent){
-      var name = RT_NAME[id] || id;
-      return '<span class="rt-member' + (absent ? " is-absent" : "") + '"' +
-        (absent ? ' aria-label="' + esc(name) + '（欠席）"' : "") + ">" +
-        '<span class="rt-face" aria-hidden="true">' + faceSVG(id) + "</span>" +
-        (absent ? '<span class="rt-absent-badge">欠席</span>' : "") +
-        '<span class="rt-mname">' + esc(name) + "</span></span>";
-    }
-    var html = '<div class="rt-members">';
-    (r.members || []).forEach(function(id){ html += one(id, false); });
-    (r.absent || []).forEach(function(id){ html += one(id, true); });
-    return html + "</div>";
-  }
   function renderReader(r){
     reader.innerHTML =
       '<span class="rd-date dot">' + esc(r.date) + "</span>" +
@@ -1828,14 +1917,34 @@ var ROUNDTABLES = [{"id": "zadankai-9", "date": "2026-12-11", "title": "AI座談
       membersHtml(r) +
       '<div class="rt-body">' + renderMd(r.md) + "</div>";
   }
-  ROUNDTABLES.forEach(function(r){
+  var topList = document.getElementById("rtTopList");
+  function openRoundtable(r, btn, jump){
+    openId = r.id;
+    var rows = list.querySelectorAll(".reading-row");
+    for (var i = 0; i < rows.length; i++) rows[i].setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-expanded", "true");
+    renderReader(r);
+    reader.hidden = false;
+    if (jump){
+      reader.scrollIntoView({behavior: "auto", block: "start"});
+    } else {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      reader.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+    }
+  }
+  ROUNDTABLES.forEach(function(r, idx){
+    /* データ先頭＝最新回にNEWが自動で付く。新しい回を先頭に足せば付け替えは自動 */
+    var isNew = (idx === 0);
+    var newBadge = isNew ? '<span class="new-badge">NEW</span>' : "";
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "reading-row";
+    btn.className = "reading-row rt-row";
+    btn.id = "rt-card-" + r.id;
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = '<span class="r-date">' + esc(r.date) + "</span>" +
-      '<span class="r-title">' + esc(r.title) + "</span>" +
-      '<span class="r-arrow" aria-hidden="true">▶</span>';
+    btn.innerHTML = '<span class="rt-row-top"><span class="rt-row-date"><span class="r-date">' + esc(r.date) + "</span></span>" +
+      '<span class="r-arrow" aria-hidden="true">▶</span></span>' +
+      membersHtml(r) +
+      '<span class="r-title">' + esc(r.title) + "</span>";
     btn.addEventListener("click", function(){
       if (openId === r.id){
         openId = null;
@@ -1844,16 +1953,19 @@ var ROUNDTABLES = [{"id": "zadankai-9", "date": "2026-12-11", "title": "AI座談
         btn.setAttribute("aria-expanded", "false");
         return;
       }
-      openId = r.id;
-      var rows = list.querySelectorAll(".reading-row");
-      for (var i = 0; i < rows.length; i++) rows[i].setAttribute("aria-expanded", "false");
-      btn.setAttribute("aria-expanded", "true");
-      renderReader(r);
-      reader.hidden = false;
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      reader.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+      openRoundtable(r, btn, false);
     });
     list.appendChild(btn);
+    if (topList){
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "rt-top-item";
+      item.innerHTML = '<span class="t-date">' + esc(r.date) + "</span>" +
+        '<span class="t-title">' + esc(r.title) + "</span>" + newBadge +
+        '<span class="t-arrow" aria-hidden="true">▶</span>';
+      item.addEventListener("click", function(){ openRoundtable(r, btn, true); });
+      topList.appendChild(item);
+    }
   });
 })();
 </script>
