@@ -1797,7 +1797,17 @@ var READINGS = [
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
-  function renderReader(r){
+  function closeReader(btn){
+    openId = null;
+    reader.hidden = true;
+    reader.innerHTML = "";
+    if (btn){
+      btn.setAttribute("aria-expanded", "false");
+      btn.scrollIntoView({behavior: "auto", block: "start"});
+      btn.focus({preventScroll: true});
+    }
+  }
+  function renderReader(r, btn){
     var html = '<span class="rd-date dot">' + esc(r.date) + '</span>' +
       '<h3>' + esc(r.title) + '</h3>' +
       '<p class="rd-sub">' + esc(r.subtitle) + '</p>' +
@@ -1818,7 +1828,12 @@ var READINGS = [
       html += '<p class="rd-line"><span class="rd-who">' + img +
         '<span class="rd-name">' + esc(b.s) + '</span></span>' + esc(b.t) + '</p>';
     });
+    html += '<p class="reader-close-wrap"><button type="button" class="reader-close">× 閉じる</button></p>';
     reader.innerHTML = html;
+    var closeBtn = reader.querySelector(".reader-close");
+    if (closeBtn){
+      closeBtn.addEventListener("click", function(){ closeReader(btn); });
+    }
   }
   READINGS.forEach(function(r){
     var btn = document.createElement("button");
@@ -1840,7 +1855,7 @@ var READINGS = [
       var rows = list.querySelectorAll(".reading-row");
       for (var i = 0; i < rows.length; i++) rows[i].setAttribute("aria-expanded", "false");
       btn.setAttribute("aria-expanded", "true");
-      renderReader(r);
+      renderReader(r, btn);
       reader.hidden = false;
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       reader.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
