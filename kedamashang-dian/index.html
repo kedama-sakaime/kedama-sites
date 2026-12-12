@@ -281,6 +281,7 @@
       .report-row { border-bottom: 1px dotted var(--line-dotted); }
       .report-head { appearance: none; font: inherit; background: none; border: none; cursor: pointer; text-align: left; width: 100%; padding: 14px 4px; display: block; color: var(--ink); }
       .report-date { display: block; font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 2px; }
+      .report-new { display: inline-block; background: var(--green-dark); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.5; padding: 0 7px; border-radius: 999px; margin-left: 8px; vertical-align: 1px; }
       .report-title { color: var(--link); text-decoration: underline; text-underline-offset: 4px; font-size: 1.02rem; line-height: 1.7; }
       .report-head:hover .report-title { color: var(--navy); }
       .report-head:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
@@ -1084,7 +1085,7 @@
           <h2>成果報告 <span class="en">RESEARCH REPORTS</span></h2>
           <div class="section-rule"></div>
         </div>
-        <!-- 成果報告はここに1件ずつ追加する：.report-row（日付＋タイトル）→ タップでタイトルの下に長文が開く。記事の最後には「閉じる」を置く -->
+        <!-- 成果報告はここに1件ずつ追加する：.report-row（日付＋タイトル）→ タップでタイトルの下に長文が開く。記事の最後には「閉じる」を置く。表示時に日付の新しい順へ自動で並べ替え、上位3件にNEWが付くので、追加する位置はどこでもよい -->
         <div class="reports-list">
           <div class="report-row">
             <button class="report-head" type="button" data-target="report-004" aria-expanded="false" aria-controls="report-004">
@@ -1805,6 +1806,35 @@
               }
             });
           })(steps[s]);
+        }
+
+        // 成果報告：表示時に日付の新しい順へ並べ替え、上位3件にNEWを付ける
+        // （同日の報告は、書かれた順序を保つ）
+        var reportsList = document.querySelector(".reports-list");
+        if (reportsList) {
+          var reportRows = [];
+          var rowEls = reportsList.querySelectorAll(".report-row");
+          for (var ri = 0; ri < rowEls.length; ri++) {
+            var dateEl = rowEls[ri].querySelector(".report-date");
+            var dateMatch = dateEl ? dateEl.textContent.match(/\d{4}-\d{2}-\d{2}/) : null;
+            reportRows.push({ row: rowEls[ri], date: dateMatch ? dateMatch[0] : "", index: ri });
+          }
+          reportRows.sort(function (a, b) {
+            if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+            return a.index - b.index;
+          });
+          for (var rj = 0; rj < reportRows.length; rj++) {
+            reportsList.appendChild(reportRows[rj].row);
+            if (rj < 3) {
+              var headDate = reportRows[rj].row.querySelector(".report-date");
+              if (headDate && !headDate.querySelector(".report-new")) {
+                var newBadge = document.createElement("span");
+                newBadge.className = "report-new";
+                newBadge.textContent = "NEW";
+                headDate.appendChild(newBadge);
+              }
+            }
+          }
         }
 
         // 成果報告：行をタップすると、その報告の長文（.report-article）がタイトルの下に開く
