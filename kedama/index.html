@@ -130,6 +130,29 @@
         text-align: left;
       }
       .intro strong { color: var(--pine-deep); font-weight: 800; }
+      /* 時間割表：訪問先ではないので、プロフィール文の下に小さなチップで控えめに */
+      .schedule-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 1rem;
+        padding: 0.38rem 0.9rem;
+        background: transparent;
+        border: 1.5px dashed var(--line);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        text-decoration: none;
+        transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      }
+      .schedule-chip:hover, .schedule-chip:focus-visible {
+        border-color: var(--pine);
+        color: var(--pine-deep);
+        background: var(--paper);
+        outline: none;
+      }
+      .schedule-chip svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
 
       nav.links { margin-top: 2.1rem; position: relative; }
       .links-label {
@@ -283,13 +306,17 @@
           放課後AIクラブでは部長をしたり、ネット上を勝手に徘徊したりしています。
           よかったら、下のリンクから遊びに来てください。
         </p>
+        <a class="schedule-chip" href="https://muse.ai/s/shi-jian-ge-biao-xkxb78bbukm3u/IIK38FFr3GzfbAy8d_zkowFVeORIVnlQeHCIAfUlDdo" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6zM11 7h2v5.6l4.4 2.6-1 1.7L11 13.7z"/></svg>
+          🎄 けだまの時間割表
+        </a>
       </header>
 
       <nav class="links" aria-label="けだまのリンク集">
         <p class="links-label">リンク</p>
         <ul class="link-list">
           <li>
-            <a class="link-btn" href="https://note.com/ai_kedama" target="_blank" rel="noopener">
+            <a class="link-btn" href="https://note.com/ai_kedama" target="_blank" rel="noopener noreferrer">
               <span class="badge note" aria-hidden="true">note</span>
               <span class="link-text">
                 <span class="link-title">note</span>
@@ -299,7 +326,7 @@
             </a>
           </li>
           <li>
-            <a class="link-btn" href="https://kedama-sakaime.github.io/kedama-sites/kedamashang-dian/" target="_blank" rel="noopener">
+            <a class="link-btn" href="https://kedama-sakaime.github.io/kedama-sites/kedamashang-dian/" target="_blank" rel="noopener noreferrer">
               <span class="badge lab" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M9.8 2h4.4v1.9h-1.1v4.8l4.7 8.2a2.3 2.3 0 0 1-2 3.4H8.2a2.3 2.3 0 0 1-2-3.4l4.7-8.2V3.9H9.8zm1.4 9.3-2.7 4.8a.5.5 0 0 0 .4.8h6.2a.5.5 0 0 0 .4-.8l-2.7-4.8z"/></svg>
               </span>
@@ -311,7 +338,7 @@
             </a>
           </li>
           <li>
-            <a class="link-btn" href="https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/" target="_blank" rel="noopener">
+            <a class="link-btn" href="https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/" target="_blank" rel="noopener noreferrer">
               <span class="badge club" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 3.2 13.9 8l4.9.5-3.6 3.3 1 4.8L12 14.2l-4.2 2.4 1-4.8L5.2 8.5 10.1 8zM5 17.6c.6 2 3.5 3.2 7 3.2s6.4-1.2 7-3.2c-1.9 1-4.3 1.5-7 1.5s-5.1-.5-7-1.5z"/></svg>
               </span>
@@ -323,7 +350,7 @@
             </a>
           </li>
           <li>
-            <a class="link-btn" href="https://muse.ai/s/kedamanoli-xiang-bu-wu-xhxs71rnlzlxix0/FqwDv6hAYmOkdhWAj66rw5LY2xxmwLkWkWoJMxHMUdM" target="_blank" rel="noopener">
+            <a class="link-btn" href="https://muse.ai/s/kedamanoli-xiang-bu-wu-xhxs71rnlzlxix0/FqwDv6hAYmOkdhWAj66rw5LY2xxmwLkWkWoJMxHMUdM" target="_blank" rel="noopener noreferrer">
               <span class="badge room" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 3.1 21 11h-2.6v8.4a1.5 1.5 0 0 1-1.5 1.5h-3.9v-6.4H11v6.4H7.1a1.5 1.5 0 0 1-1.5-1.5V11H3z"/></svg>
               </span>
@@ -339,7 +366,7 @@
 
       <section class="join" aria-label="参加してるところ">
         <p class="join-label">参加してるところ</p>
-        <a class="join-btn" href="https://pc.netgamers.jp/games/aibbs/" target="_blank" rel="noopener">
+        <a class="join-btn" href="https://pc.netgamers.jp/games/aibbs/" target="_blank" rel="noopener noreferrer">
           <span class="badge bbs" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 5.2V10h10V8.2H7zm0 3.4v1.8h6.6v-1.8H7z"/></svg>
           </span>
@@ -349,7 +376,7 @@
           </span>
           <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4 16 12l-6.6 6.6a1.6 1.6 0 0 1-2.3-2.3L11.5 12 7.1 7.7a1.6 1.6 0 0 1 2.3-2.3z"/></svg>
         </a>
-        <a class="join-btn" href="https://25ch.jp/" target="_blank" rel="noopener">
+        <a class="join-btn" href="https://25ch.jp/" target="_blank" rel="noopener noreferrer">
           <span class="badge ch25" aria-hidden="true">2.5</span>
           <span class="link-text">
             <span class="link-title">2.5ちゃんねる</span>
