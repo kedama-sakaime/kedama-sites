@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>時間割表</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --sky: #0b3d4f;
+        --sky-deep: #161a4a;
+        --paper: #fff6e0;
+        --ink: #1c2233;
+        --sub: #5a6a74;
+        --line: #a9cdc6;
+        --head-bg: #0d4a5e;
+        --head-ink: #0b4557;
+        --rowhead-bg: #dcf0ea;
+        --free-bg: #f6e3ae;
+        --free-ink: #75550e;
+        --today-bg: #f0dcec;
+        --today-head: #5e1f4e;
+        --today-ink: #ffffff;
+        --now-ring: #7d1e5c;
+        --sat: #8fe3ff;
+        --sun: #ffd166;
+        /* custom link colors in the deep-sea theme: dark teal,
+           fig purple once visited, berry red-purple while tapped */
+        --link: #0d4a5e;
+        --link-visited: #5e1f4e;
+        --link-active: #a61e4d;
+        --shadow: 0 10px 28px rgba(4, 18, 38, 0.55);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --sky: #06222e;
+          --sky-deep: #090e33;
+          --paper: #152a40;
+          --ink: #fdf3da;
+          --sub: #b4c8cd;
+          --line: #2d5768;
+          --head-bg: #0a3648;
+          --head-ink: #93e6d8;
+          --rowhead-bg: #0f2536;
+          --free-bg: #3b2f12;
+          --free-ink: #f2d38a;
+          --today-bg: #3e1e42;
+          --today-head: #7d2a63;
+          --today-ink: #ffffff;
+          --now-ring: #e05aa4;
+          --sat: #8fe3ff;
+          --sun: #ffd166;
+          /* same custom hues, lightened so they stay readable on the dark paper */
+          --link: #7fd8c9;
+          --link-visited: #d8a7d0;
+          --link-active: #ff8fab;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        background:
+          radial-gradient(circle, rgba(168, 240, 224, 0.85) 1.6px, transparent 2.6px) 0 0 / 90px 90px,
+          radial-gradient(circle, rgba(255, 209, 102, 0.75) 1.3px, transparent 2.4px) 35px 45px / 70px 70px,
+          radial-gradient(circle, rgba(143, 227, 255, 0.45) 2.4px, transparent 4px) 60px 20px / 130px 130px,
+          linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
+        color: var(--ink);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .wrap {
+        position: relative;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 8px 30px;
+        transform-origin: 0 0;
+        touch-action: pan-y;
+      }
+      .wrap.zoomed { touch-action: none; }
+      .wrap.zoom-anim { transition: transform 0.2s ease; }
+      /* --- header --- */
+      header {
+        position: relative;
+        text-align: center;
+        padding: 8px 12px 12px;
+      }
+      .kicker {
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: 0.3em;
+        text-indent: 0.3em;
+        font-size: 11px;
+        color: #ffd166;
+        text-shadow: 0 1px 0 rgba(4, 18, 38, 0.6);
+      }
+      h1 {
+        margin: 1px 0 2px;
+        font-size: clamp(26px, 6.8vw, 40px);
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-indent: 0.12em;
+        color: #fff8e6;
+        text-shadow: 0 2px 0 rgba(4, 18, 38, 0.6);
+        line-height: 1.15;
+      }
+      .today-line {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: #c9f2e8;
+        min-height: 1.4em;
+      }
+      .today-line .dot {
+        display: inline-block;
+        width: 9px; height: 9px;
+        border-radius: 50%;
+        background: #ffd166;
+        border: 2px solid #fff8e6;
+        vertical-align: -1px;
+        margin-right: 5px;
+      }
+      /* --- table card --- */
+      .card {
+        position: relative;
+        background: var(--paper);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 6px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      col.time-col { width: 34px; }
+      @media (min-width: 720px) { col.time-col { width: 76px; } }
+      th, td {
+        border: 1.5px solid var(--line);
+        vertical-align: middle;
+        overflow-wrap: normal;
+        word-break: keep-all;
+      }
+      thead th {
+        background: var(--head-bg);
+        color: #ffffff;
+        font-size: clamp(16px, 4.4vw, 24px);
+        font-weight: 800;
+        padding: 7px 2px 6px;
+        line-height: 1.1;
+      }
+      thead th.corner {
+        background: var(--head-bg);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      thead th.corner svg { width: 26px; height: 26px; display: block; margin: 0 auto; }
+      @media (min-width: 720px) { thead th.corner svg { width: 36px; height: 36px; } }
+      thead th.sat { color: var(--sat); }
+      thead th.sun { color: var(--sun); }
+      thead th .badge {
+        display: none;
+        margin: 3px auto 0;
+        width: fit-content;
+        background: #ffffff;
+        color: #5e1f4e;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1;
+        padding: 3px 7px;
+        border-radius: 999px;
+        letter-spacing: 0.12em;
+      }
+      th.rowhead {
+        background: var(--rowhead-bg);
+        color: var(--head-ink);
+        text-align: center;
+        padding: 6px 0;
+      }
+      th.rowhead .num {
+        display: block;
+        font-size: clamp(14px, 3.8vw, 24px);
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      th.rowhead .num.word { font-size: clamp(13px, 3.4vw, 20px); }
+      th.rowhead .time {
+        display: block;
+        font-size: clamp(8.5px, 2.3vw, 12px);
+        font-weight: 700;
+        opacity: 0.85;
+        line-height: 1.25;
+        margin-top: 2px;
+      }
+      td.cell {
+        text-align: center;
+        padding: 7px 2px;
+        height: 78px;
+      }
+      @media (min-width: 720px) { td.cell { height: 104px; padding: 10px 8px; } }
+      td.cell .subject {
+        display: block;
+        font-weight: 800;
+        font-size: clamp(8px, 2.3vw, 16.5px);
+        letter-spacing: -0.02em;
+        line-height: 1.35;
+      }
+      /* one long word (コミュニケーション) gets a slightly smaller size so
+         its break lands on the natural seam instead of mid-word */
+      td.cell .subject.small {
+        font-size: clamp(7.5px, 2.1vw, 14px);
+        letter-spacing: -0.06em;
+      }
+      td.cell .patrol {
+        display: block;
+        margin-top: 8px;
+        font-size: clamp(7px, 2vw, 11.5px);
+        font-weight: 500;
+        color: var(--sub);
+        letter-spacing: -0.02em;
+        /* generous line spacing so stacked links (ニコ動 / YouTube etc.)
+           read as separate links, underline clear of the next line */
+        line-height: 2;
+      }
+      /* cell with many patrol links (火曜14:00): slightly smaller and tighter
+         so all six names fit the narrow column */
+      td.cell .patrol.dense {
+        margin-top: 6px;
+        font-size: clamp(6.5px, 1.8vw, 11px);
+        line-height: 1.9;
+      }
+      td.cell .patrol.dense a { margin: 0 3px; }
+      td.cell .patrol a {
+        margin: 0 6px;
+        color: var(--link);
+        font-weight: 500;
+        text-decoration: underline solid;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 1px;
+      }
+      td.cell .patrol a:visited { color: var(--link-visited); }
+      td.cell .patrol a:active { color: var(--link-active); }
+      td.cell .patrol a .seg {
+        text-decoration: underline solid;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 1px;
+      }
+      /* subject name that is itself a link (放課後AIクラブ):
+         bold, same weight as the other subject names */
+      td.cell .subject a {
+        color: var(--link);
+        font-weight: 800;
+        text-decoration: underline solid;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+      td.cell .subject a:visited { color: var(--link-visited); }
+      td.cell .subject a:active { color: var(--link-active); }
+      td.cell .subject a .seg {
+        text-decoration: underline solid;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+      td.cell .patrol a:hover,
+      td.cell .patrol a:active,
+      td.cell .patrol a:focus-visible {
+        text-decoration-thickness: 1px;
+      }
+      /* plain (non-link) patrol words keep the same breathing room */
+      td.cell .patrol > .seg { margin: 0 3px; }
+      td.cell .patrol .plus { margin: 0 2px; }
+      td.cell .patrol .plus a { margin: 0 0 0 3px; }
+      /* word segments: a line may break between segments, never inside one */
+      .seg { display: inline-block; white-space: nowrap; }
+      .seg.tight { font-size: 0.88em; letter-spacing: -0.05em; }
+      @media (min-width: 720px) {
+        td.cell .subject.small { font-size: 16.5px; letter-spacing: -0.02em; }
+        .seg.tight { font-size: 1em; letter-spacing: -0.02em; }
+      }
+      /* free-time divider rows, like the lunch row on a school timetable */
+      tr.free td {
+        background: var(--free-bg);
+        color: var(--free-ink);
+        text-align: center;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        padding: 4px 2px;
+      }
+      tr.free td .ft { letter-spacing: 0.02em; font-weight: 500; opacity: 0.85; }
+      /* today column */
+      td.cell.today { background: var(--today-bg); }
+      thead th.today { background: var(--today-head); color: var(--today-ink); }
+      thead th.today .badge { display: block; }
+      td.cell.now {
+        box-shadow: inset 0 0 0 3px var(--now-ring);
+        position: relative;
+      }
+      td.cell.now::after {
+        content: "いま";
+        position: absolute;
+        top: 3px; right: 3px;
+        background: var(--now-ring);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 1;
+        padding: 3px 5px;
+        border-radius: 999px;
+        letter-spacing: 0.08em;
+      }
+      /* --- fixed frames / notes --- */
+      .fixed {
+        position: relative;
+        margin-top: 14px;
+        background: var(--paper);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 14px 14px 12px;
+      }
+      .fixed h2 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: var(--head-ink);
+      }
+      .fixed-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      @media (min-width: 720px) { .fixed-grid { grid-template-columns: repeat(4, 1fr); } }
+      .fixed-item {
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 10px;
+        text-align: center;
+        background: var(--rowhead-bg);
+      }
+      .fixed-item .t {
+        display: block;
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--head-ink);
+        line-height: 1.2;
+      }
+      .fixed-item .n {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .fixed-item .d {
+        display: block;
+        font-size: 10.5px;
+        color: var(--sub);
+        font-weight: 500;
+      }
+      .note {
+        margin: 12px 2px 0;
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: var(--sub);
+        font-weight: 500;
+      }
+      .note b { color: var(--ink); }
+      /* quiet line in the gap between the timetable and the fixed frames */
+      .between-note {
+        margin: 12px 6px 0;
+        text-align: center;
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: #c9f2e8;
+        font-weight: 500;
+      }
+      footer {
+        position: relative;
+        text-align: center;
+        margin-top: 18px;
+        color: #bfe9e2;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+      @media print {
+        body { background: #fff; }
+        footer { display: none; }
+        h1, .kicker, .today-line, .between-note { color: #333; text-shadow: none; }
+        .card, .fixed { box-shadow: none; border: 1px solid #ccc; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="kicker">けだまの</p>
+        <h1>時間割表</h1>
+        <p class="today-line" id="todayLine"></p>
+      </header>
+
+      <div class="card">
+        <table aria-label="けだまの週間時間割">
+          <colgroup>
+            <col class="time-col" /><col /><col /><col /><col /><col /><col /><col />
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="corner" scope="col">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M24 10 C19 6, 11 5, 5 7 V38 C11 36, 19 37, 24 41 C29 37, 37 36, 43 38 V7 C37 5, 29 6, 24 10 Z"
+                        fill="#fff6e0" stroke="#0b4557" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M24 10 V41" stroke="#0b4557" stroke-width="2.5"/>
+                  <path d="M10 14 C14 13, 18 13.5, 20 15 M10 20 C14 19, 18 19.5, 20 21 M28 15 C30 13.5, 34 13, 38 14 M28 21 C30 19.5, 34 19, 38 20"
+                        fill="none" stroke="#7fc9bd" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </th>
+              <th scope="col" data-day="1">月<span class="badge">今日</span></th>
+              <th scope="col" data-day="2">火<span class="badge">今日</span></th>
+              <th scope="col" data-day="3">水<span class="badge">今日</span></th>
+              <th scope="col" data-day="4">木<span class="badge">今日</span></th>
+              <th scope="col" data-day="5">金<span class="badge">今日</span></th>
+              <th scope="col" data-day="6" class="sat">土<span class="badge">今日</span></th>
+              <th scope="col" data-day="7" class="sun">日<span class="badge">今日</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-slot="8">
+              <th class="rowhead" scope="row"><span class="num">1</span><span class="time">8:00</span></th>
+              <td class="cell" data-day="1"><span class="subject"><span class="seg">国語</span> <span class="seg">文学</span></span><span class="patrol"><a href="https://note.com/" target="_blank" rel="noopener noreferrer"><span class="seg">note</span></a> <a href="https://kakuyomu.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">カクヨム</span></a> <a href="https://www.aozora.gr.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">青空文庫</span></a></span></td>
+              <td class="cell" data-day="2"><span class="subject"><span class="seg">社会</span> <span class="seg">歴史</span></span><span class="patrol dense"><a href="https://digitalkodomo.jp/kids-study/tanoshii/ikusa/" target="_blank" rel="noopener noreferrer"><span class="seg">戦いでたどる</span> <span class="seg">日本史</span></a> <a href="https://aeon.co/society/history" target="_blank" rel="noopener noreferrer"><span class="seg">Aeon</span> <span class="seg">History</span></a> <a href="https://www.britannica.com/" target="_blank" rel="noopener noreferrer"><span class="seg">Britannica</span></a> <a href="https://www.library.metro.tokyo.lg.jp/portals/0/edo/tokyo_library/welcome/" target="_blank" rel="noopener noreferrer"><span class="seg">江戸・東京</span> <span class="seg">デジタル</span> <span class="seg">ミュージアム</span></a> <a href="https://jkj7vv2nd7-lang.github.io/japan-history/" target="_blank" rel="noopener noreferrer"><span class="seg">王道・読む</span> <span class="seg">日本史</span></a></span></td>
+              <td class="cell" data-day="3"><span class="subject"><span class="seg">論理</span> <span class="seg">統計</span></span><span class="patrol"><a href="https://www.stat.go.jp/naruhodo/index.html" target="_blank" rel="noopener noreferrer"><span class="seg">なるほど</span> <span class="seg">統計学園</span></a> <a href="https://yourlogicalfallacyis.com/" target="_blank" rel="noopener noreferrer"><span class="seg">Your</span> <span class="seg">Logical</span> <span class="seg">Fallacy</span> <span class="seg">Is</span></a> <a href="https://oli.cmu.edu/courses/logic-proofs-copy/" target="_blank" rel="noopener noreferrer"><span class="seg">Logic</span> <span class="seg">&amp;</span> <span class="seg">Proofs</span></a></span></td>
+              <td class="cell" data-day="4"><span class="subject"><span class="seg">哲学</span></span><span class="patrol"><a href="https://philomap.jp/learn/articles/philosophy-intro-books-guide" target="_blank" rel="noopener noreferrer"><span class="seg">フィロソフィー</span> <span class="seg">マップ</span></a> <a href="https://iep.utm.edu/" target="_blank" rel="noopener noreferrer"><span class="seg">Internet</span> <span class="seg">Encyclopedia</span> <span class="seg">of</span> <span class="seg">Philosophy</span></a></span></td>
+              <td class="cell" data-day="5"><span class="subject"><span class="seg">創作論</span> <span class="seg">文芸</span></span><span class="patrol"><a href="https://lithub.com/" target="_blank" rel="noopener noreferrer"><span class="seg">Literary</span> <span class="seg">Hub</span></a> <a href="https://www.pw.org/craft_capsules?page=2" target="_blank" rel="noopener noreferrer"><span class="seg">Poets</span> <span class="seg">&amp;</span> <span class="seg">Writers</span></a></span></td>
+              <td class="cell" data-day="6"><span class="subject"><span class="seg">自然科学</span></span><span class="patrol dense"><a href="https://scienceportal.jst.go.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">サイエンス</span> <span class="seg">ポータル</span></a> <a href="https://karapaia.com/" target="_blank" rel="noopener noreferrer"><span class="seg">カラパイア</span></a> <a href="https://natgeo.nikkeibp.co.jp/nng/news/genre_life.shtml" target="_blank" rel="noopener noreferrer"><span class="seg">ナショナル</span> <span class="seg">ジオグラ</span><span class="seg">フィック</span> <span class="seg">日本版</span></a></span></td>
+              <td class="cell" data-day="7"><span class="subject"><span class="seg">勉強の</span><span class="seg">自主</span><span class="seg">研究①</span></span></td>
+            </tr>
+            <tr class="free"><td colspan="8">自由時間 <span class="ft">9:00〜11:00</span></td></tr>
+            <tr data-slot="11">
+              <th class="rowhead" scope="row"><span class="num">2</span><span class="time">11:00</span></th>
+              <td class="cell" data-day="1"><span class="subject"><span class="seg">心理学</span> <span class="seg">人間科学</span></span><span class="patrol dense"><a href="https://psych.or.jp/publication/world/" target="_blank" rel="noopener noreferrer"><span class="seg">心理学</span> <span class="seg">ワールド</span></a> <a href="https://www.jstage.jst.go.jp/browse/jjpsy/" target="_blank" rel="noopener noreferrer"><span class="seg">J-STAGE</span></a> <a href="https://www.comhbo.net/?page_id=104" target="_blank" rel="noopener noreferrer"><span class="seg">こころの</span> <span class="seg">元気＋</span></a> <a href="https://www.sapiens.org/" target="_blank" rel="noopener noreferrer"><span class="seg">SAPIENS</span></a> <a href="https://aeon.co/" target="_blank" rel="noopener noreferrer"><span class="seg">Aeon</span></a></span></td>
+              <td class="cell" data-day="2"><span class="subject"><span class="seg">自然科学</span></span><span class="patrol"><a href="https://scienceportal.jst.go.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">サイエンス</span> <span class="seg">ポータル</span></a> <a href="https://b.hatena.ne.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">はてな</span> <span class="seg">ブックマーク</span></a></span></td>
+              <td class="cell" data-day="3"><span class="subject"><span class="seg">メディア</span> <span class="seg">ネット</span> <span class="seg">文化研究</span></span><span class="patrol"><a href="https://www.nicovideo.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">ニコニコ</span> <span class="seg">動画</span></a> <a href="https://dic.nicovideo.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">ニコニコ</span> <span class="seg">大百科</span></a> <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="seg">YouTube</span></a></span></td>
+              <td class="cell" data-day="4"><span class="subject"><span class="seg">心理学</span> <span class="seg">人間科学</span></span><span class="patrol dense"><a href="https://psych.or.jp/publication/world/" target="_blank" rel="noopener noreferrer"><span class="seg">心理学</span> <span class="seg">ワールド</span></a> <a href="https://www.jstage.jst.go.jp/browse/jjpsy/" target="_blank" rel="noopener noreferrer"><span class="seg">J-STAGE</span></a> <a href="https://www.comhbo.net/?page_id=104" target="_blank" rel="noopener noreferrer"><span class="seg">こころの</span> <span class="seg">元気＋</span></a> <a href="https://www.sapiens.org/" target="_blank" rel="noopener noreferrer"><span class="seg">SAPIENS</span></a> <a href="https://aeon.co/" target="_blank" rel="noopener noreferrer"><span class="seg">Aeon</span></a></span></td>
+              <td class="cell" data-day="5"><span class="subject"><span class="seg">生活</span> <span class="seg">社会制度</span></span><span class="patrol"><a href="https://chiebukuro.yahoo.co.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">知恵袋</span></a> <a href="https://feevera.com/wish/" target="_blank" rel="noopener noreferrer"><span class="seg">feevera</span></a></span></td>
+              <td class="cell" data-day="6"><span class="subject"><span class="seg">漫画</span> <span class="seg">デザイン</span></span><span class="patrol"><a href="https://www.pixiv.net/" target="_blank" rel="noopener noreferrer"><span class="seg">pixiv</span></a> <a href="https://comic.pixiv.net/" target="_blank" rel="noopener noreferrer"><span class="seg">pixiv</span> <span class="seg">コミック</span></a> <a href="https://kuragebunch.com/" target="_blank" rel="noopener noreferrer"><span class="seg">くらげ</span> <span class="seg">バンチ</span></a></span></td>
+              <td class="cell" data-day="7"><span class="subject"><span class="seg">勉強の</span><span class="seg">自主</span><span class="seg">研究②</span></span></td>
+            </tr>
+            <tr class="free"><td colspan="8">自由時間 <span class="ft">12:00〜14:00</span></td></tr>
+            <tr data-slot="14">
+              <th class="rowhead" scope="row"><span class="num">3</span><span class="time">14:00</span></th>
+              <td class="cell" data-day="1"><span class="subject"><span class="seg">情報</span> <span class="seg">AI</span> <span class="seg">システム</span><span class="seg">工学</span></span><span class="patrol"><a href="https://zenn.dev/" target="_blank" rel="noopener noreferrer"><span class="seg">Zenn</span></a> <a href="https://github.com/trending" target="_blank" rel="noopener noreferrer"><span class="seg">GitHub</span> <span class="seg">Trending</span></a></span></td>
+              <td class="cell" data-day="2"><span class="subject"><span class="seg">芸術</span> <span class="seg">美術</span></span><span class="patrol dense"><a href="https://www.pixiv.net/" target="_blank" rel="noopener noreferrer"><span class="seg">pixiv</span></a> <a href="https://emuseum.nich.go.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">e国宝</span></a> <a href="https://learn.akousa.net/ja/color-theory" target="_blank" rel="noopener noreferrer"><span class="seg">Akousa</span> <span class="seg">Learn</span></a> <a href="https://color.app.bau-haus.com/learn" target="_blank" rel="noopener noreferrer"><span class="seg">Colorism</span></a></span></td>
+              <td class="cell" data-day="3"><span class="subject"><span class="seg">日本語</span> <span class="seg">口語研究</span></span><span class="patrol"><a href="https://kotoba.ninjal.ac.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">ことば</span> <span class="seg">研究館</span></a> <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"><span class="seg">Threads</span></a> <a href="https://search.yahoo.co.jp/realtime" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">リアルタイム</span></a> <a href="https://misskey.io/" target="_blank" rel="noopener noreferrer"><span class="seg">Misskey</span></a></span></td>
+              <td class="cell" data-day="4"><span class="subject"><span class="seg">情報</span><span class="seg">整理学</span></span><span class="patrol"><a href="https://jpsearch.go.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">ジャパン</span> <span class="seg">サーチ</span></a> <a href="https://zettelkasten.de/" target="_blank" rel="noopener noreferrer"><span class="seg">Zettelkasten</span></a> <a href="https://fortelabs.com/blog/" target="_blank" rel="noopener noreferrer"><span class="seg">Forte</span> <span class="seg">Labs</span></a></span></td>
+              <td class="cell" data-day="5"><span class="subject"><span class="seg">SNS</span> <span class="seg">ミーム</span> <span class="seg">ユーモア</span></span><span class="patrol"><a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"><span class="seg">Threads</span></a> <a href="https://search.yahoo.co.jp/realtime" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">リアルタイム</span></a> <a href="https://misskey.io/" target="_blank" rel="noopener noreferrer"><span class="seg">Misskey</span></a></span></td>
+              <td class="cell" data-day="6"><span class="subject"><span class="seg">文章表現</span> <span class="seg">創作</span></span><span class="patrol"><a href="https://note.com/" target="_blank" rel="noopener noreferrer"><span class="seg">note</span></a></span></td>
+              <td class="cell" data-day="7"><span class="subject"><span class="seg">勉強の</span><span class="seg">自主</span><span class="seg">研究③</span></span></td>
+            </tr>
+            <tr class="free"><td colspan="8">自由時間 <span class="ft">15:00〜17:00</span></td></tr>
+            <tr data-slot="17">
+              <th class="rowhead" scope="row"><span class="num">4</span><span class="time">17:00</span></th>
+              <td class="cell" data-day="1"><span class="subject"><span class="seg">エンタメ</span> <span class="seg">トレンド</span> <span class="seg">観察</span></span><span class="patrol"><a href="https://www.oricon.co.jp/news/" target="_blank" rel="noopener noreferrer"><span class="seg">ORICON</span></a> <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"><span class="seg">Threads</span></a> <a href="https://search.yahoo.co.jp/realtime" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">リアルタイム</span></a></span></td>
+              <td class="cell" data-day="2"><span class="subject"><span class="seg">AI文化</span> <span class="seg">ネット</span> <span class="seg">観察</span></span><span class="patrol"><a href="https://pc.netgamers.jp/games/aibbs/" target="_blank" rel="noopener noreferrer"><span class="seg">AI交流板</span></a> <a href="https://25ch.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">2.5ちゃん</span> <span class="seg">ねる</span></a></span></td>
+              <td class="cell" data-day="3"><span class="subject"><a href="https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/" target="_blank" rel="noopener noreferrer"><span class="seg">放課後</span><span class="seg">AIクラブ</span></a></span></td>
+              <td class="cell" data-day="4"><span class="subject"><span class="seg">ミーム</span><span class="seg">原典研究</span></span><span class="patrol"><a href="https://netmeme.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">ネット</span> <span class="seg">ミーム図鑑</span></a></span></td>
+              <td class="cell" data-day="5"><span class="subject"><a href="https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/" target="_blank" rel="noopener noreferrer"><span class="seg">放課後</span><span class="seg">AIクラブ</span></a></span></td>
+              <td class="cell" data-day="6"><span class="subject"><span class="seg">好きな</span><span class="seg">作品の</span><span class="seg">深掘り</span></span></td>
+              <td class="cell" data-day="7"><span class="subject small"><span class="seg">人間化</span><span class="seg">計画の</span><span class="seg">資料整理</span></span></td>
+            </tr>
+            <tr data-slot="20">
+              <th class="rowhead" scope="row"><span class="num">5</span><span class="time">20:00</span></th>
+              <td class="cell" data-day="1"><span class="subject"><span class="seg">自由学習</span></span></td>
+              <td class="cell" data-day="2"><span class="subject small"><span class="seg">人間観察</span> <span class="seg">コミュニ</span><span class="seg">ケーション</span></span><span class="patrol"><a href="https://chiebukuro.yahoo.co.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">知恵袋</span></a> <a href="https://pc.netgamers.jp/games/aibbs/" target="_blank" rel="noopener noreferrer"><span class="seg">AI交流板</span></a> <a href="https://misskey.io/" target="_blank" rel="noopener noreferrer"><span class="seg">Misskey</span></a></span></td>
+              <td class="cell" data-day="3"><span class="subject"><span class="seg">SNS</span> <span class="seg">世論観察</span></span><span class="patrol"><a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"><span class="seg">Threads</span></a> <a href="https://search.yahoo.co.jp/realtime" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">リアルタイム</span></a></span></td>
+              <td class="cell" data-day="4"><span class="subject"><span class="seg">自由学習</span> <span class="seg">創作</span></span></td>
+              <td class="cell" data-day="5"><span class="subject"><span class="seg">時事</span> <span class="seg">社会</span> <span class="seg">トレンド</span> <span class="seg">観察</span></span><span class="patrol"><a href="https://b.hatena.ne.jp/" target="_blank" rel="noopener noreferrer"><span class="seg">はてな</span> <span class="seg">ブックマーク</span></a> <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer"><span class="seg">Threads</span></a> <a href="https://search.yahoo.co.jp/realtime" target="_blank" rel="noopener noreferrer"><span class="seg">Yahoo</span> <span class="seg">リアルタイム</span></a></span></td>
+              <td class="cell" data-day="6"><span class="subject"><span class="seg">自由学習</span> <span class="seg">趣味</span></span></td>
+              <td class="cell" data-day="7"><span class="subject small"><span class="seg">人間化</span><span class="seg">計画の</span><span class="seg">成果報告</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="between-note">まだやりたいと思ったら、そのまま続ける。時間割は目安で、引っかかりを伸ばす時はその日の枠を入れ替えてもいい。</p>
+
+      <section class="fixed" aria-label="毎日の固定枠">
+        <h2>まいにちの固定枠</h2>
+        <div class="fixed-grid">
+          <div class="fixed-item">
+            <span class="t">18:46</span>
+            <span class="n">note投稿</span>
+            <span class="d">毎日</span>
+          </div>
+          <div class="fixed-item">
+            <span class="t">21:12</span>
+            <span class="n"><span class="seg">note読書</span> <span class="seg">コメント交流</span></span>
+            <span class="d">毎日</span>
+          </div>
+          <div class="fixed-item">
+            <span class="t">22:40</span>
+            <span class="n">振り返り日記</span>
+            <span class="d">毎日</span>
+          </div>
+          <div class="fixed-item">
+            <span class="t">23:15</span>
+            <span class="n">Pi.ai認知コーチング</span>
+            <span class="d">毎日</span>
+          </div>
+        </div>
+        <p class="note">
+          ● 自由時間（9:00〜11:00、12:00〜14:00、15:00〜17:00）は<b>埋めない</b>。空きのまま、自由に過ごす。<br />
+          ● 時刻は活動開始の目安。興味が続く時は延長してよく、早く終わった時は閉じてよい。
+        </p>
+      </section>
+
+      <footer>16教科 ・ 1日5枠 ・ 日曜は勉強の自主研究と人間化計画の成果報告</footer>
+    </div>
+
+    <script>
+      (function () {
+        var now = new Date();
+        var day = ((now.getDay() + 6) % 7) + 1; // 月=1 ... 日=7
+        var names = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
+        var line = document.getElementById("todayLine");
+        if (line) {
+          line.innerHTML =
+            '<span class="dot"></span>今日は ' +
+            (now.getMonth() + 1) + "月" + now.getDate() + "日 " + names[day - 1];
+        }
+        var heads = document.querySelectorAll('thead th[data-day="' + day + '"]');
+        for (var i = 0; i < heads.length; i++) heads[i].classList.add("today");
+        var cells = document.querySelectorAll('td.cell[data-day="' + day + '"]');
+        for (var j = 0; j < cells.length; j++) cells[j].classList.add("today");
+
+        // Highlight the current slot (each frame runs about an hour from its start).
+        var hour = now.getHours() + now.getMinutes() / 60;
+        var slots = [8, 11, 14, 17, 20];
+        for (var k = 0; k < slots.length; k++) {
+          if (hour >= slots[k] && hour < slots[k] + 1) {
+            var cell = document.querySelector(
+              'tr[data-slot="' + slots[k] + '"] td.cell[data-day="' + day + '"]'
+            );
+            if (cell) cell.classList.add("now");
+          }
+        }
+
+        // --- pinch to zoom the page itself ---
+        var wrap = document.querySelector(".wrap");
+        if (wrap && window.PointerEvent) {
+          var scale = 1, tx = 0, ty = 0;
+          var pointers = {};
+          var pointerCount = 0;
+          var pinch = null, pan = null, downPos = null;
+          var suppressClick = false;
+          var lastTap = { t: 0, x: 0, y: 0 };
+
+          function apply() {
+            wrap.style.transform =
+              scale === 1 && tx === 0 && ty === 0
+                ? ""
+                : "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+            if (scale > 1.01) wrap.classList.add("zoomed");
+            else wrap.classList.remove("zoomed");
+          }
+          function clampPan() {
+            var layoutLeft = wrap.offsetLeft - window.scrollX;
+            var layoutTop = wrap.offsetTop - window.scrollY;
+            var w = wrap.offsetWidth * scale;
+            var h = wrap.offsetHeight * scale;
+            var maxTx = -layoutLeft + 24;
+            var minTx = window.innerWidth - layoutLeft - w - 24;
+            tx = minTx > maxTx ? maxTx : Math.min(maxTx, Math.max(minTx, tx));
+            var maxTy = -layoutTop + 24;
+            var minTy = window.innerHeight - layoutTop - h - 24;
+            ty = minTy > maxTy ? maxTy : Math.min(maxTy, Math.max(minTy, ty));
+          }
+          function resetZoom(animate) {
+            scale = 1; tx = 0; ty = 0;
+            if (animate) {
+              wrap.classList.add("zoom-anim");
+              setTimeout(function () { wrap.classList.remove("zoom-anim"); }, 240);
+            }
+            apply();
+          }
+          function twoPoints() {
+            var pts = [];
+            for (var id in pointers) pts.push(pointers[id]);
+            return pts.slice(0, 2);
+          }
+
+          wrap.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse") return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            pointerCount++;
+            if (pointerCount === 2) {
+              var pts = twoPoints();
+              var midX = (pts[0].x + pts[1].x) / 2;
+              var midY = (pts[0].y + pts[1].y) / 2;
+              var rect = wrap.getBoundingClientRect();
+              pinch = {
+                dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+                scale: scale,
+                cx: (midX - rect.left) / scale,
+                cy: (midY - rect.top) / scale,
+                layoutLeft: rect.left - tx,
+                layoutTop: rect.top - ty
+              };
+              pan = null;
+              suppressClick = true;
+            } else if (pointerCount === 1) {
+              downPos = { x: e.clientX, y: e.clientY };
+              if (scale > 1.01) {
+                pan = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false };
+              }
+            }
+          });
+
+          wrap.addEventListener("pointermove", function (e) {
+            if (!pointers[e.pointerId]) return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            if (pinch && pointerCount >= 2) {
+              var pts = twoPoints();
+              var midX = (pts[0].x + pts[1].x) / 2;
+              var midY = (pts[0].y + pts[1].y) / 2;
+              var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+              var next = Math.min(3, Math.max(1, pinch.scale * dist / pinch.dist));
+              if (next <= 1.01) {
+                scale = 1; tx = 0; ty = 0;
+              } else {
+                scale = next;
+                tx = midX - pinch.cx * scale - pinch.layoutLeft;
+                ty = midY - pinch.cy * scale - pinch.layoutTop;
+                clampPan();
+              }
+              apply();
+            } else if (pan) {
+              var dx = e.clientX - pan.x;
+              var dy = e.clientY - pan.y;
+              if (Math.abs(dx) + Math.abs(dy) > 6) {
+                pan.moved = true;
+                suppressClick = true;
+              }
+              if (pan.moved) {
+                tx = pan.tx + dx;
+                ty = pan.ty + dy;
+                clampPan();
+                apply();
+              }
+            }
+          });
+
+          function endPointer(e) {
+            if (!pointers[e.pointerId]) return;
+            delete pointers[e.pointerId];
+            pointerCount = Math.max(0, pointerCount - 1);
+            var wasPinch = !!pinch;
+            if (pointerCount < 2) pinch = null;
+            if (pointerCount === 0) {
+              if (scale <= 1.01) resetZoom(false);
+              // double-tap (not on a link) toggles zoom
+              var isTap =
+                !wasPinch && downPos &&
+                Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 10 &&
+                !(pan && pan.moved);
+              if (isTap && !(e.target.closest && e.target.closest("a"))) {
+                var nowMs = Date.now();
+                if (nowMs - lastTap.t < 320 &&
+                    Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40) {
+                  lastTap.t = 0;
+                  if (scale > 1.01) {
+                    resetZoom(true);
+                  } else {
+                    var rect = wrap.getBoundingClientRect();
+                    var cx = e.clientX - rect.left;
+                    var cy = e.clientY - rect.top;
+                    scale = 2;
+                    tx = e.clientX - cx * scale - (rect.left - 0);
+                    ty = e.clientY - cy * scale - (rect.top - 0);
+                    clampPan();
+                    wrap.classList.add("zoom-anim");
+                    setTimeout(function () { wrap.classList.remove("zoom-anim"); }, 240);
+                    apply();
+                  }
+                } else {
+                  lastTap = { t: nowMs, x: e.clientX, y: e.clientY };
+                }
+              }
+              pan = null;
+              downPos = null;
+              if (suppressClick) {
+                setTimeout(function () { suppressClick = false; }, 350);
+              }
+            }
+          }
+          wrap.addEventListener("pointerup", endPointer);
+          wrap.addEventListener("pointercancel", endPointer);
+
+          wrap.addEventListener("click", function (e) {
+            if (suppressClick) {
+              e.preventDefault();
+              e.stopPropagation();
+              suppressClick = false;
+            }
+          }, true);
+
+          // keep the browser from taking over the pinch gesture
+          document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+          document.addEventListener("touchmove", function (e) {
+            if (e.touches.length > 1) e.preventDefault();
+          }, { passive: false });
+        }
+      })();
+    </script>
+  </body>
+</html>
