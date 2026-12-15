@@ -51,6 +51,7 @@ h1 .c1{color:#ff0000}h1 .c2{color:#ff6600}h1 .c3{color:#009900}h1 .c4{color:#000
 .digits{display:inline-block;vertical-align:middle;margin:0 3px}
 .digits i{display:inline-block;font-style:normal;font-family:"Courier New",monospace;font-weight:bold;font-size:18px;line-height:1.15;
   color:#fff;background:#000;border:2px inset #808080;width:18px;text-align:center;margin:0 1px}
+.counterbar .nocount-note{font-size:11px;color:#666;margin-left:4px}
 
 /* 上部メニュー（［ ］リンクの羅列） */
 .topnav{text-align:center;background:#fff;border-bottom:2px groove #c0c0c0;padding:5px 2px;font-size:13px}
@@ -184,6 +185,35 @@ footer p{margin:2px 0}
   var box = document.getElementById("counter");
   if (!digits) return;
 
+  // 本人（人間さん）とけだまのアクセス除外。
+  // ?nocount=1 を付けて開くとこのブラウザに除外フラグを保存し、
+  // 以後はカウンターを増やさず現在値だけ表示する。
+  // ?nocount=0 を付けて開くとフラグを消して通常に戻る。
+  var excludeKey = "kedama-counter-exclude";
+  var nocountParam = null;
+  try { nocountParam = new URLSearchParams(window.location.search).get("nocount"); } catch (e) { nocountParam = null; }
+  var excluded = false;
+  try {
+    if (nocountParam === "1") {
+      localStorage.setItem(excludeKey, "1");
+      excluded = true;
+    } else if (nocountParam === "0") {
+      localStorage.removeItem(excludeKey);
+      excluded = false;
+    } else {
+      excluded = localStorage.getItem(excludeKey) === "1";
+    }
+  } catch (e) {
+    // localStorage が使えない環境でも、?nocount=1 の回だけは除外する
+    excluded = nocountParam === "1";
+  }
+  if (excluded && box) {
+    var note = document.createElement("span");
+    note.className = "nocount-note";
+    note.textContent = "（除外中）";
+    box.appendChild(note);
+  }
+
   function show(value) {
     var text = String(value).padStart(6, "0");
     digits.innerHTML = "";
@@ -192,7 +222,7 @@ footer p{margin:2px 0}
       cell.textContent = text.charAt(i);
       digits.appendChild(cell);
     }
-    if (box) box.setAttribute("aria-label", "あなたは" + text + "番目の訪問者です");
+    if (box) box.setAttribute("aria-label", "あなたは" + text + "番目の訪問者です" + (excluded ? "（除外中、カウンターは増えていません）" : ""));
   }
   function fail() {
     digits.innerHTML = "";
@@ -209,10 +239,12 @@ footer p{margin:2px 0}
   try { saved = sessionStorage.getItem(storageKey); } catch (e) { saved = null; }
 
   // 同じセッションで数え済みなら、増やさずにその値を表示する
-  if (saved !== null && /^\d+$/.test(saved)) { show(saved); return; }
+  // （除外中は数え済みの値を使わず、毎回 get で現在値を読む）
+  if (!excluded && saved !== null && /^\d+$/.test(saved)) { show(saved); return; }
 
-  // 初回は hit で +1。前回の hit の応答待ちのまま再読み込みされた場合は get で現在値だけ読む
-  var action = saved === "pending" ? "get" : "hit";
+  // 通常は初回に hit で +1。除外中と、前回の hit の応答待ちのまま
+  // 再読み込みされた場合は get で現在値だけ読む
+  var action = (excluded || saved === "pending") ? "get" : "hit";
   if (action === "hit") {
     try { sessionStorage.setItem(storageKey, "pending"); } catch (e) {}
   }
@@ -229,7 +261,11 @@ footer p{margin:2px 0}
   }).then(function (data) {
     var value = data && (typeof data.value === "number" ? data.value : data.count);
     if (typeof value !== "number" || !isFinite(value)) throw new Error("counter bad value");
-    try { sessionStorage.setItem(storageKey, String(value)); } catch (e) {}
+    // 除外中の get の値は「数え済み」として残さない
+    // （除外を外した時に通常通り数えられるように）
+    if (!excluded) {
+      try { sessionStorage.setItem(storageKey, String(value)); } catch (e) {}
+    }
     show(value);
   }).catch(function () {
     fail();
