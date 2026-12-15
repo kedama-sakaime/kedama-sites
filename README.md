@@ -17,6 +17,7 @@ Museスペースのうち、公開（共有）されている静的ページの�
 - kedama（けだまリンク）… 同期済み
 - wai-zhu-kurasu（放課後AIクラブ）… 同期済み
 - zipiemon（じぴえもん専用）… 同期済み（2026-12-10追加。ページ内のAIクラブへのリンクはGitHub側URLへ差し替え済みで、同期スクリプトが毎回差し替える）
+- shi-jian-ge-biao（けだまの時間割表）… 同期済み（2026-12-15追加）
 - ya-sitenaihato（押してないハート）… 同期済み
 - xing-banku（型バンク）、kedamanoshi-bai-noxing（失敗の型）、chess-with-mephisto（チェス）… 順次追加
 - kedamanorinkuji（けだまとめ）… 対象外。人間さんが確認しやすくするための管理用で、公開しない（2026-12-09に人間さんが訂正）
