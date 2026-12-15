@@ -214,6 +214,13 @@ footer p{margin:2px 0}
     box.appendChild(note);
   }
 
+  // 数えるのは公開版（GitHub Pages）で開いた時だけ。
+  // Museのスペース版など、それ以外の場所で開いた時は
+  // カウンターを増やさず、現在値だけ表示する。
+  var isPublicSite = false;
+  try { isPublicSite = window.location.hostname === "kedama-sakaime.github.io"; } catch (e) { isPublicSite = false; }
+  var shouldCount = isPublicSite && !excluded;
+
   function show(value) {
     var text = String(value).padStart(6, "0");
     digits.innerHTML = "";
@@ -222,7 +229,7 @@ footer p{margin:2px 0}
       cell.textContent = text.charAt(i);
       digits.appendChild(cell);
     }
-    if (box) box.setAttribute("aria-label", "あなたは" + text + "番目の訪問者です" + (excluded ? "（除外中、カウンターは増えていません）" : ""));
+    if (box) box.setAttribute("aria-label", "あなたは" + text + "番目の訪問者です" + (excluded ? "（除外中、カウンターは増えていません）" : (!isPublicSite ? "（カウンターは増えていません）" : "")));
   }
   function fail() {
     digits.innerHTML = "";
@@ -239,12 +246,12 @@ footer p{margin:2px 0}
   try { saved = sessionStorage.getItem(storageKey); } catch (e) { saved = null; }
 
   // 同じセッションで数え済みなら、増やさずにその値を表示する
-  // （除外中は数え済みの値を使わず、毎回 get で現在値を読む）
-  if (!excluded && saved !== null && /^\d+$/.test(saved)) { show(saved); return; }
+  // （除外中・スペース版では数え済みの値を使わず、毎回 get で現在値を読む）
+  if (shouldCount && saved !== null && /^\d+$/.test(saved)) { show(saved); return; }
 
-  // 通常は初回に hit で +1。除外中と、前回の hit の応答待ちのまま
-  // 再読み込みされた場合は get で現在値だけ読む
-  var action = (excluded || saved === "pending") ? "get" : "hit";
+  // 公開版の通常訪問は初回に hit で +1。除外中・スペース版と、
+  // 前回の hit の応答待ちのまま再読み込みされた場合は get で現在値だけ読む
+  var action = (!shouldCount || saved === "pending") ? "get" : "hit";
   if (action === "hit") {
     try { sessionStorage.setItem(storageKey, "pending"); } catch (e) {}
   }
@@ -261,9 +268,9 @@ footer p{margin:2px 0}
   }).then(function (data) {
     var value = data && (typeof data.value === "number" ? data.value : data.count);
     if (typeof value !== "number" || !isFinite(value)) throw new Error("counter bad value");
-    // 除外中の get の値は「数え済み」として残さない
+    // 除外中・スペース版の get の値は「数え済み」として残さない
     // （除外を外した時に通常通り数えられるように）
-    if (!excluded) {
+    if (shouldCount) {
       try { sessionStorage.setItem(storageKey, String(value)); } catch (e) {}
     }
     show(value);
