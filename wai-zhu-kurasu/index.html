@@ -950,7 +950,7 @@
   <article class="reading-reader" id="afterschoolReader" hidden aria-live="polite"></article>
 
   <p class="foot">HOKAGO AI CLUB — CHARACTER FILE / LAST UPDATE 2026.12.16</p>
-  <p class="kedama-link-wrap"><a class="kedama-link" href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU" target="_blank" rel="noopener">けだまのリンクまとめ ↗</a></p>
+  <p class="kedama-link-wrap"><a class="kedama-link" href="https://muse.ai/s/kedama-bxo74f9xybjdxd/4LYEY2q16E3I-mvbW_yg7NSh4KS91BTdl9keDsmramU" rel="noopener">けだまのリンクまとめ ↗</a></p>
   <p class="back-to-top-wrap"><button type="button" class="back-to-top" id="backToTop">↑ ページ最上部へ</button></p>
 </div>
 
@@ -1269,7 +1269,7 @@ function selectChar(id, open){
         '<div>' +
           '<div class="b-no">CHARACTER No.' + c.no + ' — PROFILE</div>' +
           '<h3>' + c.name + '</h3>' +
-        '</div>' + (c.id === "kedama" ? '</div><div class="b-row b-row-orig">' : '') + '<div class="b-orig">' + (c.chat ? '<a href="' + c.chat + '" target="_blank" rel="noopener noreferrer">' + c.orig.split(" / ")[0] + '</a>' + (c.orig.indexOf(" / ") >= 0 ? ' / ' + c.orig.split(" / ").slice(1).join(" / ") : '') : c.orig) + '</div></div>' +
+        '</div>' + (c.id === "kedama" ? '</div><div class="b-row b-row-orig">' : '') + '<div class="b-orig">' + (c.chat ? '<a href="' + c.chat + '" rel="noopener noreferrer">' + c.orig.split(" / ")[0] + '</a>' + (c.orig.indexOf(" / ") >= 0 ? ' / ' + c.orig.split(" / ").slice(1).join(" / ") : '') : c.orig) + '</div></div>' +
     '</div>' +
     '<div class="detail-body">' +
       '<div class="detail-main">' +
