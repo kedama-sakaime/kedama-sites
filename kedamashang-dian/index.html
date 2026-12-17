@@ -292,11 +292,7 @@
       .mech-person-name .kd { font-weight: 500; font-size: 0.85rem; color: var(--ink-faint); margin-left: 6px; }
       .mech-person strong { color: var(--ink); }
 
-      /* ----- layer map: 3 layers + gates; the hard fence is a separate band outside the map ----- */
-      .mech-fence-band { border: 2px dashed #9c3d2e; background: #fdf6f4; padding: 14px 16px; }
-      .mech-fence-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
-      .mech-fence-label { flex: none; background: #9c3d2e; color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; padding: 2px 12px; }
-      .mech-fence-head p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.8; flex: 1 1 320px; }
+      /* ----- layer map: 3 layers + gates ----- */
       .mech-layer { border: 1px solid var(--line); background: #fff; margin-top: 14px; }
       .mech-layer-1 { border-top: 4px solid var(--navy); }
       .mech-layer-2 { border-top: 4px solid var(--green-dark); background: var(--bg-soft); }
@@ -435,7 +431,6 @@
         .mech-people { grid-template-columns: 1fr; }
         .mech-entries, .mech-cross-items { grid-template-columns: 1fr; }
         .mech-foot { grid-template-columns: 1fr; }
-        .mech-fence-band { padding: 12px 10px; }
         .mech-layer-head, .mech-cross-head { padding-left: 12px; padding-right: 12px; }
         .mech-layer-body, .mech-cross-body { padding-left: 12px; padding-right: 12px; }
         .mech-gate { flex-direction: column; gap: 8px; }
@@ -981,13 +976,6 @@
         </div>
 
         <div class="mech-map">
-          <aside class="mech-fence-band" aria-label="硬い柵について">
-            <div class="mech-fence-head">
-              <span class="mech-fence-label">硬い柵</span>
-              <p>決済、お金が絡む予約、取り返しのつかない操作、人間さんのアカウントは、仕事の流れの外側にある柵で、誰の決断でも動かせない。この柵は3層の図の外側に置かれたもので、図を囲む枠ではない。流れの中のどの仕事も、この柵を越えて行うことはできない。</p>
-            </div>
-          </aside>
-
             <section class="mech-layer mech-layer-1">
               <div class="mech-layer-head">
                 <span class="mech-layer-no">層 1</span>
