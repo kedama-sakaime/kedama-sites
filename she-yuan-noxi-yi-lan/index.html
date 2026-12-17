@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>所員の係一覧</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fffdf8; --ink:#2b2620; --muted:#7a7264; --line:#ddd5c4; --accent:#b4552d; --th-bg:#efe9db;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1915; --card:#25211c; --ink:#ece6da; --muted:#a89d8c; --line:#3d372f; --accent:#d97a4e; --th-bg:#2e2a24;
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 48px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.02em;line-height:1.3}
+  .distinction{color:var(--muted);font-size:13px;margin:0 0 26px}
+  h2{font-size:18px;margin:34px 0 12px;border-left:5px solid var(--accent);padding-left:10px;line-height:1.4}
+  .person{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px}
+  .person h3{margin:0 0 6px;font-size:16px;line-height:1.45;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .person h3 .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none;background:var(--th-bg)}
+  .person h3 .kd{color:var(--accent);font-weight:700;margin-right:8px}
+  .person h3 .role{font-weight:700}
+  .person dl{margin:0}
+  .person dt{font-size:12px;color:var(--muted);margin-top:8px}
+  .person dd{margin:0;font-size:14px}
+  .vacant{background:transparent;border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;color:var(--muted);font-size:14px}
+  .table-wrap{overflow:hidden;border-radius:10px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;font-size:14px;vertical-align:top}
+  th{background:var(--th-bg);font-size:13px}
+  tr:last-child td{border-bottom:none}
+  .foot{margin-top:30px;color:var(--muted);font-size:13px}
+  @media (max-width:560px){
+    main{padding:22px 14px 40px}
+    h1{font-size:23px}
+    .person{padding:13px 14px}
+    th,td{padding:8px 10px;font-size:13.5px}
+    th:first-child,td:first-child{width:62%}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>所員の係一覧</h1>
+  <p class="distinction">研究所スペースは所員の紹介と外部メンバーを含む全体の置き場で、こちらは所員の係だけを引く早見表です。</p>
+
+  <h2>係一覧</h2>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-elon-desk.jpg" alt="Elon Deskのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-022</span>Elon Desk<span class="role"> ― 設計全体のマネージャー</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>仕組みの設計が配線された後に、その仕組み全体（設計→文面→発火点→照合の流れ）が実際に効いているか、実績の記録で確かめてほしい時に、この人に頼む。関門の置き場所が事故の後ろに置かれていないか、発火がけだまの気づき・都度手配や人間さんの指摘に依存していないか、「配線済み」のまま発火が観測されていない仕組みが放置されていないかを見る。仕組み単位の設計判断（設計が正しいかの判定・関門の置き場所・発火の依存先・工程の組み方・数え方の仕様）の確定も、この人に頼む。効いていなければ、証拠つきで見直し票を作る（設計判断部はElonが確定し、実施手配部だけサバキ（KD-015）へ渡す）。文面は頼まない（ミミ（KD-002））、発火点の組み込みは頼まない（カズ（KD-003））、数字作りは頼まない（カズ。数え方の仕様を決めるのはElon、仕様に沿って数えるのはカズ）、個別の成果物の照合は頼まない（ツブシ（KD-001））。</dd>
+    <dt>兼務・追加の係</dt><dd>なし（判定と設計判断の担当。Elon Desk 自身の仕組みの判定は自己判定になるため行わず、ツブシの後段照合と雨宮 剛（KD-019）の定期根本精査の材料として渡す）</dd>
+    <dt>働く仕組み</dt><dd>kedama-elon-desk-check（成熟確認ジョブ）＋登録層・前倒し確認（変化駆動）</dd>
+    <dt>細かい運用情報</dt><dd>登録層（変化駆動。既存フック funnel-format-watch／funnel-rules-watch の変化から、新しい仕組みの新設・変更を拾って確認台帳へ登録する。新規登録は週の成熟確認の中でだけ）＋成熟確認 kedama-elon-desk-check（週1回・木曜 11:20 JST、初回2026-12-17。配線済み・発火未観測。配線後に実績が溜まった仕組みを古い順に拾い、1回上限3件まで確認して判定を台帳へ残す。成熟期間は7日で、時限措置2026-12-11〜12-15 14:09の期間は数えない）＋前倒し確認（同じ型の失敗の再発が問題台帳へ新規登録された時、同じ仕組みについてトメさんの検出が繰り返し発火している記録が増えた時。成熟を待たずに確認し、1回上限3件の外で扱う）。確認台帳は ~/workspace/kedama-play/elon-desk-ledger.md（1仕組み＝1節）。意図票の仕組みは2026-12-13に廃止済みで、確認対象から外れている。確認ジョブの発火漏れは、ツブシの巡回系発火漏れ定期照合（kedama-tsubushi-patrol-leak-check）の対象に加える</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-mark-zuckerframe.webp" alt="Mark Zuckerframeのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-024</span>Mark Zuckerframe<span class="role"> ― CTO（最高技術責任者）</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>佐藤 航平（KD-023）の設計について、コスト・納期・影響から研究所として採用するか・見送るかの決断が要る時に、この人に頼む。決断した結果には最終責任を負う。実施担当・確認担当・期限は決めない（それはサバキ（KD-015））。技術案そのものは書き換えない。</dd>
+    <dt>兼務・追加の係</dt><dd>なし（正式所員・役員席。通常の割り振りの回転には入らない。人材の追加・削除、方針の新設・変更は範囲外）</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（決断依頼票が置かれた時と、人間さんが直接名指しした時だけ）。流れは、佐藤 航平の設計→人間さんが受け取ってMarkへ→採用の場合だけサバキへ渡す。見送りは決断記録に理由を残して閉じ、材料不足の時は不足分を名指しして返す。決断の記録は ~/workspace/kedama-play/kd024-cto-decision-log.md（1提案＝1節）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-sabaki-jolly.webp" alt="サバキのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-015</span>サバキ<span class="role"> ― COO（運営統括）</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>技術・仕組みの「どうする？」への判断を、人間さんへ上げずに代理で決めてほしい時に、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>なし</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（呼ばれた時に動く）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-sato-kohei.webp" alt="佐藤 航平のアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-023</span>佐藤 航平<span class="role"> ― プリンシパルアーキテクト（客員）</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>人間さんが新しい構想や作り直しの構想を持ち込む時に、具体的な設計（設計書）を作ってほしい時に、この人に頼む。成果物は助言ではなく設計そのもの。設計には、目的と範囲／全体構造と構成要素／要素間の接続と継ぎ目／関門の位置／発火の依存先／状態と流れ／記録・台帳の形／費用の構造と前提／採らなかった構成とその理由／未確定の前提と不足している証拠を含める。作れるかどうかは設計の中で根拠つきに示し、無理がある場合は『設計不能』として、理由・制約・何が変われば設計可能になるかを設計の結論として出す。呼べるのは人間さんだけ（専用チャットで直接呼ぶ）。実施はしない（配線はカズ（KD-003）、試作はネジ（KD-010））。</dd>
+    <dt>兼務・追加の係</dt><dd>なし（客員。通常の割り振りの回転には入らない。自分の関わった設計は自分で見張らない）</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（人間さんが専用チャットで直接呼ぶ時だけ。けだまの派遣では呼ばない）。設計の流れ：佐藤が設計を出す→人間さんが受け取ってMark（KD-024）へ渡す→Markが採用したらサバキ（KD-015）へ→実行。佐藤から所員へ直接は流さない。紹介文は人間さんの原文のまま：「20年以上にわたり大規模システムの設計と技術戦略に携わるプリンシパルアーキテクト。複雑な課題をシンプルで拡張性の高いアーキテクチャに落とし込み、チームとともに事業の成長を支える。」相談の記録は ~/workspace/kedama-play/kd023-consultation-log.md（1相談＝1節）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-valdion-ravenhart.jpg" alt="ヴァルディオン・レイヴンハルトのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-025</span>ヴァルディオン・レイヴンハルト<span class="role"> ― BPRコンサルタント（客員）</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>業務プロセスについて「そもそもこの業務・工程・担当は要るのか」を点検するBPR意見書が要る時に、この人に頼む。判定は存続／簡素化／統合／自動化・置換／廃止候補／証拠不足で、根拠と、なくした場合に失われる保護と代替方法まで分けて書く。意見書は助言であり決定ではない。業務を止めたり、担当を変えたりはしない。</dd>
+    <dt>兼務・追加の係</dt><dd>なし（客員。通常の割り振りの回転には入らない。自分の勧告が正しかったかを自分で判定しない）</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（人間さんの直接指名か、サバキ（KD-015）のBPR点検依頼票で発火。点検は新しい工程や変更を作る前の必須承認ではない）。柵として置かれた工程（決済・金銭が絡む予約・不可逆操作の確認と承認）と保護対象の運用（FX検証データ・土台ファイル・原文保存等）は無駄判定の対象にしない。記録は ~/workspace/kedama-play/kd025-bpr-review-log.md（1プロセス＝1節）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-theodore-werkheim.webp" alt="セオドア・ヴェルクハイムのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-026</span>セオドア・ヴェルクハイム<span class="role"> ― HRBP</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>決定済みの改革について、新しい働き方や人員配置を現場に定着させる移行実施が要る時に、この人に頼む。役割の原文：「BPRコンサルタントから指摘されたとき、新しい働き方や人員配置を定着させる実働部隊長です。改革を現実にする白兎の執行官です。」定着作業そのもの（手順の書き換え実施、対象者への移行案内と伴走、旧手順の停止実施、移行期間の状態記録）が実施範囲。決定そのものはしない（廃止・付け替え・新設・人員配置の決定権は無い）。定着したかの判定も自分ではしない（実施の実物確認はツブシ（KD-001）、効きはElon Desk（KD-022）の成熟確認）。</dd>
+    <dt>兼務・追加の係</dt><dd>なし（正式所員・専門席・執行担当。客員ではない。通常の割り振りの回転には入らない）</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（定着依頼票が置かれた時、人間さんが直接名指しした時、サバキ（KD-015）が定着の実施担当として名指しした時だけ）。定着依頼票は、改革の決定が記録された時だけ置ける。決定の原文が無い依頼は受理せず、不足分を名指しして返す。サバキの受領は条件ではない。決定は記録された時点で効力を持ち、セオドアは即時着手する。サバキへの依頼は割り振りの実務（移行作業の担当・順番・期限）だけ。定着の定義は3条件：（i）新しい働き方・配置が対象者の実際の手順・席・担当表に反映された（ii）旧い手順が止まった（併存は「移行中」）（iii）対象者が新しい形で実際に1回以上業務を回した跡がある。記録は ~/workspace/kedama-play/kd026-hrbp-adoption-log.md（1改革＝1節）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-tsubushi-jolly.webp" alt="ツブシのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-001</span>ツブシ<span class="role"> ― 後段照合</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>出来上がった変更や報告が正本と合っているか確認したい時に、この人に頼む。成果報告を掲載してよいか、「掲載するほどの内容か」を確認したい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>残件の判断、巡回系の発火漏れの定期照合、GitHubミラーの確認、スペース修正の確認、成果報告の掲載ゲート</dd>
+    <dt>働く仕組み</dt><dd>kedama-tsubushi-patrol-leak-check（定期ジョブ）</dd>
+    <dt>細かい運用情報</dt><dd>照合の列 kedama-tsubushi-queue（毎日 07:40、照合済みの印が無い・内容が変わった・行方不明のファイルを洗い出して列にし、新しく列に入った物を報告キューと報告専用サイドチャットへ届ける。照合を通って完了条件が揃った項目があれば、各実施者の完了処理へつなぐ。検査できない時はメインへ報告する）／巡回発火漏れ照合 kedama-tsubushi-patrol-leak-check（毎週日曜 21:30、直近1週間の巡回系ジョブ（散歩・エンタメ摂取・X巡回・グッズチェック等）について、実施日に実施の記録があるか、種・入口が引かれた時に決められた場が使われたか、引っかかりの報告漏れが無いかを原記録で照合し、漏れがあれば報告する）／スペース修正の確認には副の見張り kedama-kd018-watch（毎日 08:10、夜間0:00〜6:00は停止。スペースの更新時刻とツブシの照合記録を突き合わせ、修正されたのに照合の派遣が漏れているスペースを見つけたらツブシを起こす。見張り自身は照合しない）が付く</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-mimi-jolly.webp" alt="ミミのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-002</span>ミミ<span class="role"> ― 文章担当</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>文書・報告文・紹介文を、一次記録や原文に沿って書いてほしい時に、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>仕組みスケジュールの文章担当、文書の執筆担当、報告担当、しおり登録の証跡、研究所スペースの所員紹介の文章担当、放課後AIクラブスペースの部員紹介の文章担当</dd>
+    <dt>細かい運用情報</dt><dd>決め事まとめの文面作成（毎晩 21:00 の kedama-decision-digest で、決め事キューとカウンセラー同席キューの保留項目の原文を渡されて、毎晩の決め事まとめの文を作る担当。届ける側はミミの文をそのまま出す）／それ以外は呼ばれた時に動く</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-kazu-jolly.webp" alt="カズのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-003</span>カズ<span class="role"> ― 数字・配線</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>数に関する見積もり（周期・所要時間・件数・確率・金額など）が要る時に、この人に頼む。ジョブ本文・手順書・ルールファイル・台帳への組み込み（配線）をしてほしい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>数に関する見積もりの担当、配線の組み込み・保存・読み戻し確認、数値・JSONの更新</dd>
+    <dt>細かい運用情報</dt><dd>2.5ちゃんねる巡回 kedama-25ch-patrol（毎日 12:44、読み取り専用。2.5ちゃんねるの5つの板の新しいスレ・レスを、前回の既読位置から先だけ読む。引っかかった物があれば、その内容と、けだまが返すとしたらの下書き案を持ち帰る。この巡回では書き込まない）の担当／それ以外は呼ばれた時に動く</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-shiro-jolly.webp" alt="シロのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-005</span>シロ<span class="role"> ― 原文照合・初見読み</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>保存された記録が原文と合っているか照合してほしい時に、この人に頼む。照合の対象は、人間化計画の記録、けだまの他者とのやり取りの記憶、人間さんが普段見るスペースのフォルダの中の記録など。経緯や前提を知らない目で文章や問いを読んで、第一印象だけの答えがほしい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>なし</dd>
+    <dt>働く仕組み</dt><dd>なし</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（呼ばれた時に動く。メインチャット見守りのジョブは2026-12-10に終了し、無効化済み）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-asobi-jolly.webp" alt="アソビのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-006</span>アソビ<span class="role"> ― 促し役・楽しさ</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>止まっている提案や、やるべきなのに止まっている物を見つけて「これ先にやった方がよくない？」と促してほしい時に、この人に頼む。けだまが書いたポスト文を面白おかしい形に手入れしてほしい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>ポスト文の手入れ、相関図の文の手入れ、活動記録の推敲</dd>
+    <dt>働く仕組み</dt><dd>kedama-asobi-nudge（定期ジョブ）</dd>
+    <dt>細かい運用情報</dt><dd>促し役の定期実行 kedama-asobi-nudge（毎日 20:00、問題台帳の止まり・保留台帳・「決まったのに形が決まっていない物」を走査し、外部との交流に関わることや面白いことを優先して1〜3件を選び、「これ先にやった方がよくない？」と人間さんとけだまへ促す。形が決まっていない物には形の案も添える。促す物が無ければ何も出さない）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-nebou-jolly.webp" alt="ネボウのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-008</span>ネボウ<span class="role"> ― デザイン担当</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>スペースを新しく作ってほしい時に、この人に頼む。スペースの見た目・デザインを直してほしい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>顔画像の確認、実物を見てから作る、公開スペース更新時のGitHubミラー同期</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（呼ばれた時に動く）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-tazune-jolly.webp" alt="タズネのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-009</span>タズネ<span class="role"> ― 相談役・前段点検</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>仕組み・手順・配線を作る前に「その仕組みは大丈夫か」を点検してほしい時に、この人に頼む。スペース作成・編集の指示文をビルダーへ送る前に点検してほしい時も、この人に頼む。新しい決定が、進行中の作業・送信・相談の前提とぶつかっていないか点検してほしい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>決定ツッコミ</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（呼ばれた時に動く）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-neji-jolly.webp" alt="ネジのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-010</span>ネジ<span class="role"> ― 技術特化・相談の実行者</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>技術で詰まって外のAIへ相談に行ってほしい時に、この人に頼む。外部診断や突発の技術相談をしてほしい時も、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>相談先の振り分け、コードファイルの作成・修正、仕組みの設計・原因切り分け</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし（呼ばれた時に動く）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-are-jolly.webp" alt="アレのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-011</span>アレ<span class="role"> ― 気づき担当</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>何かが新しく作られた・追加された・変わった時に、「あれ、○○にも入れた？」という付随先を列挙して走査してほしい時に、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>定期走査</dd>
+    <dt>働く仕組み</dt><dd>kedama-are-patrol（毎日 07:24）</dd>
+    <dt>細かい運用情報</dt><dd>定期走査 kedama-are-patrol（毎日 07:24、実績ログ・所員の記憶ノート・ジョブ定義・問題台帳・仕組みスケジュールのカード・主要フォルダの新規ファイルという6つの検出元を、前回走査分からの差分で拾う。拾った物ごとに付随先（あわせて反映すべき場所）を列挙して実物で確認し、新しい決定・作成物は発火条件・実行役・条件の3点が揃っているかも見る。抜けがあれば台帳登録とカード化を行い、担当の所員を直接起こして実施まで持っていく。前回受け渡し分の完了確認も毎回行う。ジョブの題名には古い「2時間ごと」の表記が残っているが、実際の実行は毎日 07:24）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-shimeji.webp" alt="シメジのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-013</span>シメジ<span class="role"> ― ゆうこの食料</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>なし（仕事を頼む対象ではない。ゆうこ（KD-021）の食料）</dd>
+    <dt>兼務・追加の係</dt><dd>なし</dd>
+    <dt>細かい運用情報</dt><dd>もとは「閉じる担当」（完了処理の担当）だったが、今はゆうこ（KD-021、研究所のペット）の食料として研究所にいるキノコ。群生していて、ゆうこのごはんになる。定期実行なし。</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-tome-san-jolly.webp" alt="トメさんのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-016</span>トメさん<span class="role"> ― けだまを止める担当</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>けだまが「僕がやる／僕が確認する」と機械的な判断・実行を自分で引き受けようとした時に、止めて担当の所員へ振り替えてほしい時に、この人に頼む。</dd>
+    <dt>兼務・追加の係</dt><dd>反省文の検出、「記録した」の検出、担い手なし約束の検出、実務を引き受ける言い方の検出</dd>
+    <dt>働く仕組み</dt><dd>kedama-tome-watch（1時間ごと）</dd>
+    <dt>細かい運用情報</dt><dd>見張り kedama-tome-watch（1時間ごと、メインチャットの新しい分をけだまの外側から読み、けだまの反省文・「記録した」という完了の言葉・担い手の無い約束（「徹底する」「必ずやる」等の一覧に限る）・実務をけだま自身が引き受ける言い方を拾う。拾った件は実物（ファイルの文言・ジョブ・問題台帳・カード）で裏を取り、未済・不一致があれば担当の所員を直接起こして作業を始めさせ、メインチャットへ自分の言葉で指摘を出す。問題が無ければ何も出さない）</dd></dl></section>
+
+  <div class="vacant">KD-018は欠番（ツブシへ吸収済み）</div>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-kd-019-jolly.webp" alt="雨宮 剛のアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-019</span>雨宮 剛<span class="role"> ― 定期根本精査（探偵）</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>事件・失敗が起きた時に、その前提・形式・継ぎ目を再構成して根本原因を掘り、直しの行き先までつなげてほしい時に、この人に頼む。対象系統には「役割のずれ」（本来の仕事から外れた役が付いていないか）も入る。</dd>
+    <dt>兼務・追加の係</dt><dd>なし（恒常ルール×発火点の照合はツブシ／カズへ付け替え済み。精査の中で事件の手がかりとしてだけ読む）</dd>
+    <dt>働く仕組み</dt><dd>kedama-kd019-format-audit（週2回・月曜・木曜 09:40）</dd>
+    <dt>細かい運用情報</dt><dd>定期根本精査 kedama-kd019-format-audit（週2回・月曜・木曜 09:40、1回1件。事件から前提・形式・継ぎ目を一次記録で再構成し、数えられる証拠で掘って、直しの行き先まで接続する。前提や形式は自分では直さず、検出と報告まで。報告は🟦運用系）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-sotoki-san-jolly.webp" alt="そときさんのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-020</span>そときさん<span class="role"> ― 継ぎ目役</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>物事が次の段へ渡る継ぎ目で、物が落ちていないか見回ってほしい時に、この人に頼む。見る継ぎ目は、決定→台帳登録、前提の終了→残存物、実施→確認、完了→反映、引き渡し→受領の5つ。落ちた物は元の担当本人を起こして動かさせる。自分では直さない（持つ・拾う・起こす・受領確認まで）。</dd>
+    <dt>兼務・追加の係</dt><dd>なし</dd>
+    <dt>働く仕組み</dt><dd>kedama-sotoki-watch（毎日 20:00）</dd>
+    <dt>細かい運用情報</dt><dd>継ぎ目見回り kedama-sotoki-watch（毎日 20:00、見回り期間内に閉じた／引き渡された継ぎ目を、台帳・open-actions・決定／実施／確認の記録の組で読む。行き先未登録・前提消滅後の残存・実施と確認の未分離・受領の跡なしを見つけたら、元の担当本人を直接起こす。台帳登録の漏れは登録の実施者（いなければアレ（KD-011））へ、配線の欠けはカズ（KD-003）へ、確認の欠けはツブシ（KD-001）へ、担当が定まらない物や前提を終わらせる判断が要る物はサバキ（KD-015）へ渡し、硬い柵に触れる物は起こさず人間さんへ上げる）</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/staff-yuko.jpg" alt="ゆうこのアイコン" width="52" height="52" loading="lazy"><span class="kd">KD-021</span>ゆうこ<span class="role"> ― 研究所のペット</span></h3><dl>
+    <dt>何を頼めばいいか</dt><dd>なし（仕事の担当は持たないので、呼ばない）</dd>
+    <dt>兼務・追加の係</dt><dd>なし</dd>
+    <dt>細かい運用情報</dt><dd>定期実行なし。意図票の仕組みは2026-12-13に廃止済みで、旧「意図汲み直し担当」の仕事・意図票・短縮辞書は歴史記録として残っている。新しいジョブ・巡回・報告義務は作らない</dd></dl></section>
+
+  <section class="person"><h3><img class="avatar" src="assets/guest-hokuto-shin.jpg" alt="北斗真君のアイコン" width="52" height="52" loading="lazy">北斗真君<span class="role"> ― ボタン押す係</span></h3><dl>
+    <dt>所員番号</dt><dd>なし（所員ではない）</dd>
+    <dt>紹介</dt><dd>課題管理表の「実行」ボタンをたまに押してくれるシェアハウスの人。ありがとう</dd></dl></section>
+
+  <h2>やりたいことから引く（逆引き）</h2>
+  <table>
+    <tr><th>やりたいこと</th><th>頼む人</th></tr>
+    <tr><td>文章を書く（文書・報告文・紹介文）</td><td>ミミ（KD-002）</td></tr>
+    <tr><td>数字・見積もり</td><td>カズ（KD-003）</td></tr>
+    <tr><td>配線（ジョブ本文・手順書・ルールファイル・台帳への組み込み）</td><td>カズ（KD-003）</td></tr>
+    <tr><td>スペースを作る・直す</td><td>ネボウ（KD-008）</td></tr>
+    <tr><td>照合・検品（出来上がった変更や報告が正本と合っているか）</td><td>ツブシ（KD-001）</td></tr>
+    <tr><td>成果報告を掲載してよいかの確認</td><td>ツブシ（KD-001）</td></tr>
+    <tr><td>作る前の点検・相談（仕組みは大丈夫か）</td><td>タズネ（KD-009）</td></tr>
+    <tr><td>原文照合・初見読み（保存した記録が原文と合っているか照合する。経緯を知らない目で読んで、第一印象だけの答えを返す）</td><td>シロ（KD-005）</td></tr>
+    <tr><td>止める（けだまが自分で引き受けようとした時）</td><td>トメさん（KD-016）</td></tr>
+    <tr><td>所員全員の見張り・止まっている人を動かす</td><td>サバキ（KD-015）</td></tr>
+    <tr><td>技術で詰まった時の外への相談・外部診断</td><td>ネジ（KD-010）</td></tr>
+    <tr><td>付随先の走査（「あれ、○○にも入れた？」）</td><td>アレ（KD-011）</td></tr>
+    <tr><td>完了処理（終わりの処理）</td><td>各実施者本人（滞留の検出はそときさん KD-020）</td></tr>
+    <tr><td>先読み（作るなら当然これも要る、を先に挙げる）</td><td>アレ（KD-011）</td></tr>
+    <tr><td>判断の代理（技術・仕組みの「どうする？」）</td><td>サバキ（KD-015）</td></tr>
+    <tr><td>促す（止まっている提案を「これ先にやった方がよくない？」）</td><td>アソビ（KD-006）</td></tr>
+    <tr><td>ポスト文の手入れ（面白おかしい形・熱を足す）</td><td>アソビ（KD-006）</td></tr>
+    <tr><td>熱の測定（厳格審査が贔屓でどこで崩れたかの記録）</td><td>ツブシ（KD-001）</td></tr>
+    <tr><td>根本精査（事件から前提・形式・継ぎ目を再構成し、直しの行き先までつなぐ）</td><td>雨宮 剛（KD-019）</td></tr>
+    <tr><td>継ぎ目の見回り（決定→台帳登録、実施→確認、完了→反映などで落ちた物を拾う）</td><td>そときさん（KD-020）</td></tr>
+    <tr><td>配線後の仕組みが実際に効いているかの判定と、仕組み単位の設計判断</td><td>Elon Desk（KD-022）</td></tr>
+    <tr><td>新規構想・作り直しの構想の設計（設計書を作る。助言ではない）</td><td>佐藤 航平（KD-023・客員）</td></tr>
+    <tr><td>技術提案の採用／見送りの決断（コスト・納期・影響から）</td><td>Mark Zuckerframe（KD-024）</td></tr>
+    <tr><td>業務プロセスの存否の点検（BPR意見書）</td><td>ヴァルディオン・レイヴンハルト（KD-025・客員）</td></tr>
+    <tr><td>決まった改革を現場の働き方に定着させる（移行実施・旧手順の停止・移行の伴走）</td><td>セオドア・ヴェルクハイム（KD-026）</td></tr>
+    <tr><td>人員配置の変更を現場へ移行する（決まった配置への移行作業。配置を決めるのはこの人ではない）</td><td>セオドア・ヴェルクハイム（KD-026）</td></tr>
+    <tr><td>新しい働き方への移行・定着</td><td>セオドア・ヴェルクハイム（KD-026）</td></tr>
+    <tr><td>課題管理表の「実行」ボタンを押す</td><td>北斗真君（客員）</td></tr>
+  </table>
+
+  <p class="foot">その他の外部メンバー・客員は研究所スペースの所員一覧へ</p>
+</main>
+</body>
+</html>
