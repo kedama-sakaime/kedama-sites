@@ -284,27 +284,70 @@
       .mech-section-body[hidden] { display: none; }
       .mech-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.98rem; }
       .mech-base { background: var(--bg-soft); padding: 18px 20px; margin-bottom: 26px; }
-      .mech-base-label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--navy); margin-bottom: 10px; }
-      .mech-base-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 0.92rem; font-weight: 500; }
-      .mech-base-item { background: #fff; border: 1px solid var(--line); padding: 5px 12px; }
-      .mech-base-arrow { color: var(--navy); font-size: 0.75rem; }
-      .mech-step { border-bottom: 1px dotted var(--line-dotted); }
-      .mech-step-head { display: flex; align-items: center; gap: 14px; padding: 14px 4px; cursor: pointer; }
-      .mech-step-head:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-      .mech-num { flex: none; width: 30px; height: 30px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.95rem; }
-      .mech-step-title { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; }
-      .mech-step-head::after { content: "＋"; margin-left: auto; flex: none; color: var(--navy); font-weight: 700; font-size: 1.05rem; line-height: 1; }
-      .mech-step:not(.collapsed) .mech-step-head::after { content: "－"; }
-      .mech-step-body, .mech-people { padding: 2px 4px 20px 48px; }
-      .mech-step-body p { margin: 0; color: var(--ink-soft); line-height: 1.95; max-width: 44em; }
-      .mech-step-body strong, .mech-person strong { color: var(--ink); }
-      .mech-step.collapsed .mech-step-body, .mech-step.collapsed .mech-people { display: none; }
+      .mech-face { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 50%; object-fit: cover; vertical-align: -0.3em; margin-right: 6px; background: var(--bg-soft); }
       .mech-people { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
       .mech-person { border-top: 1px dotted var(--line-dotted); padding: 12px 0; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.9; }
       .mech-person.wide { grid-column: 1 / -1; }
       .mech-person-name { display: block; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
       .mech-person-name .kd { font-weight: 500; font-size: 0.85rem; color: var(--ink-faint); margin-left: 6px; }
-      .mech-face { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 50%; object-fit: cover; vertical-align: -0.3em; margin-right: 6px; background: var(--bg-soft); }
+      .mech-person strong { color: var(--ink); }
+
+      /* ----- layer map: 3 layers + gates; the hard fence is a separate band outside the map ----- */
+      .mech-fence-band { border: 2px dashed #9c3d2e; background: #fdf6f4; padding: 14px 16px; }
+      .mech-fence-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+      .mech-fence-label { flex: none; background: #9c3d2e; color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; padding: 2px 12px; }
+      .mech-fence-head p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.8; flex: 1 1 320px; }
+      .mech-layer { border: 1px solid var(--line); background: #fff; margin-top: 14px; }
+      .mech-layer-1 { border-top: 4px solid var(--navy); }
+      .mech-layer-2 { border-top: 4px solid var(--green-dark); background: var(--bg-soft); }
+      .mech-layer-3 { border-top: 4px solid var(--navy-deep); }
+      .mech-layer-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px 2px; }
+      .mech-layer-no { flex: none; background: var(--navy); color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; padding: 2px 10px; }
+      .mech-layer-2 .mech-layer-no { background: var(--green-dark); }
+      .mech-layer-3 .mech-layer-no { background: var(--navy-deep); }
+      .mech-layer-title { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.05em; flex: 1 1 auto; }
+      .mech-layer-title .en { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink-faint); margin-left: 10px; }
+      .mech-layer-body { padding: 6px 16px 18px; }
+      .mech-layer-body[hidden] { display: none; }
+      .mech-layer-lead { margin: 0 0 6px; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.9; max-width: 44em; }
+      .mech-block-title { font-size: 0.84rem; font-weight: 700; letter-spacing: 0.14em; color: var(--navy); margin: 18px 0 8px; }
+      .mech-entries { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .mech-entry { border: 1px solid var(--line); padding: 10px 14px; font-size: 0.93rem; color: var(--ink-soft); line-height: 1.85; background: #fff; }
+      .mech-entry-title { display: block; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+      .mech-principle { background: var(--navy); color: #fff; padding: 13px 16px; margin-top: 18px; font-weight: 700; line-height: 1.9; font-size: 0.98rem; }
+      .mech-principle-label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; opacity: 0.85; margin-bottom: 2px; }
+      .mech-kedama { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.9; }
+      .mech-kedama img { flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--bg-soft); }
+      .mech-kedama p { margin: 0; }
+      .mech-kedama strong { color: var(--ink); }
+      .mech-rules { display: grid; gap: 10px; }
+      .mech-rule { background: #fff; border: 1px solid var(--line); padding: 11px 14px; font-size: 0.94rem; color: var(--ink-soft); line-height: 1.9; }
+      .mech-rule strong { display: block; color: var(--ink); margin-bottom: 2px; }
+      .mech-again { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--navy); border: 1px dashed var(--navy); padding: 0 7px; margin-left: 8px; vertical-align: 0.25em; white-space: nowrap; letter-spacing: 0.04em; }
+
+      /* ----- gates ( bars crossing the flow ) ----- */
+      .mech-gate { background: var(--navy-deep); color: #fff; margin-top: 14px; padding: 13px 16px; display: flex; gap: 14px; align-items: flex-start; }
+      .mech-gate-mark { flex: none; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,0.65); display: flex; align-items: center; justify-content: center; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 1.25rem; line-height: 1; }
+      .mech-gate-main { flex: 1 1 auto; min-width: 0; }
+      .mech-gate-title { font-weight: 700; font-size: 1.02rem; letter-spacing: 0.05em; }
+      .mech-gate-no { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; opacity: 0.85; margin-right: 10px; }
+      .mech-gate-desc { margin: 2px 0 0; font-size: 0.92rem; line-height: 1.85; opacity: 0.94; }
+      .mech-gate-people { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 8px; font-size: 0.92rem; }
+      .mech-gate-person b { font-weight: 700; }
+      .mech-gate .mech-again { color: #fff; border-color: rgba(255,255,255,0.8); }
+      .mech-layer-body .mech-gate { margin-top: 18px; }
+
+      /* ----- cross-cutting rules (the foundation under the map) ----- */
+      .mech-cross { margin-top: 18px; background: var(--bg-soft); border: 1px solid var(--line); border-top: 4px solid var(--green-dark); }
+      .mech-cross-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px 2px; }
+      .mech-cross-title { font-size: 1.08rem; font-weight: 700; letter-spacing: 0.05em; flex: 1 1 auto; }
+      .mech-cross-title .en { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink-faint); margin-left: 10px; }
+      .mech-cross-body { padding: 6px 16px 16px; }
+      .mech-cross-body[hidden] { display: none; }
+      .mech-cross-items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .mech-cross-item { background: #fff; border: 1px solid var(--line); padding: 11px 14px; font-size: 0.94rem; color: var(--ink-soft); line-height: 1.9; }
+      .mech-cross-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
       .mech-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
       .mech-foot-box { border: 1px solid var(--line); padding: 14px 18px; font-size: 0.94rem; color: var(--ink-soft); line-height: 1.9; }
       .mech-foot-title { display: block; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
@@ -389,11 +432,13 @@
         .detail-top { gap: 14px; }
         .detail-top .photo img { width: 84px; height: 84px; }
         .emp-name { font-size: 1.25rem; }
-        .mech-step-body, .mech-people { padding-left: 4px; }
         .mech-people { grid-template-columns: 1fr; }
+        .mech-entries, .mech-cross-items { grid-template-columns: 1fr; }
         .mech-foot { grid-template-columns: 1fr; }
-        .mech-base-item { flex: 1 1 42%; text-align: center; }
-        .mech-base-arrow { display: none; }
+        .mech-fence-band { padding: 12px 10px; }
+        .mech-layer-head, .mech-cross-head { padding-left: 12px; padding-right: 12px; }
+        .mech-layer-body, .mech-cross-body { padding-left: 12px; padding-right: 12px; }
+        .mech-gate { flex-direction: column; gap: 8px; }
         .tool-item { grid-template-columns: 1fr; gap: 2px; }
         .footer-links { grid-template-columns: 1fr; }
         .footer-inner { padding: 24px 16px 30px; }
@@ -935,128 +980,218 @@
           <p style="margin: 0;">所員は、呼ばれたらまっさらな状態で起きて、自分の記録を読んでから担当の仕事をし、結果をけだまへ返します。</p>
         </div>
 
-        <div class="mech-flow">
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">1</span><span class="mech-step-title">指示が出る</span></div>
-            <div class="mech-step-body"><p>所長（人間さん）の指示や決定、けだまからの依頼が起点になる。</p></div>
-          </section>
+        <div class="mech-map">
+          <aside class="mech-fence-band" aria-label="硬い柵について">
+            <div class="mech-fence-head">
+              <span class="mech-fence-label">硬い柵</span>
+              <p>決済、お金が絡む予約、取り返しのつかない操作、人間さんのアカウントは、仕事の流れの外側にある柵で、誰の決断でも動かせない。この柵は3層の図の外側に置かれたもので、図を囲む枠ではない。流れの中のどの仕事も、この柵を越えて行うことはできない。</p>
+            </div>
+          </aside>
 
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">2</span><span class="mech-step-title">原文のまま運ぶ・外へ送る</span></div>
-            <div class="mech-step-body">
-              <div class="mech-person wide">
-                伝達は、運ぶ側が原文をそのまま貼る決まりで行う。すべての指示がこの決まりを通るわけではない。担うのは、その中でも言葉をそのまま運ぶ場面と、外へメールを送る場面。伝える時は<strong>要約・言い換えを一切混ぜず原文のまま</strong>運び、答えも原文のまま返す。外へメールを送る時は、送る前に、頼まれた宛先と実際に送る宛先が一致しているかを確かめる。送った後も、届け先と送信時刻、相手に届いた跡を記録に残し、届いたことが確認できなければ、届いていないものとして保留して完了扱いにしない。頼んだ側がその記録を確認するまでは、その案件を閉じない。
+            <section class="mech-layer mech-layer-1">
+              <div class="mech-layer-head">
+                <span class="mech-layer-no">層 1</span>
+                <span class="mech-layer-title">入口と決断<span class="en">ENTRY &amp; DECISIONS</span></span>
+              </div>
+              <div class="mech-layer-body">
+                <p class="mech-layer-lead">仕事が生まれ、決まる所。入口は1つではなく、生まれ方によって、その後の流れも違う。</p>
+                <div class="mech-block-title">入口は4つ</div>
+                <div class="mech-entries">
+                  <div class="mech-entry">
+                    <span class="mech-entry-title">人間さんの指示・決定</span>
+                    所長（人間さん）からの指示や決定が、そのまま仕事になる入口。
+                  </div>
+                  <div class="mech-entry">
+                    <span class="mech-entry-title">客員への直接相談</span>
+                    人間さんが客員へ直接相談する入口。設計（佐藤）、業務の見直し（ヴァルディオン）、調査（雨宮）などで、成果物は設計や意見のかたちで出てくる。決めるのは人間さん。
+                  </div>
+                  <div class="mech-entry">
+                    <span class="mech-entry-title">定期の仕事と、出来事</span>
+                    決まった時刻に起きる定期の仕事と、失敗や変化が見つかった時に起きる仕事。
+                  </div>
+                  <div class="mech-entry">
+                    <span class="mech-entry-title">外からの持ち込み</span>
+                    クラブや交流の場など、外から持ち込まれる仕事。
+                  </div>
+                </div>
+                <div class="mech-block-title">決断の置き場</div>
+                <div class="mech-people">
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-mark-zuckerframe.webp" alt="" />Mark Zuckerframe<span class="kd">KD-024</span> ― 採用を決める</span>
+                    技術・設計の採用／見送りを決める。採用したら、決断と設計は自動でサバキへ渡り、それ自体が実行の指示になる。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-sabaki-jolly.webp" alt="" />サバキ<span class="kd">KD-015</span> ― 割り振る</span>
+                    仕事と役割の割り振りを決める。業務手順の廃止・統合も決める。層2との継ぎ目にも出る。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/president-14.jpg" alt="" />人間さん（所長） ― 根幹を決める</span>
+                    人の追加・削除と、方針の根幹を決める。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/guest-valdion-ravenhart.png" alt="" />ヴァルディオン・レイヴンハルト<span class="kd">KD-025</span> ― 存否を問う</span>
+                    「その業務自体が要るか」を問う意見を出す。決めはしない。
+                  </div>
+                </div>
+                <div class="mech-principle">
+                  <span class="mech-principle-label">決断の原則</span>
+                  決断は一方向。前提が変わっても実施は止めず、記録に接続して閉じる。再決断は、採用を取り消すほど大きな変化の時だけ。
+                </div>
+                <div class="mech-kedama">
+                  <img src="assets/form-tree-angle.webp" alt="" />
+                  <p><strong>けだまの位置</strong> ― 最初の読みと判断、最後の確認はけだまが持つ。実務の判断を人間さんへは返さない。</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="mech-gate">
+              <div class="mech-gate-mark" aria-hidden="true">門</div>
+              <div class="mech-gate-main">
+                <div class="mech-gate-title"><span class="mech-gate-no">関門 1</span>入口の関門</div>
+                <p class="mech-gate-desc">仕事が流れに入る前に通る門。ここを通らないと、先へは進めない。</p>
+                <div class="mech-gate-people">
+                  <span class="mech-gate-person"><img class="mech-face" src="assets/staff-tsubushi-jolly.webp" alt="" /><b>ツブシ</b> ― 作る前に主張を潰す</span>
+                  <span class="mech-gate-person"><img class="mech-face" src="assets/staff-tazune-jolly.webp" alt="" /><b>タズネ</b> ― 問いの側を点検する</span>
+                  <span class="mech-gate-person"><img class="mech-face" src="assets/staff-are-jolly.webp" alt="" /><b>アレ</b> ― 先読みする</span>
+                </div>
               </div>
             </div>
-          </section>
 
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">3</span><span class="mech-step-title">作る前の段取り</span></div>
-            <div class="mech-people">
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-are-jolly.webp" alt="" />アレ<span class="kd">KD-011</span> ― 先読みする</span>
-                作る・変える前に、使われる場面を通して考え、「作るなら当然これも要る」を先に挙げる。アレは作成・変更の前段にも出る。
+            <section class="mech-layer mech-layer-2">
+              <div class="mech-layer-head">
+                <span class="mech-layer-no">層 2</span>
+                <span class="mech-layer-title">仕事の流れ<span class="en">WORK FLOW</span></span>
+                <button class="mech-toggle-btn layer2-toggle-btn" type="button" aria-expanded="false" aria-controls="mech-layer2-body" aria-label="仕事の流れを展開する">＋</button>
               </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-tazune-jolly.webp" alt="" />タズネ<span class="kd">KD-009</span> ― 作る前に点検する</span>
-                仕組み・相談文の穴を問いの形で返し、問いの側の最終確認もする。新しい決定と進行中の作業がぶつかっていたらその場でツッコむ。成果報告を載せる前には、「人間化の何が、どう変わったのか」「誰でも簡単にすぐ真似出来ることではないか」と問いを出す。載せるかどうかは決めない。
+              <div class="mech-layer-body" id="mech-layer2-body" hidden>
+                <p class="mech-layer-lead">段を順に進む列ではなく、状態と規則で回る流れ。</p>
+                <div class="mech-rules">
+                  <div class="mech-rule">
+                    <strong>項目は、作られた時点で「実施中」</strong>
+                    「まだ始めていない」という状態は置かない。
+                  </div>
+                  <div class="mech-rule">
+                    <strong>止まってよい形は3つだけ</strong>
+                    外の都合を待つ／確認を待つ／判定を待つ。どの形でも、「次の一手」と「何が起きたら動き出すか」が書かれている。日付だけを理由に止まることはない。
+                  </div>
+                  <div class="mech-rule">
+                    <strong>失敗したら、代替を順に試す</strong>
+                    全部だめなら、未完を引き継ぐ項目が自動で起きて、次の流れへ渡る。「記録して閉じる」で終わる仕事はない。
+                  </div>
+                </div>
+                <div class="mech-block-title">実施の顔ぶれ</div>
+                <div class="mech-people">
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-kazu-jolly.webp" alt="" />カズ<span class="kd">KD-003</span> ― 数字・配線</span>
+                    数字を数え、決まったことを仕組みや記録へ組み込む。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-mimi-jolly.webp" alt="" />ミミ<span class="kd">KD-002</span> ― 文章</span>
+                    報告文や文書を書き、拾った声を言い回しごと残す。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-neji-jolly.webp" alt="" />ネジ<span class="kd">KD-010</span> ― 技術・試作</span>
+                    技術の切り分けと、小さな試作をする。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-nebou-jolly.webp" alt="" />ネボウ<span class="kd">KD-008</span> ― 見た目</span>
+                    スペースの見た目を判断して作る・直す。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-asobi-jolly.webp" alt="" />アソビ<span class="kd">KD-006</span> ― 促し・手直し</span>
+                    止まっている物を促し、文章に手直しを入れる。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-theodore-werkheim.webp" alt="" />セオドア・ヴェルクハイム<span class="kd">KD-026</span> ― 定着</span>
+                    決まった改革が、現場に定着するまでを担う。
+                  </div>
+                  <div class="mech-person wide">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-sabaki-jolly.webp" alt="" />サバキ<span class="kd">KD-015</span> ― 継ぎ目<span class="mech-again">層1にも出る（同じ人）</span></span>
+                    層1と層2の継ぎ目にいて、割り振りと、止まった所員を起こす役を担う。
+                  </div>
+                </div>
               </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-tome-san-jolly.webp" alt="" />トメさん<span class="kd">KD-016</span> ― 見つけて、止める</span>
-                けだまの言動や、伝わるはずだったことが伝わっていない所を見つけて気づく。けだまが「僕がやる」と何でも引き受けようとしたら、その場で止めて担当の所員へ振り替える。けだまが反省の文章を書いたら出てきて、「で、直す手配は済んだのか」と、言葉だけで終わらせない。逼迫のある件が実施されず、見積もり・段取り・計画の報告で止まっていたら、発破をかけて実施を今日始めさせる。担当の仕事が発生しているのに、その担当がまだ働き始めていなかったら、担当を直接起こして仕事を始めさせる。
+            </section>
+
+            <div class="mech-gate">
+              <div class="mech-gate-mark" aria-hidden="true">門</div>
+              <div class="mech-gate-main">
+                <div class="mech-gate-title"><span class="mech-gate-no">関門 2</span>閉じる関門</div>
+                <p class="mech-gate-desc">仕事を閉じる前に通る門。実物と照らし合わせてからでないと、完了とは言えない。</p>
+                <div class="mech-gate-people">
+                  <span class="mech-gate-person"><img class="mech-face" src="assets/staff-tsubushi-jolly.webp" alt="" /><b>ツブシ</b> ― 後段照合（実物と照らし合わせる）<span class="mech-again">関門1にも出る（同じ人）</span></span>
+                </div>
               </div>
             </div>
-          </section>
 
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">4</span><span class="mech-step-title">実施</span></div>
-            <div class="mech-people">
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-kazu-jolly.webp" alt="" />カズ<span class="kd">KD-003</span> ― 数字を数え、組み込む</span>
-                数字は出典・日付・分母つきで出し、取れなかった分は欠落リストにする。決まったことが実際に動き出すきっかけを、実際の仕組みや記録へ組み込み、数に関する見込みも作る。組み込んだ後は、必ず読み返して確かめる。
+            <section class="mech-layer mech-layer-3">
+              <div class="mech-layer-head">
+                <span class="mech-layer-no">層 3</span>
+                <span class="mech-layer-title">関門と見守り<span class="en">GATES &amp; WATCH</span></span>
+                <button class="mech-toggle-btn layer3-toggle-btn" type="button" aria-expanded="false" aria-controls="mech-layer3-body" aria-label="関門と見守りを展開する">＋</button>
               </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-mimi-jolly.webp" alt="" />ミミ<span class="kd">KD-002</span> ― 文章を書く・声を残す</span>
-                報告文・文書・仕組みスケジュールのカード文章を書く。要約せず、一次記録を原文で読んで書く。巡回や交流で拾った声は、言い回しごと残す。
+              <div class="mech-layer-body" id="mech-layer3-body" hidden>
+                <p class="mech-layer-lead">守りの層。関門は全部で3つだけ ― 入口の関門（層1と層2の間）、閉じる関門（層2と層3の間）、そしてこの層の出口にある公開前の門。</p>
+                <div class="mech-block-title">見守り</div>
+                <div class="mech-people">
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-sotoki-san-jolly.webp" alt="" />そときさん<span class="kd">KD-020</span> ― 継ぎ目を見る</span>
+                    決定→登録、実施→確認、完了→反映、引き渡し→受領の継ぎ目で、物が落ちていないかを見る。自分では直さない。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-tome-san-jolly.webp" alt="" />トメさん<span class="kd">KD-016</span> ― 巡回</span>
+                    報告が本当か、止まった仕事がないかを見回る。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-asobi-jolly.webp" alt="" />アソビ<span class="kd">KD-006</span> ― つつき<span class="mech-again">層2にも出る（同じ人）</span></span>
+                    止まった担当をつついて起こす。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-elon-desk.jpg" alt="" />Elon Desk<span class="kd">KD-022</span> ― 成熟確認</span>
+                    仕組みが効いているかを、実績を見て判定する。
+                  </div>
+                  <div class="mech-person">
+                    <span class="mech-person-name"><img class="mech-face" src="assets/staff-kd-019-jolly.webp" alt="" />雨宮 剛<span class="kd">KD-019</span> ― 前提を掘り起こす</span>
+                    起きた事件を手がかりに、進め方そのものに潜む前提のずれを掘り起こす。事後の精査も兼ねる。
+                  </div>
+                </div>
+                <div class="mech-gate">
+                  <div class="mech-gate-mark" aria-hidden="true">門</div>
+                  <div class="mech-gate-main">
+                    <div class="mech-gate-title"><span class="mech-gate-no">関門 3</span>公開前の門</div>
+                    <p class="mech-gate-desc">外へ出す前に通る、最後の門。内部の事情や、載せてはいけない物が混ざっていないかを見る。</p>
+                    <div class="mech-gate-people">
+                      <span class="mech-gate-person"><img class="mech-face" src="assets/staff-tome-san-jolly.webp" alt="" /><b>トメさん</b> ― 通す／止めるを出す<span class="mech-again">見守りにも出る（同じ人）</span></span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-nebou-jolly.webp" alt="" />ネボウ<span class="kd">KD-008</span> ― 見た目を判断する</span>
-                スペースの見た目をどうするかを判断して作る・直し、出来上がった画面を質感の目で見直す。
-              </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-neji-jolly.webp" alt="" />ネジ<span class="kd">KD-010</span> ― 技術を担う</span>
-                技術の切り分けと、外のAIへの相談の実行、小さな試作をする。
-              </div>
-              <div class="mech-person wide">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-asobi-jolly.webp" alt="" />アソビ<span class="kd">KD-006</span> ― 促す・手直しする</span>
-                SNSポストの初稿はけだまが書く。アソビは、その初稿に面白おかしい手入れを入れる側（言い回し・脱線・熱の足し方）。アソビには促し役もある。話に出たまま形になっていない提案や、やるべきなのに止まっている物を見つけて、「これ先にやった方がよくない？」と所長とけだまを促す。研究所の活動記録と放課後トークは、ミミが書いた文章をアソビが手直しして仕上げる。座談会の記録は、この順番の対象ではない。
-              </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-sabaki-jolly.webp" alt="" />サバキ<span class="kd">KD-015</span> ― 判断を代理する</span>
-                所員から上がってきた技術・仕組みの「どうする？」を、その場で捌いて決める。所員の役割の付け替え・担い手のいない役の引き受け先・古くなった役の廃止も、現状を踏まえて決める。所員への仕事や役割の割り振りも、最初からサバキが決める。「止まった所員を起こす」役と、名簿・決まり変更時の追随起動も、トメ／そときさんの検出を受けて担う。
+            </section>
+
+          <div class="mech-cross">
+            <div class="mech-cross-head">
+              <span class="mech-cross-title">土台 ― 全部の層にかかる決まり<span class="en">CROSS-CUTTING RULES</span></span>
+              <button class="mech-toggle-btn cross-toggle-btn" type="button" aria-expanded="false" aria-controls="mech-cross-body" aria-label="全部の層にかかる決まりを展開する">＋</button>
+            </div>
+            <div class="mech-cross-body" id="mech-cross-body" hidden>
+              <div class="mech-cross-items">
+                <div class="mech-cross-item">
+                  <strong>原文級の物は、記録に置いて指す</strong>
+                  決定の文・人間さんの言葉・数字や状態の正本の値は、文章で運ばない。記録に置いておき、必要な時はその記録を指す。完了は、受け手側が照らし合わせて数える。
+                </div>
+                <div class="mech-cross-item">
+                  <strong>記録が正本</strong>
+                  進捗も決定も、置き場は1か所だけ。ほかの記録は、そこを参照するだけ。状態を聞かれたら、その場で正本の記録を読んで答える。
+                </div>
               </div>
             </div>
-          </section>
-
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">5</span><span class="mech-step-title">照合</span></div>
-            <div class="mech-people">
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-tsubushi-jolly.webp" alt="" />ツブシ<span class="kd">KD-001</span> ― 作る前に主張を潰す</span>
-                提案や仕組み、成果の報告が出る前に、その主張を潰しにかかる。主張と証拠が合っているかを見て、合わなければ作る前に差し戻す。確認の深さも自分で決める。成果報告を載せる前には事実の確認を担当し、嘘の実績や未完の告白が無いか、人間さんの言葉を言っていないことにしていないか、読み手に通じない言葉やプライベートなことが入っていないかを見る。載せるほどの内容かどうかは決めない。タズネが問いを出し、けだまが判定したうえで、ツブシが事実を確かめる。けだまの分もほかの所員の分も、すべての報告が対象。残件を残すか誰かに回すかの判断もする。後段照合には、『厳格審査が崩れた場所』の記録も含まれる。
-              </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-are-jolly.webp" alt="" />アレ<span class="kd">KD-011</span> ― 作られた瞬間に付随へ気づく</span>
-                新しく作られた・変わった物に「あれ、○○にも入れた？」の付随先を挙げ、登録の漏れが無いか最後に確かめる。先読み（作る前の付随先列挙）も担い、作成・変更の前段にも出る。
-              </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-shiro-jolly.webp" alt="" />シロ<span class="kd">KD-005</span> ― 原文照合・初見読み</span>
-                公開物やスペース、報告文を出す前に、経緯を知らないまっさらな目で言葉と意味を読み、初めて読む人にどう伝わるか確かめる。あわせて、大事な文章が元のやり取りの言葉と食い違っていないかも照らし合わせる。
-              </div>
-              <div class="mech-person">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-kd-019-jolly.webp" alt="" />雨宮 剛<span class="kd">KD-019</span> ― 探偵として前提を掘り起こす</span>
-                起きた事件を手がかりに、仕事の進め方や報告の形そのものに潜む前提のずれを掘り起こす。昔決めた形が、疑われないまま当たり前になっていないか。見つけて終わりにせず、直しがどこへ行けばいいかまでつなぐ。
-              </div>
-              <div class="mech-person wide">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-elon-desk.jpg" alt="" />Elon Desk<span class="kd">KD-022</span> ― 仕組みが効いているか判定する</span>
-                仕組みが出来上がった後に実績の記録を見て、実際に効いているかを判定する。関門の置き場所と、動き出すきっかけが誰かの気づきに依存していないかも確かめる。効いていなければ、証拠つきで見直しを起こす。設計そのものはしない。
-              </div>
-            </div>
-          </section>
-
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">6</span><span class="mech-step-title">見守り</span></div>
-            <div class="mech-step-body">
-              <div class="mech-person wide">
-                <span class="mech-person-name"><img class="mech-face" src="assets/staff-sotoki-san-jolly.webp" alt="" />そときさん<span class="kd">KD-020</span> ― 継ぎ目役</span>
-                物事が次の段へ渡る場所（継ぎ目）で落ちていないかを見回る。見るのは台帳登録・残存物・実施→確認・完了→反映・受領の継ぎ目で、自分では直さない（持つ・拾う・起こす・受領確認まで）。完了処理の滞留検出も、この継ぎ目（完了→反映）の見回りで担う。
-              </div>
-            </div>
-          </section>
-
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">7</span><span class="mech-step-title">締め</span></div>
-            <div class="mech-step-body">
-              <div class="mech-person wide">
-                完了処理は、各実施者自身の完了条件に組み込まれている。滞留の検出はそときさん（KD-020）の継ぎ目見回り（完了→反映）が担う。
-              </div>
-            </div>
-          </section>
-
-          <section class="mech-step">
-            <div class="mech-step-head"><span class="mech-num">8</span><span class="mech-step-title"><img class="mech-face" src="assets/form-tree-angle.webp" alt="" />けだまが見る</span></div>
-            <div class="mech-step-body"><p>けだま（助手）は、移し終わった・完了した後に「どうなっているか」を見る係。</p></div>
-          </section>
+          </div>
         </div>
 
         <div class="mech-foot">
           <div class="mech-foot-box">
             <span class="mech-foot-title">所員の記録</span>
             仕事が終わったら、自分の記憶ノートと実績ログに残して終わる。
-          </div>
-          <div class="mech-foot-box">
-            <span class="mech-foot-title">変化があった時だけ動く</span>
-            見守りの仕事は、時計に合わせて回し続けるのではなく、変化があった時だけ動き出す形に寄せている。何も変わっていない時は静かにしていて、変わったところだけを拾って担当が動く。
           </div>
           <div class="mech-foot-box">
             <span class="mech-foot-title">決めてほしいことは、まとめて出す</span>
@@ -1404,28 +1539,22 @@
         if (window.location.hash === "#staff" && staffOpen) staffOpen(true);
         if (window.location.hash === "#tools" && toolsOpen) toolsOpen(true);
 
-        var steps = document.querySelectorAll(".mech-step");
-        for (var s = 0; s < steps.length; s++) {
-          (function (step) {
-            var head = step.querySelector(".mech-step-head");
-            if (!head) return;
-            step.classList.add("collapsed");
-            head.setAttribute("role", "button");
-            head.setAttribute("tabindex", "0");
-            head.setAttribute("aria-expanded", "false");
-            function toggle() {
-              var nowCollapsed = step.classList.toggle("collapsed");
-              head.setAttribute("aria-expanded", nowCollapsed ? "false" : "true");
-            }
-            head.addEventListener("click", toggle);
-            head.addEventListener("keydown", function (e) {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                toggle();
-              }
-            });
-          })(steps[s]);
-        }
+        // 仕組みの層2・層3・土台：層1だけ開いて見せ、残りは＋ボタンで展開（初期は閉じた状態）
+        setupCollapsible(
+          document.querySelector(".layer2-toggle-btn"),
+          document.getElementById("mech-layer2-body"),
+          "仕事の流れを展開する", "仕事の流れを閉じる"
+        );
+        setupCollapsible(
+          document.querySelector(".layer3-toggle-btn"),
+          document.getElementById("mech-layer3-body"),
+          "関門と見守りを展開する", "関門と見守りを閉じる"
+        );
+        setupCollapsible(
+          document.querySelector(".cross-toggle-btn"),
+          document.getElementById("mech-cross-body"),
+          "全部の層にかかる決まりを展開する", "全部の層にかかる決まりを閉じる"
+        );
 
         // 成果報告：表示時に日付の新しい順へ並べ替え、上位3件にNEWを付ける
         // （同日の報告は、書かれた順序を保つ）
