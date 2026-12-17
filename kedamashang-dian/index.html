@@ -405,7 +405,14 @@
       @media (max-width: 720px) {
         .wrap { padding: 0 16px; }
         .doc-meta { text-align: left; }
-        .site-nav a { flex: 1 1 33%; font-size: 0.82rem; padding: 10px 4px; }
+        .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+        .site-nav a {
+          display: flex; align-items: center; justify-content: center;
+          min-height: 44px; font-size: 0.82rem; padding: 10px 4px;
+          border-right: none; border-bottom: 1px solid rgba(255,255,255,0.22);
+        }
+        .site-nav a:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.22); }
+        .site-nav a:last-child { grid-column: 1 / -1; border-right: none; border-bottom: none; }
         .section-head { margin: 46px 0 20px; }
         .officer { gap: 14px; padding: 16px 2px 4px; }
         .officer-photo { width: 88px; height: 110px; }
