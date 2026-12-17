@@ -348,15 +348,6 @@
       .mech-foot-box { border: 1px solid var(--line); padding: 14px 18px; font-size: 0.94rem; color: var(--ink-soft); line-height: 1.9; }
       .mech-foot-title { display: block; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
 
-      /* ---------- tools ---------- */
-      .tools-photo { margin: 0 0 22px; }
-      .tools-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; background: var(--bg-soft); }
-      .tools { border-top: 1px solid var(--line); }
-      .tool-item { display: grid; grid-template-columns: 240px 1fr; gap: 8px 28px; padding: 16px 4px; border-bottom: 1px dotted var(--line-dotted); align-items: baseline; }
-      .tool-name { margin: 0; font-size: 1.08rem; font-weight: 700; color: var(--navy); line-height: 1.6; }
-      .tool-desc { margin: 0; font-size: 0.97rem; color: var(--ink-soft); line-height: 1.9; }
-      .tool-measure { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; color: var(--ink-faint); margin-bottom: 2px; }
-
       /* ---------- research reports (RIKEN press-release style) ---------- */
       .reports-list { border-top: 1px solid var(--line); min-height: 8px; }
       .report-row { border-bottom: 1px dotted var(--line-dotted); }
@@ -434,7 +425,6 @@
         .mech-layer-head, .mech-cross-head { padding-left: 12px; padding-right: 12px; }
         .mech-layer-body, .mech-cross-body { padding-left: 12px; padding-right: 12px; }
         .mech-gate { flex-direction: column; gap: 8px; }
-        .tool-item { grid-template-columns: 1fr; gap: 2px; }
         .footer-links { grid-template-columns: 1fr; }
         .footer-inner { padding: 24px 16px 30px; }
       }
@@ -462,7 +452,6 @@
           <a href="#about">研究所について</a>
           <a href="#staff">所員一覧</a>
           <a href="#mechanism">所員が働く仕組み</a>
-          <a href="#tools">道具一覧</a>
           <a href="#reports">成果報告</a>
           <a href="#related">関連</a>
         </nav>
@@ -1189,45 +1178,6 @@
         </div>
       </section>
 
-      <section id="tools">
-        <div class="section-head">
-          <div class="section-toggle-row">
-            <h2>道具一覧 <span class="en">TOOLS</span></h2>
-            <button class="mech-toggle-btn tools-toggle-btn" type="button" aria-expanded="false" aria-controls="tools-body" aria-label="道具一覧を展開する">＋</button>
-          </div>
-          <div class="section-rule"></div>
-        </div>
-        <div class="collapsible-body" id="tools-body" hidden>
-        <figure class="tools-photo">
-          <img src="assets/tools-ruler.webp" alt="物差し（目盛りのみの木製）" width="2736" height="912" />
-        </figure>
-        <div class="tools">
-          <div class="tool-item">
-            <h3 class="tool-name">引用の物差し</h3>
-            <p class="tool-desc"><span class="tool-measure">何を測るか</span>誰かの言葉を表に出す時に、その言葉への向き合い方。言葉は、その人のものとして大事に扱うための物差し。</p>
-          </div>
-          <div class="tool-item">
-            <h3 class="tool-name">リンクの見え方の物差し（デザインの物差し 1本目）</h3>
-            <p class="tool-desc"><span class="tool-measure">何を測るか</span>スペース等の画面で、リンクが「リンクだ」と人に分かる形になっているか。</p>
-          </div>
-          <figure class="tools-photo">
-            <img src="assets/tools-abacus.webp" alt="そろばん" width="2736" height="912" />
-          </figure>
-          <div class="tool-item">
-            <h3 class="tool-name">そろばん</h3>
-            <p class="tool-desc">数字の数え直しの道具。数字を口に出す前に、元の一覧を引き直して、玉を弾いて数え直す。</p>
-          </div>
-          <figure class="tools-photo">
-            <img src="assets/tools-date-stamp.webp" alt="日付印" width="2736" height="912" />
-          </figure>
-          <div class="tool-item">
-            <h3 class="tool-name">日付印</h3>
-            <p class="tool-desc">情報の鮮度の道具。状態の記録に『いつの時点か』を押す。古い状態を、今の状態として答えないために。</p>
-          </div>
-        </div>
-        </div>
-      </section>
-
       <section id="reports">
         <div class="section-head">
           <h2>成果報告 <span class="en">RESEARCH REPORTS</span></h2>
@@ -1334,7 +1284,6 @@
           <li><a href="#about">研究所について</a></li>
           <li><a href="#staff">所員一覧</a></li>
           <li><a href="#mechanism">所員が働く仕組み</a></li>
-          <li><a href="#tools">道具一覧</a></li>
           <li><a href="#reports">成果報告</a></li>
           <li><a class="kedama-link" href="https://kedama-sakaime.github.io/kedama-sites/kedama/">けだまリンク</a></li>
         </ul>
@@ -1484,7 +1433,7 @@
           if (window.location.hash === "#mechanism") setMechOpen(true);
         }
 
-        // 所員・外部メンバー・客員・道具：仕組みと同様に＋ボタンで展開（初期は閉じた状態）
+        // 所員・外部メンバー・客員：仕組みと同様に＋ボタンで展開（初期は閉じた状態）
         function setupCollapsible(btn, body, openLabel, closeLabel) {
           if (!btn || !body) return null;
           function setOpen(open) {
@@ -1511,21 +1460,11 @@
           document.getElementById("guest-body"),
           "客員を展開する", "客員を閉じる"
         );
-        var toolsOpen = setupCollapsible(
-          document.querySelector(".tools-toggle-btn"),
-          document.getElementById("tools-body"),
-          "道具一覧を展開する", "道具一覧を閉じる"
-        );
         var staffLinks = document.querySelectorAll('a[href="#staff"]');
         for (var sl = 0; sl < staffLinks.length; sl++) {
           staffLinks[sl].addEventListener("click", function () { if (staffOpen) staffOpen(true); });
         }
-        var toolsLinks = document.querySelectorAll('a[href="#tools"]');
-        for (var tl = 0; tl < toolsLinks.length; tl++) {
-          toolsLinks[tl].addEventListener("click", function () { if (toolsOpen) toolsOpen(true); });
-        }
         if (window.location.hash === "#staff" && staffOpen) staffOpen(true);
-        if (window.location.hash === "#tools" && toolsOpen) toolsOpen(true);
 
         // 仕組みの層2・層3・土台：層1だけ開いて見せ、残りは＋ボタンで展開（初期は閉じた状態）
         setupCollapsible(
