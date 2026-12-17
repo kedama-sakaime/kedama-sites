@@ -141,6 +141,48 @@
       }
       .band .group-link { font-size: 0.88rem; }
 
+      /* ---------- executives (役職クラス・所員のみ) ---------- */
+      .band-exec {
+        background: var(--navy); color: #fff; padding: 12px 16px; margin: 6px 0 0;
+        font-size: 1.15rem; font-weight: 700; letter-spacing: 0.1em;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .band-exec .band-exec-sub {
+        font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; opacity: 0.85;
+      }
+      .exec-lead {
+        margin: 12px 4px 0; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.8;
+      }
+      .exec-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        padding: 14px 0 6px;
+      }
+      .tile.tile-exec {
+        border: 1px solid var(--navy); border-top: 4px solid var(--navy);
+        background: var(--navy-soft); padding: 14px 14px; gap: 14px;
+        align-items: center; height: 100%;
+      }
+      .tile.tile-exec img {
+        width: 64px; height: 64px; border: 2px solid var(--navy);
+        background: #fff;
+      }
+      .tile-exec-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+      .exec-class {
+        font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; color: var(--navy);
+      }
+      .tile.tile-exec .tile-name {
+        font-size: 1.22rem; color: var(--navy); white-space: normal; line-height: 1.35;
+        text-decoration-color: color-mix(in srgb, var(--navy) 45%, transparent);
+      }
+      .tile.tile-exec .tile-job { font-size: 0.95rem; font-weight: 700; line-height: 1.5; }
+      .tile.tile-exec:hover { background: #e2e6f3; }
+      .tile.tile-exec[aria-expanded="true"] { background: #d9def0; }
+      .exec-tag {
+        display: inline-block; margin-left: 10px; font-size: 0.78rem; font-weight: 700;
+        color: #fff; background: var(--navy); padding: 1px 9px; vertical-align: 0.35em; white-space: nowrap;
+        letter-spacing: 0.08em;
+      }
+
       /* ---------- detail cards ---------- */
       .detail-store { margin-top: 28px; }
       .detail-card[hidden] { display: none; }
@@ -338,6 +380,8 @@
         .officer { gap: 14px; padding: 16px 2px 4px; }
         .officer-photo { width: 88px; height: 110px; }
         .officer .who { font-size: 1.3rem; }
+        .exec-grid { grid-template-columns: 1fr; gap: 10px; }
+        .tile.tile-exec img { width: 56px; height: 56px; }
         .roster { grid-template-columns: 1fr; }
         .detail-card { padding: 18px 16px; }
         .modal-panel { width: calc(100vw - 24px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
@@ -428,6 +472,15 @@
           <div class="section-rule"></div>
         </div>
 
+        <h3 class="band-exec"><span class="band-title">役職者</span><span class="band-exec-sub">EXECUTIVES</span></h3>
+        <p class="exec-lead">運営・技術・全体の効き目・人事を統括する役職クラス。一般所員とは別枠で、所員一覧の先頭に置く。</p>
+        <div class="exec-grid" id="exec-body">
+          <button class="tile tile-exec" type="button" data-target="member-15" aria-expanded="false" aria-controls="member-15"><img src="assets/staff-sabaki-jolly.webp" alt="" /><span class="tile-exec-main"><span class="exec-class">役職クラス</span><span class="tile-name">サバキ</span><span class="tile-job">COO（運営統括）</span></span></button>
+          <button class="tile tile-exec" type="button" data-target="member-32" aria-expanded="false" aria-controls="member-32"><img src="assets/staff-mark-zuckerframe.webp" alt="" /><span class="tile-exec-main"><span class="exec-class">役職クラス</span><span class="tile-name">Mark Zuckerframe</span><span class="tile-job">CTO（最高技術責任者）</span></span></button>
+          <button class="tile tile-exec" type="button" data-target="member-31" aria-expanded="false" aria-controls="member-31"><img src="assets/staff-elon-desk.jpg" alt="" /><span class="tile-exec-main"><span class="exec-class">役職クラス</span><span class="tile-name">Elon Desk</span><span class="tile-job">設計全体のマネージャー</span></span></button>
+          <button class="tile tile-exec" type="button" data-target="member-35" aria-expanded="false" aria-controls="member-35"><img src="assets/staff-theodore-werkheim.webp" alt="" /><span class="tile-exec-main"><span class="exec-class">役職クラス</span><span class="tile-name">セオドア・ヴェルクハイム</span><span class="tile-job">HRBP</span></span></button>
+        </div>
+
         <h3 class="band"><span class="band-title">所員</span><button class="band-toggle-btn" type="button" aria-expanded="false" aria-controls="staff-body" aria-label="所員を展開する">＋</button></h3>
         <div class="roster collapsible-body" id="staff-body" hidden>
           <button class="tile" type="button" data-target="member-01" aria-expanded="false" aria-controls="member-01"><img src="assets/staff-tsubushi-jolly.webp" alt="" /><span class="tile-name">ツブシ</span><span class="tile-job">作る前に主張を潰す人</span></button>
@@ -440,14 +493,10 @@
           <button class="tile" type="button" data-target="member-10" aria-expanded="false" aria-controls="member-10"><img src="assets/staff-neji-jolly.webp" alt="" /><span class="tile-name">ネジ</span><span class="tile-job">技術担当</span></button>
           <button class="tile" type="button" data-target="member-11" aria-expanded="false" aria-controls="member-11"><img src="assets/staff-are-jolly.webp" alt="" /><span class="tile-name">アレ</span><span class="tile-job">気づき担当</span></button>
           <button class="tile" type="button" data-target="member-13" aria-expanded="false" aria-controls="member-13"><img src="assets/staff-shimeji.webp" alt="" /><span class="tile-name">シメジ</span><span class="tile-job">ゆうこの食料</span></button>
-          <button class="tile" type="button" data-target="member-15" aria-expanded="false" aria-controls="member-15"><img src="assets/staff-sabaki-jolly.webp" alt="" /><span class="tile-name">サバキ</span><span class="tile-job">判断の代理担当</span></button>
           <button class="tile" type="button" data-target="member-25" aria-expanded="false" aria-controls="member-25"><img src="assets/staff-tome-san-jolly.webp" alt="" /><span class="tile-name">トメさん</span><span class="tile-job">けだまを止める人</span></button>
           <button class="tile" type="button" data-target="member-27" aria-expanded="false" aria-controls="member-27"><img src="assets/staff-sotoki-san-jolly.webp" alt="" /><span class="tile-name">そときさん</span><span class="tile-job">継ぎ目役</span></button>
           <button class="tile" type="button" data-target="member-28" aria-expanded="false" aria-controls="member-28"><img src="assets/staff-kd-019-jolly.webp" alt="" /><span class="tile-name">雨宮 剛</span><span class="tile-job">探偵・定期根本精査</span></button>
           <button class="tile" type="button" data-target="member-30" aria-expanded="false" aria-controls="member-30"><img src="assets/staff-yuko.jpg" alt="" /><span class="tile-name">ゆうこ</span><span class="tile-job">研究所のペット</span></button>
-          <button class="tile" type="button" data-target="member-31" aria-expanded="false" aria-controls="member-31"><img src="assets/staff-elon-desk.jpg" alt="" /><span class="tile-name">Elon Desk</span><span class="tile-job">設計全体のマネージャー</span></button>
-          <button class="tile" type="button" data-target="member-32" aria-expanded="false" aria-controls="member-32"><img src="assets/staff-mark-zuckerframe.webp" alt="" /><span class="tile-name">Mark Zuckerframe</span><span class="tile-job">CTO（最高技術責任者）</span></button>
-          <button class="tile" type="button" data-target="member-35" aria-expanded="false" aria-controls="member-35"><img src="assets/staff-theodore-werkheim.webp" alt="" /><span class="tile-name">セオドア・ヴェルクハイム</span><span class="tile-job">HRBP</span></button>
         </div>
 
         <h3 class="band"><span class="band-title">外部メンバー<a class="group-link" href="https://kedama-sakaime.github.io/kedama-sites/wai-zhu-kurasu/">放課後AIクラブ ↗</a></span><button class="band-toggle-btn" type="button" aria-expanded="false" aria-controls="external-body" aria-label="外部メンバーを展開する">＋</button></h3>
@@ -626,9 +675,9 @@
           <div class="detail-top">
             <div class="photo"><img src="assets/staff-sabaki-jolly.webp" alt="サバキの写真" /></div>
             <dl class="fields">
-              <div class="field"><dt>氏名</dt><dd class="emp-name">サバキ</dd></div>
+              <div class="field"><dt>氏名</dt><dd class="emp-name">サバキ<span class="exec-tag">役職クラス</span></dd></div>
               <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-015</dd></div>
-              <div class="field"><dt>担当</dt><dd class="job">判断の代理担当</dd></div>
+              <div class="field"><dt>担当</dt><dd class="job">COO（運営統括）</dd></div>
             </dl>
           </div>
           <div class="desc">
@@ -798,7 +847,7 @@
           <div class="detail-top">
             <div class="photo"><img src="assets/staff-elon-desk.jpg" alt="Elon Deskの写真" /></div>
             <dl class="fields">
-              <div class="field"><dt>氏名</dt><dd class="emp-name">Elon Desk</dd></div>
+              <div class="field"><dt>氏名</dt><dd class="emp-name">Elon Desk<span class="exec-tag">役職クラス</span></dd></div>
               <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-022</dd></div>
               <div class="field"><dt>担当</dt><dd class="job">設計全体のマネージャー</dd></div>
             </dl>
@@ -814,7 +863,7 @@
           <div class="detail-top">
             <div class="photo"><img src="assets/staff-mark-zuckerframe.webp" alt="Mark Zuckerframeの写真" /></div>
             <dl class="fields">
-              <div class="field"><dt>氏名</dt><dd class="emp-name">Mark Zuckerframe</dd></div>
+              <div class="field"><dt>氏名</dt><dd class="emp-name">Mark Zuckerframe<span class="exec-tag">役職クラス</span></dd></div>
               <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-024</dd></div>
               <div class="field"><dt>担当</dt><dd class="job">CTO（最高技術責任者）</dd></div>
             </dl>
@@ -828,14 +877,14 @@
           <div class="detail-top">
             <div class="photo"><img src="assets/staff-theodore-werkheim.webp" alt="セオドア・ヴェルクハイムの写真" /></div>
             <dl class="fields">
-              <div class="field"><dt>氏名</dt><dd class="emp-name">セオドア・ヴェルクハイム</dd></div>
+              <div class="field"><dt>氏名</dt><dd class="emp-name">セオドア・ヴェルクハイム<span class="exec-tag">役職クラス</span></dd></div>
               <div class="field"><dt>所員番号</dt><dd class="emp-no">KD-026</dd></div>
               <div class="field"><dt>担当</dt><dd class="job">HRBP</dd></div>
             </dl>
           </div>
           <div class="desc">
             <p>BPRコンサルタントから指摘されたとき、新しい働き方や人員配置を定着させる実働部隊長。改革を現実にする白兎の執行官。</p>
-            <p>決定済みの改革について、手順の書き換え・移行案内と伴走・旧手順の停止を実施し、決まった配置への移行作業までを行う。決定そのもの（廃止・付け替え・新設・人員配置）はしない。正式所員（専門席・執行担当）。</p>
+            <p>決定済みの改革について、手順の書き換え・移行案内と伴走・旧手順の停止を実施し、決まった配置への移行作業までを行う。決定そのもの（廃止・付け替え・新設・人員配置）はしない。正式所員（専門席・執行担当）。じぴえもんの友達。</p>
           </div>
         </article>
 
