@@ -1,9 +1,9 @@
 {
- "endpoint": "https://webhook.site/19579383-6c09-4d65-aacd-85f552036199",
- "result_box": "a8dea89f-be7b-4dcf-b01d-4ea434d303ce",
- "result_requests_url": "https://webhook.site/token/a8dea89f-be7b-4dcf-b01d-4ea434d303ce/requests",
+ "endpoint": "https://webhook.site/d7292f69-aaa3-4132-94b4-1229383028c8",
+ "result_box": "d7b12e04-419a-45db-9760-693783389a4c",
+ "result_requests_url": "https://webhook.site/token/d7b12e04-419a-45db-9760-693783389a4c/requests",
  "results_url": "https://kedama-sakaime.github.io/kedama-sites/hokuto/results.json",
  "token": "ba6b41b8f05cba5a521b1ce6e1c61b29bf5fdd9be6588e19",
- "updated_at": "2026-12-24T10:02:52.657446+09:00",
- "version": 4
+ "updated_at": "2026-12-30T08:30:58.782126+09:00",
+ "version": 5
 }
